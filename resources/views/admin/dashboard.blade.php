@@ -131,6 +131,7 @@
       <a href="{{ route('admin.pendaftaran.index') }}" class="link-blue">Lihat Semua</a>
     </div>
 
+    <div class="table-scroll">
     <table class="data-table">
       <thead>
         <tr>
@@ -201,6 +202,7 @@
         @endforelse
       </tbody>
     </table>
+    </div>{{-- /table-scroll --}}
   </div>
 
   {{-- Chart Statistik 6 Bulan --}}

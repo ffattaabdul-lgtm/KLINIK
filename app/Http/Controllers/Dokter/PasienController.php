@@ -77,4 +77,30 @@ class PasienController extends Controller
 
         return view('dokter.pasien.show', compact('pendaftaran', 'dokter'));
     }
+
+    /**
+     * Update data kontak pasien (no. HP & alamat) dari halaman detail pasien.
+     *
+     * $id di sini adalah ID PendaftaranOnline (sesuai pola show() di atas),
+     * bukan ID langsung dari tabel pasiens — supaya dokter hanya bisa
+     * mengubah data pasien yang memang pernah/sedang ditangani olehnya.
+     * Field identitas (NIK, nama, tanggal lahir) sengaja TIDAK bisa diubah
+     * dari sini karena itu wewenang admin, bukan dokter.
+     */
+    public function update(Request $request, $id)
+    {
+        $dokter = Dokter::where('user_id', Auth::id())->firstOrFail();
+
+        $pendaftaran = PendaftaranOnline::where('dokter_id', $dokter->id)
+            ->findOrFail($id);
+
+        $validated = $request->validate([
+            'no_hp'  => 'required|string|max:20',
+            'alamat' => 'required|string|max:1000',
+        ]);
+
+        $pendaftaran->pasien->update($validated);
+
+        return back()->with('success', 'Data kontak pasien berhasil diperbarui.');
+    }
 }

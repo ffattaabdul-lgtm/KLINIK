@@ -73,7 +73,7 @@ class JadwalController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'dokter_id'   => 'required|exists:dokters,id',
             'hari'        => 'required|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
             'jam_mulai'   => 'required',
@@ -82,7 +82,7 @@ class JadwalController extends Controller
             'status'      => 'required|in:aktif,nonaktif',
         ]);
 
-        Jadwal::create($request->all());
+        Jadwal::create($validated);
         return redirect()->route('admin.jadwal.index')->with('success', 'Jadwal ditambahkan.');
     }
 
@@ -102,7 +102,7 @@ class JadwalController extends Controller
 
     public function update(Request $request, $id)
     {
-        $request->validate([
+        $validated = $request->validate([
             'dokter_id'   => 'required|exists:dokters,id',
             'hari'        => 'required|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
             'jam_mulai'   => 'required',
@@ -111,7 +111,7 @@ class JadwalController extends Controller
             'status'      => 'required|in:aktif,nonaktif',
         ]);
 
-        Jadwal::findOrFail($id)->update($request->all());
+        Jadwal::findOrFail($id)->update($validated);
         return redirect()->route('admin.jadwal.index')->with('success', 'Jadwal diperbarui.');
     }
 

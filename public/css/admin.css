@@ -530,6 +530,18 @@ ul { list-style: none; }
    ============================================================ */
 .table-card { overflow: hidden; }
 
+/* Pembungkus khusus tabel supaya bisa di-scroll horizontal kalau
+   kolomnya lebih lebar dari kartu, tanpa ikut menggeser card-header. */
+.table-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+.table-scroll .data-table { min-width: 640px; }
+.table-scroll::-webkit-scrollbar { height: 6px; }
+.table-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+.table-scroll::-webkit-scrollbar-track { background: transparent; }
+
 .data-table {
   width: 100%;
   border-collapse: collapse;

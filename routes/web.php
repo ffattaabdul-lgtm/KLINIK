@@ -39,9 +39,6 @@ Route::get('/tentang', [LandingController::class, 'tentang'])->name('tentang');
 Route::get('/layanan', function () {
     return view('layanan');
 })->name('layanan');
-Route::get('/layanan', function () {
-    return view('layanan');
-})->name('layanan');
 Route::get('/kontak', function () {
     return view('kontak');
 })->name('kontak');
@@ -124,7 +121,7 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/pasien',          [DokterPasien::class, 'index'])->name('pasien.index');
         Route::get('/pasien/{pasien}', [DokterPasien::class, 'show'])->name('pasien.show');
-        Route::put('/pasien/{pasien}', [DokterPasien::class, 'update'])->name('pasien.update');
+        Route::put('/pasien/{pasien}', [DokterPasien::class, 'update'])->name('pasien.update'); // sekarang sudah ada method-nya di controller
 
         Route::get('/rekam-medis',                    [DokterRekamMedis::class, 'index'])->name('rekam-medis.index');
         Route::get('/rekam-medis/create/{pendaftaran}',[DokterRekamMedis::class, 'create'])->name('rekam-medis.create');
@@ -166,7 +163,6 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/status', [UserPendaftaran::class, 'status'])->name('status');
         Route::get('/pembayaran', [UserPendaftaran::class, 'pembayaran'])->name('pembayaran');
 
-        Route::get('/status', [UserPendaftaran::class, 'status'])->name('status');
         Route::get('/jadwal-dokter', [\App\Http\Controllers\User\JadwalDokterController::class, 'index'])->name('jadwal-dokter.index');
 
         // ── Rekam Medis ──────────────────────────────

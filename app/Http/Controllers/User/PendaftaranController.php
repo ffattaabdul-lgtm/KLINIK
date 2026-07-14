@@ -46,12 +46,12 @@ class PendaftaranController extends Controller
         }
 
         $validated = $request->validate([
-            'nik'           => 'required|string|max:20|unique:pasiens,nik',
+            'nik'           => 'required|numeric|digits:16|unique:pasiens,nik',
             'nama_lengkap'  => 'required|string|max:255',
             'tempat_lahir'  => 'nullable|string|max:100',
             'tanggal_lahir' => 'required|date|before:today',
             'jenis_kelamin' => 'required|in:L,P',
-            'no_hp'         => 'required|string|max:20',
+            'no_hp'         => 'required|regex:/^[0-9]{10,15}$/',
             'alamat'        => 'required|string|max:1000',
         ]);
 
@@ -168,6 +168,18 @@ class PendaftaranController extends Controller
             return $this->missingPasienRedirect();
         }
 
+        $cek = PendaftaranOnline::where('pasien_id', $pasien->id)
+            ->where('dokter_id', $request->dokter_id)
+            ->where('jadwal_id', $request->jadwal_id)
+            ->whereDate('tanggal_daftar', $request->tanggal_daftar)
+            ->exists();
+
+        if ($cek) {
+            return back()
+                ->withInput()
+                ->with('error', 'Anda sudah melakukan pendaftaran pada jadwal tersebut.');
+        }
+
         // Ambil tarif dari data dokter (relasi ke poli) — TIDAK dari input
         // form/client, supaya biaya tidak bisa dimanipulasi lewat request.
         $dokter = Dokter::with('poli')->findOrFail($request->dokter_id);
@@ -190,6 +202,18 @@ class PendaftaranController extends Controller
         if (! $jadwalValid) {
             return back()->withInput()
                 ->with('error', 'Jadwal yang dipilih tidak sesuai dengan dokter. Silakan ulangi pendaftaran.');
+        }
+
+        $jadwal = Jadwal::findOrFail($request->jadwal_id);
+
+        $total = PendaftaranOnline::where('jadwal_id', $jadwal->id)
+            ->whereDate('tanggal_daftar', $request->tanggal_daftar)
+            ->count();
+
+        if ($total >= $jadwal->kuota) {
+            return back()
+                ->withInput()
+                ->with('error', 'Kuota jadwal sudah penuh.');
         }
 
         // Siapkan data
