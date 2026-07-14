@@ -1,0 +1,401 @@
+/* =============================================
+   KLINIK SEHAT – Dokter CSS
+   File: public/css/dokter.css
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #F1F5F9;
+  color: #1E293B;
+  display: flex;
+  min-height: 100vh;
+  font-size: 14px;
+}
+
+/* ================================================
+   SIDEBAR
+   ================================================ */
+.sidebar {
+  width: 220px; min-height: 100vh;
+  background: #1a2e4a;
+  display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0;
+  z-index: 200; overflow-y: auto;
+  transition: width 0.25s ease;
+}
+.sidebar.collapsed { width: 60px; }
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .nav-section { display: none; }
+.sidebar.collapsed .nav-item { justify-content: center; padding: 12px 0; }
+
+.sidebar-logo {
+  display: flex; align-items: center; gap: 10px;
+  padding: 16px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.logo-icon {
+  width: 38px; height: 38px; background: #2563EB;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 16px; flex-shrink: 0;
+}
+.logo-text { display: flex; flex-direction: column; }
+.logo-name { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 0.4px; }
+.logo-sub  { font-size: 10px; color: #7a9bb5; }
+
+.sidebar-nav { display: flex; flex-direction: column; padding: 8px 0 20px; flex: 1; }
+.nav-section {
+  font-size: 10px; font-weight: 600; color: #5a7a96;
+  letter-spacing: 0.9px; padding: 16px 16px 5px;
+  text-transform: uppercase;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 16px; color: #a8c4d8;
+  text-decoration: none; font-size: 13px; font-weight: 500;
+  border: none; background: none; width: 100%;
+  cursor: pointer; text-align: left;
+  transition: background 0.15s, color 0.15s; white-space: nowrap;
+}
+.nav-item i    { width: 16px; font-size: 13px; flex-shrink: 0; text-align: center; }
+.nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.nav-item.active { background: #2563EB; color: #fff; font-weight: 600; }
+.nav-logout    { color: #f87171; margin-top: 6px; }
+.nav-logout:hover { background: rgba(248,113,113,0.1); color: #fca5a5; }
+
+/* ================================================
+   MAIN WRAPPER
+   ================================================ */
+.main-wrapper {
+  margin-left: 220px; flex: 1;
+  display: flex; flex-direction: column;
+  min-height: 100vh; min-width: 0;
+  transition: margin-left 0.25s;
+}
+.main-wrapper.expanded { margin-left: 60px; }
+
+/* ================================================
+   TOPBAR
+   ================================================ */
+.topbar {
+  position: sticky; top: 0;
+  background: #fff; border-bottom: 1px solid #e8edf2;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 62px; z-index: 100;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.topbar-left  { display: flex; align-items: center; gap: 14px; }
+.topbar-menu  {
+  background: none; border: none; cursor: pointer;
+  font-size: 18px; color: #64748B; padding: 6px; border-radius: 7px;
+}
+.topbar-title { font-size: 17px; font-weight: 600; color: #1E293B; }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.topbar-info  {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: #475569; font-weight: 500;
+}
+.topbar-info i { color: #94A3B8; }
+.topbar-notif {
+  position: relative; cursor: pointer;
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 50%; font-size: 17px; color: #64748B;
+}
+.notif-badge {
+  position: absolute; top: 3px; right: 3px;
+  background: #EF4444; color: #fff;
+  font-size: 9px; font-weight: 700;
+  width: 15px; height: 15px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  border: 2px solid #fff;
+}
+.topbar-user {
+  display: flex; align-items: center; gap: 9px;
+  cursor: pointer; padding: 5px 10px; border-radius: 10px;
+  transition: background 0.15s;
+}
+.topbar-user:hover { background: #F1F5F9; }
+.user-avatar-dokter {
+  width: 36px; height: 36px; background: #2563EB;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 15px; flex-shrink: 0;
+}
+.user-info   { display: flex; flex-direction: column; line-height: 1.3; }
+.user-name   { font-size: 13px; font-weight: 600; color: #1E293B; }
+.user-role   { font-size: 11px; color: #94A3B8; }
+
+/* Alerts */
+.alert {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 24px; font-size: 13px; font-weight: 500;
+}
+.alert-success { background: #DCFCE7; color: #166534; border-bottom: 1px solid #BBF7D0; }
+.alert-error   { background: #FEE2E2; color: #991B1B; border-bottom: 1px solid #FECACA; }
+.alert-close   { margin-left:auto; background:none; border:none; font-size:18px; cursor:pointer; color:inherit; opacity:.5; }
+
+/* ================================================
+   CONTENT
+   ================================================ */
+.content { padding: 22px 24px 36px; flex: 1; }
+
+/* ================================================
+   WELCOME DOKTER
+   ================================================ */
+.welcome-dokter {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22px; gap: 16px;
+}
+.welcome-left h2 { font-size: 22px; font-weight: 700; color: #1E293B; }
+.welcome-left p  { font-size: 13px; color: #64748B; margin-top: 3px; }
+
+.praktik-card {
+  display: flex; align-items: center; gap: 14px;
+  background: #EFF6FF; border: 1px solid #DBEAFE;
+  border-radius: 14px; padding: 14px 20px; flex-shrink: 0;
+}
+.praktik-icon {
+  width: 42px; height: 42px; background: #DBEAFE;
+  border-radius: 12px; color: #2563EB; font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+.praktik-info    { display: flex; flex-direction: column; gap: 2px; }
+.praktik-label   { font-size: 11px; color: #64748B; font-weight: 500; }
+.praktik-tanggal { font-size: 13px; font-weight: 600; color: #1E293B; }
+.praktik-jam     { font-size: 12px; color: #2563EB; font-weight: 600; }
+
+/* ================================================
+   STAT CARDS DOKTER (3 kolom)
+   ================================================ */
+.stat-grid-dokter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px; margin-bottom: 20px;
+}
+.stat-card-dokter {
+  background: #fff; border-radius: 14px;
+  padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  display: flex; align-items: flex-start; gap: 16px;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.stat-card-dokter:hover { box-shadow: 0 6px 18px rgba(0,0,0,0.09); transform: translateY(-1px); }
+
+.stat-icon-dokter {
+  width: 52px; height: 52px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.stat-icon-dokter.blue   { background: #EFF6FF; color: #2563EB; }
+.stat-icon-dokter.green  { background: #F0FDF4; color: #16A34A; }
+.stat-icon-dokter.orange { background: #FFF7ED; color: #EA580C; }
+
+.stat-body-dokter { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.stat-label-dokter { font-size: 12px; color: #64748B; font-weight: 500; }
+.stat-value-dokter { font-size: 32px; font-weight: 700; color: #0F172A; line-height: 1.1; margin: 2px 0; }
+.stat-sub-dokter   { font-size: 11px; color: #94A3B8; margin-bottom: 8px; }
+.stat-link-dokter  {
+  font-size: 12px; font-weight: 600; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.stat-link-dokter.blue   { color: #2563EB; }
+.stat-link-dokter.green  { color: #16A34A; }
+.stat-link-dokter.orange { color: #EA580C; }
+.stat-link-dokter:hover  { text-decoration: underline; }
+
+/* ================================================
+   GRID 2 KOLOM
+   ================================================ */
+.dokter-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 18px; align-items: start;
+}
+.dokter-col-left, .dokter-col-right { display: flex; flex-direction: column; gap: 0; }
+
+/* ================================================
+   CARD DOKTER
+   ================================================ */
+.card-dokter {
+  background: #fff; border-radius: 14px;
+  padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.card-header-dokter {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.card-header-dokter h3 { font-size: 14px; font-weight: 600; color: #1E293B; }
+.link-blue-dokter {
+  font-size: 12px; color: #2563EB; text-decoration: none;
+  font-weight: 500; display: flex; align-items: center; gap: 4px; white-space: nowrap;
+}
+.link-blue-dokter:hover { text-decoration: underline; }
+
+/* ================================================
+   TABLE DOKTER
+   ================================================ */
+.table-dokter { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table-dokter th {
+  text-align: left; padding: 9px 12px;
+  color: #64748B; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.4px;
+  background: #F8FAFC; border-bottom: 1px solid #F1F5F9;
+}
+.table-dokter td {
+  padding: 11px 12px; border-bottom: 1px solid #F8FAFC;
+  color: #334155; vertical-align: middle; font-size: 13px;
+}
+.table-dokter tr:last-child td { border-bottom: none; }
+.table-dokter tr:hover td      { background: #FAFBFF; }
+
+.td-waktu   { font-size: 12px; color: #64748B; white-space: nowrap; font-weight: 500; }
+.td-keluhan { font-size: 12px; color: #64748B; max-width: 180px; }
+
+.pasien-cell  { display: flex; align-items: center; gap: 9px; }
+.avatar-pasien {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: #DBEAFE; color: #2563EB;
+  font-size: 10px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.pasien-nama  { font-size: 13px; font-weight: 600; color: #1E293B; }
+.pasien-umur  { font-size: 11px; color: #94A3B8; }
+
+/* Badge status */
+.badge-dokter {
+  display: inline-block; padding: 4px 12px;
+  border-radius: 999px; font-size: 11px; font-weight: 600;
+}
+.badge-dokter.selesai   { background: #DCFCE7; color: #16A34A; }
+.badge-dokter.diperiksa { background: #DBEAFE; color: #2563EB; }
+.badge-dokter.menunggu  { background: #FEF3C7; color: #D97706; }
+
+.empty-td {
+  text-align: center; color: #94A3B8;
+  padding: 28px; font-size: 13px;
+}
+.empty-td i { margin-right: 6px; }
+
+/* ================================================
+   REKAM MEDIS LIST DOKTER
+   ================================================ */
+.rekam-list-dokter { display: flex; flex-direction: column; gap: 0; }
+.rekam-item-dokter {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border-bottom: 1px solid #F8FAFC;
+}
+.rekam-item-dokter:last-child { border-bottom: none; }
+.rekam-icon-dokter {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: #EDE9FE; color: #7C3AED;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+}
+.rekam-info-dokter    { flex: 1; }
+.rekam-nama           { font-size: 13px; font-weight: 600; color: #1E293B; }
+.rekam-waktu          { font-size: 11px; color: #94A3B8; margin-top: 2px; }
+.rekam-diagnosa-dokter { font-size: 12px; color: #64748B; min-width: 120px; }
+.btn-lihat-detail {
+  font-size: 12px; font-weight: 600; color: #2563EB;
+  text-decoration: none; background: #EFF6FF;
+  border-radius: 8px; padding: 6px 14px; white-space: nowrap;
+  transition: background 0.15s;
+}
+.btn-lihat-detail:hover { background: #DBEAFE; }
+
+/* ================================================
+   PASIEN MENUNGGU
+   ================================================ */
+.pasien-menunggu-list { display: flex; flex-direction: column; gap: 0; }
+.pm-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 0; border-bottom: 1px solid #F8FAFC;
+}
+.pm-item:last-child { border-bottom: none; }
+.pm-nomor {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: #F1F5F9; color: #64748B;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.pm-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #DBEAFE; color: #2563EB;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.pm-info    { flex: 1; }
+.pm-nama    { font-size: 13px; font-weight: 600; color: #1E293B; }
+.pm-detail  { font-size: 11px; color: #94A3B8; margin-top: 1px; }
+.pm-keluhan { font-size: 11px; color: #64748B; min-width: 100px; max-width: 110px; line-height: 1.4; }
+.pm-jam     { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+.pm-waktu        { font-size: 13px; font-weight: 700; color: #F97316; }
+.pm-label-datang { font-size: 10px; color: #F97316; }
+
+.empty-menunggu {
+  text-align: center; padding: 24px;
+  color: #94A3B8; display: flex; flex-direction: column;
+  align-items: center; gap: 8px; font-size: 13px;
+}
+
+.btn-lihat-semua-pasien {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 12px; padding: 10px;
+  background: #F8FAFC; border-radius: 10px;
+  color: #2563EB; font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: background 0.15s;
+}
+.btn-lihat-semua-pasien:hover { background: #EFF6FF; }
+
+/* ================================================
+   NOTIFIKASI DOKTER
+   ================================================ */
+.notif-list-dokter { display: flex; flex-direction: column; gap: 0; }
+.notif-item-dokter {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 0; border-bottom: 1px solid #F8FAFC;
+}
+.notif-item-dokter:last-child { border-bottom: none; }
+.notif-icon-dokter {
+  width: 34px; height: 34px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; flex-shrink: 0;
+}
+.notif-icon-dokter.blue   { background: #DBEAFE; color: #2563EB; }
+.notif-icon-dokter.green  { background: #DCFCE7; color: #16A34A; }
+.notif-icon-dokter.orange { background: #FEF3C7; color: #D97706; }
+.notif-body-dokter  { flex: 1; }
+.notif-title-dokter { font-size: 13px; font-weight: 600; color: #1E293B; }
+.notif-sub-dokter   { font-size: 11px; color: #64748B; margin-top: 2px; }
+.notif-time-dokter  { font-size: 11px; color: #94A3B8; white-space: nowrap; margin-top: 2px; }
+
+/* ================================================
+   RESPONSIVE
+   ================================================ */
+@media (max-width: 1200px) {
+  .dokter-grid { grid-template-columns: 1fr; }
+  .dokter-col-right { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+}
+@media (max-width: 1024px) {
+  .stat-grid-dokter { grid-template-columns: 1fr 1fr; }
+  .welcome-dokter   { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 900px) {
+  .sidebar { width: 60px; }
+  .sidebar .logo-text, .sidebar .nav-section { display: none; }
+  .sidebar .nav-item { justify-content: center; padding: 12px 0; }
+  .main-wrapper { margin-left: 60px; }
+  .dokter-col-right { grid-template-columns: 1fr; }
+  .topbar-info { display: none; }
+}
+@media (max-width: 600px) {
+  .stat-grid-dokter { grid-template-columns: 1fr; }
+  .content { padding: 14px; }
+}

@@ -1,0 +1,288 @@
+<?php
+// ============================================================
+// app/Http/Controllers/user/PendaftaranController.php (updated)
+// ============================================================
+namespace App\Http\Controllers\User;
+
+use App\Http\Controllers\Controller;
+use App\Models\Pasien;
+use App\Models\Dokter;
+use App\Models\Jadwal;
+use App\Models\PendaftaranOnline;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+
+class PendaftaranController extends Controller
+{
+    private function getPasien()
+    {
+        return Pasien::where('user_id', Auth::id())->first();
+    }
+
+    private function missingPasienRedirect()
+    {
+        return redirect()->route('user.pendaftaran.profil-pasien')
+            ->with('error', 'Lengkapi data pasien terlebih dahulu sebelum melakukan pendaftaran online.');
+    }
+
+    public function completeProfile()
+    {
+        $pasien = $this->getPasien();
+
+        if ($pasien) {
+            return redirect()->route('user.pendaftaran.create');
+        }
+
+        return view('user.pendaftaran.profil-pasien', [
+            'user' => Auth::user(),
+        ]);
+    }
+
+    public function storeProfile(Request $request)
+    {
+        if ($this->getPasien()) {
+            return redirect()->route('user.pendaftaran.create');
+        }
+
+        $validated = $request->validate([
+            'nik'           => 'required|string|max:20|unique:pasiens,nik',
+            'nama_lengkap'  => 'required|string|max:255',
+            'tempat_lahir'  => 'nullable|string|max:100',
+            'tanggal_lahir' => 'required|date|before:today',
+            'jenis_kelamin' => 'required|in:L,P',
+            'no_hp'         => 'required|string|max:20',
+            'alamat'        => 'required|string|max:1000',
+        ]);
+
+        $validated['user_id'] = Auth::id();
+
+        Pasien::create($validated);
+
+        return redirect()->route('user.pendaftaran.create')
+            ->with('success', 'Data pasien berhasil dilengkapi. Silakan lanjutkan pendaftaran online.');
+    }
+
+    public function index()
+    {
+        $pasien = $this->getPasien();
+        if (!$pasien) {
+            return $this->missingPasienRedirect();
+        }
+
+        $pendaftarans = PendaftaranOnline::with(['dokter', 'jadwal'])
+            ->where('pasien_id', $pasien->id)
+            ->orderByDesc('tanggal_daftar')
+            ->paginate(10);
+    
+        return view('user.pendaftaran.index', compact('pendaftarans'));
+    }
+
+    /**
+     * Tampilkan form wizard pendaftaran
+     */
+    public function create()
+    {
+        $pasien = $this->getPasien();
+        if (!$pasien) {
+            return $this->missingPasienRedirect();
+        }
+
+        return view('user.pendaftaran.create', compact('pasien'));
+    }
+
+    /**
+     * API: Get daftar Poli aktif (dari tabel polis, sudah termasuk tarif)
+     */
+    public function getPoli()
+    {
+        $polis = \App\Models\Poli::aktif()
+            ->orderBy('nama_poli')
+            ->get(['id', 'nama_poli', 'tarif_konsultasi']);
+
+        return response()->json($polis);
+    }
+
+    /**
+     * API: Get Dokter by Poli (poli_id)
+     */
+    public function getDokterByPoli(Request $request)
+    {
+        $poliId = $request->query('poli_id') ?? $request->query('poli');
+
+        if (!$poliId) {
+            return response()->json([], 400);
+        }
+
+        $dokters = Dokter::with('poli')
+            ->where('poli_id', $poliId)
+            ->whereHas('poli', fn ($q) => $q->where('is_active', true))
+            ->select('id', 'nama_lengkap', 'poli_id')
+            ->orderBy('nama_lengkap')
+            ->get()
+            ->map(fn ($d) => [
+                'id'               => $d->id,
+                'nama_lengkap'     => $d->nama_lengkap,
+                'spesialisasi'     => $d->spesialisasi,
+                'tarif_konsultasi' => $d->tarif_konsultasi,
+            ]);
+
+        return response()->json($dokters);
+    }
+
+    /**
+     * API: Get Jadwal by Dokter
+     */
+    public function getJadwalByDokter(Request $request)
+    {
+        $dokter_id = $request->query('dokter_id');
+        
+        if (!$dokter_id) {
+            return response()->json([], 400);
+        }
+
+        $jadwals = Jadwal::where('dokter_id', $dokter_id)
+            ->select('id', 'hari', 'jam_mulai', 'jam_selesai', 'kuota')
+            ->orderBy('hari')
+            ->get();
+        
+        return response()->json($jadwals);
+    }
+
+    /**
+     * Simpan pendaftaran dari wizard
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'dokter_id'         => 'required|exists:dokters,id',
+            'jadwal_id'         => 'required|exists:jadwals,id',
+            'tanggal_daftar'    => 'required|date|after_or_equal:today',
+            'keluhan_awal'      => 'required|string|max:1000',
+            'metode_pembayaran' => 'required|in:transfer,tunai,qris',
+            'bukti_pembayaran'  => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+        ]);
+
+        $pasien = $this->getPasien();
+        if (!$pasien) {
+            return $this->missingPasienRedirect();
+        }
+
+        // Ambil tarif dari data dokter (relasi ke poli) — TIDAK dari input
+        // form/client, supaya biaya tidak bisa dimanipulasi lewat request.
+        $dokter = Dokter::with('poli')->findOrFail($request->dokter_id);
+
+        // Poli dokter ini harus aktif — mencegah pendaftaran ke poli yang
+        // sudah dinonaktifkan admin (jaga-jaga kalau ada yang manipulasi
+        // request API langsung, bukan lewat wizard di halaman).
+        if (! $dokter->poli || ! $dokter->poli->is_active) {
+            return back()->withInput()
+                ->with('error', 'Poli untuk dokter ini sedang tidak aktif. Silakan pilih dokter/poli lain.');
+        }
+
+        // Pastikan jadwal yang dipilih memang milik dokter yang dipilih
+        // (mencegah kombinasi dokter_id + jadwal_id yang tidak nyambung
+        // kalau request API dimanipulasi dari luar wizard).
+        $jadwalValid = Jadwal::where('id', $request->jadwal_id)
+            ->where('dokter_id', $request->dokter_id)
+            ->exists();
+
+        if (! $jadwalValid) {
+            return back()->withInput()
+                ->with('error', 'Jadwal yang dipilih tidak sesuai dengan dokter. Silakan ulangi pendaftaran.');
+        }
+
+        // Siapkan data
+        $data = [
+            'pasien_id'         => $pasien->id,
+            'dokter_id'         => $request->dokter_id,
+            'jadwal_id'         => $request->jadwal_id,
+            'tanggal_daftar'    => $request->tanggal_daftar,
+            'keluhan_awal'      => $request->keluhan_awal,
+            'metode_pembayaran' => $request->metode_pembayaran,
+            'biaya'             => $dokter->tarif_konsultasi,
+            'status_pembayaran' => 'menunggu',
+            'status_pendaftaran'=> 'menunggu',
+        ];
+
+        // Upload bukti pembayaran jika ada
+        if ($request->hasFile('bukti_pembayaran')) {
+            $path = $request->file('bukti_pembayaran')->store('bukti-pembayaran', 'public');
+            $data['bukti_pembayaran'] = $path;
+        }
+
+        $pendaftaran = PendaftaranOnline::create($data);
+
+        return redirect()->route('user.pendaftaran.show', $pendaftaran->id)
+            ->with('success', 'Pendaftaran berhasil. Menunggu verifikasi admin.');
+    }
+
+    public function show($id)
+    {
+        $pasien      = $this->getPasien();
+        if (!$pasien) {
+            return $this->missingPasienRedirect();
+        }
+
+        $pendaftaran = PendaftaranOnline::with(['pasien','dokter','jadwal','rekamMedis'])
+            ->where('pasien_id', $pasien->id)
+            ->findOrFail($id);
+        return view('user.pendaftaran.show', compact('pendaftaran'));
+    }
+
+    /**
+     * Upload bukti pembayaran (terpisah, untuk jika user belum upload di wizard)
+     */
+    public function uploadBukti(Request $request, $id)
+    {
+        $request->validate([
+            'bukti_pembayaran' => 'required|file|mimes:jpg,jpeg,png,pdf|max:2048',
+        ]);
+
+        $pasien      = $this->getPasien();
+        if (!$pasien) {
+            return $this->missingPasienRedirect();
+        }
+
+        $pendaftaran = PendaftaranOnline::where('pasien_id', $pasien->id)->findOrFail($id);
+
+        if ($pendaftaran->bukti_pembayaran) {
+            Storage::disk('public')->delete($pendaftaran->bukti_pembayaran);
+        }
+
+        $path = $request->file('bukti_pembayaran')->store('bukti-pembayaran', 'public');
+        $pendaftaran->update(['bukti_pembayaran' => $path]);
+
+        return redirect()->route('user.pendaftaran.show', $id)
+            ->with('success', 'Bukti pembayaran berhasil diupload. Menunggu verifikasi admin.');
+    }
+
+    public function status()
+    {
+        $pasien       = $this->getPasien();
+        if (!$pasien) {
+            return $this->missingPasienRedirect();
+        }
+
+        $pendaftarans = PendaftaranOnline::with(['dokter','jadwal'])
+            ->where('pasien_id', $pasien->id)
+            ->latest()->get();
+        return view('user.pendaftaran.status', compact('pendaftarans'));
+    }
+
+    public function pembayaran()
+    {
+        $pasien = $this->getPasien();
+        if (!$pasien) {
+            return $this->missingPasienRedirect();
+        }
+
+        $pendaftarans = PendaftaranOnline::with(['dokter', 'jadwal'])
+            ->where('pasien_id', $pasien->id)
+            ->orderByDesc('tanggal_daftar')
+            ->paginate(10);
+    
+        return view('user.pendaftaran.pembayaran', compact('pendaftarans'));
+    }
+
+}
