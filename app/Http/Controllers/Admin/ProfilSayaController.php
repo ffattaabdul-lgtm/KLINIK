@@ -25,7 +25,9 @@ class ProfilSayaController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
-            'role' => ['required', 'string', 'max:50'],
+            // 'role' sengaja TIDAK divalidasi/diupdate di sini.
+            // Form ini untuk edit profil diri sendiri, bukan untuk ubah hak akses.
+            // Perubahan role hanya boleh lewat Admin\UserController (kelola user lain).
             'no_hp' => ['nullable', 'string', 'max:20'],
             'jenis_kelamin' => ['nullable', 'in:Laki-laki,Perempuan'],
             'tanggal_lahir' => ['nullable', 'date'],

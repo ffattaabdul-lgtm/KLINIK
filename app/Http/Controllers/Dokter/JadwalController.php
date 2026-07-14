@@ -122,7 +122,7 @@ class JadwalController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'hari'        => 'required|in:Senin,Selasa,Rabu,Kamis,Jumat,Sabtu,Minggu',
             'jam_mulai'   => 'required',
             'jam_selesai' => 'required|after:jam_mulai',
@@ -131,7 +131,7 @@ class JadwalController extends Controller
         ]);
 
         $dokter = $this->getDokter();
-        Jadwal::create(array_merge($request->all(), ['dokter_id' => $dokter->id]));
+        Jadwal::create(array_merge($validated, ['dokter_id' => $dokter->id]));
 
         return redirect()->route('dokter.jadwal.index')->with('success', 'Jadwal berhasil ditambahkan.');
     }

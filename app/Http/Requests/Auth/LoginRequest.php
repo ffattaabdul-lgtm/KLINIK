@@ -50,6 +50,17 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // Akun yang dinonaktifkan admin (is_active = false) tidak boleh
+        // tetap login walau email/password-nya benar.
+        if (! Auth::user()->is_active) {
+            Auth::logout();
+            RateLimiter::hit($this->throttleKey());
+
+            throw ValidationException::withMessages([
+                'email' => 'Akun Anda telah dinonaktifkan. Silakan hubungi admin klinik.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 
