@@ -4,10 +4,10 @@
 @section('page-title', 'Tambah Poli')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <a href="{{ route('admin.poli.index') }}">Poli</a>
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Tambah Poli</span>
+<span class="bc-sep">/</span>
+<a href="{{ route('admin.poli.index') }}">Poli</a>
+<span class="bc-sep">/</span>
+<span class="bc-current">Tambah Poli</span>
 @endsection
 
 @section('content')
@@ -31,7 +31,7 @@
     <div class="pf-group">
       <label>Nama Poli <span class="pf-required">*</span></label>
       <input type="text" id="namaPoli" name="nama_poli" value="{{ old('nama_poli') }}"
-             placeholder="Contoh: Dokter Umum" required autocomplete="off">
+        placeholder="Contoh: Dokter Umum" required autocomplete="off">
       @error('nama_poli') <small class="pf-error">{{ $message }}</small> @enderror
     </div>
 

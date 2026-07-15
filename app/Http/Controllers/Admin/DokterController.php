@@ -19,10 +19,10 @@ class DokterController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('nama_lengkap', 'like', "%$search%")
-                ->orWhere('no_hp', 'like', "%$search%")
-                ->orWhere('sip', 'like', "%$search%")
-                ->orWhereHas('poli', fn($p) => $p->where('nama_poli', 'like', "%$search%"))
-                ->orWhereHas('user', fn($u) => $u->where('email', 'like', "%$search%"));
+                    ->orWhere('no_hp', 'like', "%$search%")
+                    ->orWhere('sip', 'like', "%$search%")
+                    ->orWhereHas('poli', fn($p) => $p->where('nama_poli', 'like', "%$search%"))
+                    ->orWhereHas('user', fn($u) => $u->where('email', 'like', "%$search%"));
             });
         }
 

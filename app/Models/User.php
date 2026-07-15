@@ -88,8 +88,8 @@ class User extends Authenticatable
 
         return $query->where(function ($q) use ($search) {
             $q->where('name', 'like', "%{$search}%")
-              ->orWhere('email', 'like', "%{$search}%")
-              ->orWhere('no_hp', 'like', "%{$search}%");
+                ->orWhere('email', 'like', "%{$search}%")
+                ->orWhere('no_hp', 'like', "%{$search}%");
         });
     }
 

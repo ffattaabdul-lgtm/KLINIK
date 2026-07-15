@@ -5,19 +5,70 @@
 
 @push('styles')
 <style>
-.detail-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 28px; max-width: 560px; }
-.detail-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #F1F5F9; }
-.detail-row:last-child { border-bottom: none; }
-.detail-label { font-size: 13px; color: #64748B; }
-.detail-value { font-size: 13px; font-weight: 600; color: #0F172A; }
-.btn-cancel {
-    display: inline-block; margin-top: 20px; padding: 10px 22px; background: #fff; color: #374151;
-    border: 1px solid #E2E8F0; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none;
-}
-.btn-cancel:hover { background: #F8FAFC; }
-.badge-status { display: inline-flex; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-.badge-aktif    { background: #DCFCE7; color: #15803D; }
-.badge-nonaktif { background: #FEE2E2; color: #B91C1C; }
+    .detail-card {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 28px;
+        max-width: 560px;
+    }
+
+    .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-bottom: 1px solid #F1F5F9;
+    }
+
+    .detail-row:last-child {
+        border-bottom: none;
+    }
+
+    .detail-label {
+        font-size: 13px;
+        color: #64748B;
+    }
+
+    .detail-value {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0F172A;
+    }
+
+    .btn-cancel {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 22px;
+        background: #fff;
+        color: #374151;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .btn-cancel:hover {
+        background: #F8FAFC;
+    }
+
+    .badge-status {
+        display: inline-flex;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .badge-aktif {
+        background: #DCFCE7;
+        color: #15803D;
+    }
+
+    .badge-nonaktif {
+        background: #FEE2E2;
+        color: #B91C1C;
+    }
 </style>
 @endpush
 

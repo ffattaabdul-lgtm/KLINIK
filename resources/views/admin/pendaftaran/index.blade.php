@@ -4,8 +4,8 @@
 @section('page-title', 'Pendaftaran Online')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Pendaftaran Online</span>
+<span class="bc-sep">/</span>
+<span class="bc-current">Pendaftaran Online</span>
 @endsection
 
 @section('content')
@@ -65,16 +65,16 @@
     </select>
 
     <div class="date-range-wrap">
-      <input type="date" name="tanggal_mulai" value="{{ request('tanggal_mulai') }}" class="form-input date-input"/>
+      <input type="date" name="tanggal_mulai" value="{{ request('tanggal_mulai') }}" class="form-input date-input" />
       <span class="date-sep">-</span>
-      <input type="date" name="tanggal_akhir" value="{{ request('tanggal_akhir') }}" class="form-input date-input"/>
+      <input type="date" name="tanggal_akhir" value="{{ request('tanggal_akhir') }}" class="form-input date-input" />
     </div>
 
     <div class="search-wrap">
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
       <input type="text" name="search" value="{{ request('search') }}"
-             placeholder="Cari pasien, dokter, atau no. pendaftaran..."
-             class="input-search"/>
+        placeholder="Cari pasien, dokter, atau no. pendaftaran..."
+        class="input-search" />
     </div>
 
     <button type="submit" class="btn-filter">
@@ -118,13 +118,13 @@
       <tbody>
         @forelse($pendaftarans as $p)
         @php
-          $namaPendaftar = $p->pasien->nama_lengkap ?? $p->pasien->user->name ?? '-';
-          $kontakPendaftar = $p->pasien->no_hp ?? $p->pasien->user->email ?? '-';
+        $namaPendaftar = $p->pasien->nama_lengkap ?? $p->pasien->user->name ?? '-';
+        $kontakPendaftar = $p->pasien->no_hp ?? $p->pasien->user->email ?? '-';
         @endphp
         <tr class="{{ $selected && $selected->id === $p->id ? 'row-selected' : '' }}">
           <td>
             <a href="{{ route('admin.pendaftaran.index', array_merge(request()->except('detail'), ['detail'=>$p->id])) }}"
-               class="no-daftar-link">
+              class="no-daftar-link">
               {{ $p->no_pendaftaran }}
             </a>
           </td>
@@ -150,7 +150,7 @@
           </td>
           <td>
             <a href="{{ route('admin.pendaftaran.index', array_merge(request()->except('detail'), ['detail'=>$p->id])) }}"
-               class="btn-aksi view" title="Lihat Detail">
+              class="btn-aksi view" title="Lihat Detail">
               <i class="fa-solid fa-eye"></i>
             </a>
           </td>
@@ -174,28 +174,28 @@
       </span>
       <div class="pagination-links">
         @if($pendaftarans->onFirstPage())
-          <span class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></span>
+        <span class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></span>
         @else
-          <a href="{{ $pendaftarans->previousPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-left"></i></a>
+        <a href="{{ $pendaftarans->previousPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-left"></i></a>
         @endif
 
         @foreach($pendaftarans->getUrlRange(max(1,$pendaftarans->currentPage()-2), min($pendaftarans->lastPage(),$pendaftarans->currentPage()+2)) as $page => $url)
-          @if($page == $pendaftarans->currentPage())
-            <span class="page-btn active">{{ $page }}</span>
-          @else
-            <a href="{{ $url }}" class="page-btn">{{ $page }}</a>
-          @endif
+        @if($page == $pendaftarans->currentPage())
+        <span class="page-btn active">{{ $page }}</span>
+        @else
+        <a href="{{ $url }}" class="page-btn">{{ $page }}</a>
+        @endif
         @endforeach
 
         @if($pendaftarans->lastPage() > $pendaftarans->currentPage() + 2)
-          <span class="page-btn disabled">...</span>
-          <a href="{{ $pendaftarans->url($pendaftarans->lastPage()) }}" class="page-btn">{{ $pendaftarans->lastPage() }}</a>
+        <span class="page-btn disabled">...</span>
+        <a href="{{ $pendaftarans->url($pendaftarans->lastPage()) }}" class="page-btn">{{ $pendaftarans->lastPage() }}</a>
         @endif
 
         @if($pendaftarans->hasMorePages())
-          <a href="{{ $pendaftarans->nextPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-right"></i></a>
+        <a href="{{ $pendaftarans->nextPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-right"></i></a>
         @else
-          <span class="page-btn disabled"><i class="fa-solid fa-chevron-right"></i></span>
+        <span class="page-btn disabled"><i class="fa-solid fa-chevron-right"></i></span>
         @endif
       </div>
     </div>
@@ -204,7 +204,7 @@
   {{-- ── PANEL DETAIL PENDAFTARAN (kanan) ── --}}
   @if($selected)
   @php
-    $namaPendaftarSelected = $selected->pasien->nama_lengkap ?? $selected->pasien->user->name ?? '-';
+  $namaPendaftarSelected = $selected->pasien->nama_lengkap ?? $selected->pasien->user->name ?? '-';
   @endphp
   <div class="detail-panel">
     <div class="detail-panel-header">
@@ -272,11 +272,11 @@
           <span class="kv-label">Bukti Pembayaran</span>
           <span class="kv-value">
             @if($selected->bukti_pembayaran)
-              <a href="{{ asset('storage/'.$selected->bukti_pembayaran) }}" target="_blank" class="link-bukti">
-                {{ basename($selected->bukti_pembayaran) }} <i class="fa-solid fa-download"></i>
-              </a>
+            <a href="{{ asset('storage/'.$selected->bukti_pembayaran) }}" target="_blank" class="link-bukti">
+              {{ basename($selected->bukti_pembayaran) }} <i class="fa-solid fa-download"></i>
+            </a>
             @else
-              -
+            -
             @endif
           </span>
         </div>
@@ -319,16 +319,16 @@
         <div class="form-group">
           <label class="form-label">Status Baru</label>
           <select name="status_pendaftaran" class="form-input">
-            <option value="menunggu"   {{ $selected->status_pendaftaran==='menunggu' ? 'selected':'' }}>Menunggu Konfirmasi</option>
-            <option value="diperiksa"  {{ $selected->status_pendaftaran==='diperiksa' ? 'selected':'' }}>Dikonfirmasi (Diperiksa)</option>
-            <option value="selesai"    {{ $selected->status_pendaftaran==='selesai' ? 'selected':'' }}>Dikonfirmasi (Selesai)</option>
+            <option value="menunggu" {{ $selected->status_pendaftaran==='menunggu' ? 'selected':'' }}>Menunggu Konfirmasi</option>
+            <option value="diperiksa" {{ $selected->status_pendaftaran==='diperiksa' ? 'selected':'' }}>Dikonfirmasi (Diperiksa)</option>
+            <option value="selesai" {{ $selected->status_pendaftaran==='selesai' ? 'selected':'' }}>Dikonfirmasi (Selesai)</option>
             <option value="dibatalkan" {{ $selected->status_pendaftaran==='dibatalkan' ? 'selected':'' }}>Dibatalkan</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label">Catatan (opsional)</label>
           <textarea name="catatan_admin" rows="3" class="form-input form-textarea"
-                    placeholder="Catatan tambahan...">{{ $selected->catatan_admin }}</textarea>
+            placeholder="Catatan tambahan...">{{ $selected->catatan_admin }}</textarea>
         </div>
       </div>
       <div class="modal-footer">
@@ -355,15 +355,15 @@
         <div class="form-group">
           <label class="form-label">Tanggal Baru</label>
           <input type="date" name="tanggal_daftar" class="form-input"
-                value="{{ $selected->tanggal_daftar }}" required/>
+            value="{{ $selected->tanggal_daftar }}" required />
         </div>
         <div class="form-group">
           <label class="form-label">Jadwal Dokter Baru</label>
           <select name="jadwal_id" class="form-input" required>
             @foreach(\App\Models\Jadwal::where('dokter_id', $selected->dokter_id)->get() as $j)
-              <option value="{{ $j->id }}" {{ $selected->jadwal_id == $j->id ? 'selected':'' }}>
-                {{ $j->hari }}, {{ $j->jam_mulai }} - {{ $j->jam_selesai }}
-              </option>
+            <option value="{{ $j->id }}" {{ $selected->jadwal_id == $j->id ? 'selected':'' }}>
+              {{ $j->hari }}, {{ $j->jam_mulai }} - {{ $j->jam_selesai }}
+            </option>
             @endforeach
           </select>
         </div>
@@ -394,7 +394,7 @@
     <form method="POST" action="{{ route('admin.pendaftaran.status', $selected->id) }}">
       @csrf
       @method('PATCH')
-      <input type="hidden" name="status_pendaftaran" value="dibatalkan"/>
+      <input type="hidden" name="status_pendaftaran" value="dibatalkan" />
       <div class="modal-body">
         <div class="warning-box">
           <i class="fa-solid fa-triangle-exclamation"></i>
@@ -403,7 +403,7 @@
         <div class="form-group" style="margin-top:14px;">
           <label class="form-label">Alasan Pembatalan</label>
           <textarea name="catatan_admin" rows="3" class="form-input form-textarea"
-                    placeholder="Tulis alasan pembatalan..."></textarea>
+            placeholder="Tulis alasan pembatalan..."></textarea>
         </div>
       </div>
       <div class="modal-footer">
@@ -419,206 +419,460 @@
 
 @push('styles')
 <style>
-/* =============================================
+  /* =============================================
    CSS KHUSUS HALAMAN PENDAFTARAN ONLINE
    (langsung di blade, tidak dipisah file)
    ============================================= */
 
-/* ── Stat cards re-use dari pasien.css, jika belum ada admin.css sudah cover dasar ── */
+  /* ── Stat cards re-use dari pasien.css, jika belum ada admin.css sudah cover dasar ── */
 
-/* Date range filter */
-.date-range-wrap {
-  display: flex; align-items: center; gap: 6px;
-}
-.date-input { width: 140px; padding: 9px 10px; font-size: 12px; }
-.date-sep   { color: #94A3B8; font-size: 13px; }
+  /* Date range filter */
+  .date-range-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
 
-/* Layout 2 kolom: tabel + panel detail */
-.pendaftaran-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-  align-items: start;
-}
-.pendaftaran-layout.has-detail {
-  grid-template-columns: 1fr 420px;
-}
+  .date-input {
+    width: 140px;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
 
-.pendaftaran-list-card { overflow: visible; }
-.list-card-header {
-  padding: 16px 20px 0;
-  font-size: 15px; font-weight: 600; color: #1E293B;
-}
-.list-card-header h3 { font-size: 15px; font-weight: 600; }
+  .date-sep {
+    color: #94A3B8;
+    font-size: 13px;
+  }
 
-.row-selected td { background: #EFF6FF !important; }
+  /* Layout 2 kolom: tabel + panel detail */
+  .pendaftaran-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
+  }
 
-.no-daftar-link {
-  color: #2563EB; font-weight: 600; font-size: 13px;
-  text-decoration: none;
-}
-.no-daftar-link:hover { text-decoration: underline; }
+  .pendaftaran-layout.has-detail {
+    grid-template-columns: 1fr 420px;
+  }
 
-.pasien-nama-table { font-size: 13px; font-weight: 600; color: #1E293B; }
-.pasien-hp-table   { font-size: 11px; color: #94A3B8; margin-top: 1px; }
-.dokter-nama-table { font-size: 13px; font-weight: 600; color: #1E293B; }
-.dokter-spes-table { font-size: 11px; color: #94A3B8; margin-top: 1px; }
+  .pendaftaran-list-card {
+    overflow: visible;
+  }
 
-.td-tgl-jam { font-size: 12px; color: #475569; white-space: nowrap; }
-.jam-table  { font-size: 11px; color: #94A3B8; }
+  .list-card-header {
+    padding: 16px 20px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E293B;
+  }
 
-/* Badge status pendaftaran (3 status visual) */
-.badge-pendaftaran {
-  display: inline-block; padding: 3px 12px;
-  border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
-}
-.badge-pendaftaran.menunggu     { background: #FEF3C7; color: #D97706; }
-.badge-pendaftaran.dikonfirmasi { background: #DCFCE7; color: #16A34A; }
-.badge-pendaftaran.dibatalkan   { background: #FEE2E2; color: #DC2626; }
-.badge-pendaftaran.sm { padding: 2px 9px; font-size: 10px; }
+  .list-card-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+  }
 
-/* ── PANEL DETAIL ── */
-.detail-panel {
-  background: #fff; border-radius: 14px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  display: flex; flex-direction: column;
-  max-height: calc(100vh - 220px);
-  position: sticky; top: 88px;
-}
-.detail-panel-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 18px; border-bottom: 1px solid #F1F5F9;
-  flex-shrink: 0;
-}
-.detail-panel-title { display: flex; align-items: center; gap: 10px; }
-.detail-panel-title h3 { font-size: 15px; font-weight: 600; color: #1E293B; }
-.detail-close {
-  width: 28px; height: 28px; border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  color: #94A3B8; text-decoration: none; font-size: 13px;
-  transition: background 0.15s;
-}
-.detail-close:hover { background: #F1F5F9; color: #475569; }
+  .row-selected td {
+    background: #EFF6FF !important;
+  }
 
-.detail-panel-body {
-  padding: 16px 18px; overflow-y: auto; flex: 1;
-}
-.detail-section-title {
-  font-size: 12px; font-weight: 700; color: #1E293B;
-  margin: 16px 0 10px; text-transform: uppercase; letter-spacing: 0.3px;
-}
-.detail-section-title:first-child { margin-top: 0; }
+  .no-daftar-link {
+    color: #2563EB;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+  }
 
-.detail-kv-list { display: flex; flex-direction: column; gap: 9px; }
-.detail-kv {
-  display: grid; grid-template-columns: 130px 1fr; gap: 8px;
-  font-size: 12.5px; align-items: start;
-}
-.kv-label { color: #94A3B8; }
-.kv-value { color: #1E293B; font-weight: 500; word-break: break-word; }
+  .no-daftar-link:hover {
+    text-decoration: underline;
+  }
 
-.detail-pasien-box {
-  display: flex; gap: 12px;
-  background: #F8FAFC; border-radius: 10px; padding: 12px;
-}
-.detail-pasien-avatar {
-  width: 42px; height: 42px; border-radius: 50%;
-  background: linear-gradient(135deg,#DBEAFE,#EDE9FE);
-  color: #2563EB; font-size: 13px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0;
-}
+  .pasien-nama-table {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1E293B;
+  }
 
-.link-bukti { color: #2563EB; text-decoration: none; font-size: 12px; }
-.link-bukti:hover { text-decoration: underline; }
+  .pasien-hp-table {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 1px;
+  }
 
-/* Tombol aksi panel detail */
-.detail-panel-actions {
-  display: flex; flex-direction: column; gap: 8px;
-  padding: 14px 18px; border-top: 1px solid #F1F5F9; flex-shrink: 0;
-}
-.btn-ubah-status, .btn-reschedule, .btn-batalkan {
-  width: 100%; padding: 10px; border-radius: 9px;
-  font-size: 13px; font-weight: 600; cursor: pointer;
-  transition: background 0.15s; font-family: 'Inter', sans-serif;
-}
-.btn-ubah-status {
-  background: #2563EB; color: #fff; border: none;
-}
-.btn-ubah-status:hover { background: #1D4ED8; }
-.btn-reschedule {
-  background: #fff; color: #475569; border: 1px solid #E2E8F0;
-}
-.btn-reschedule:hover { background: #F8FAFC; }
-.btn-batalkan {
-  background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA;
-}
-.btn-batalkan:hover { background: #FEE2E2; }
+  .dokter-nama-table {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1E293B;
+  }
 
-/* ── MODAL ── */
-.modal-overlay {
-  display: none; position: fixed; inset: 0;
-  background: rgba(15,23,42,0.45); z-index: 1000;
-  align-items: center; justify-content: center;
-  padding: 20px;
-}
-.modal-overlay.show { display: flex; }
-.modal-box {
-  background: #fff; border-radius: 14px;
-  width: 100%; max-width: 460px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-  max-height: 90vh; overflow-y: auto;
-}
-.modal-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 20px; border-bottom: 1px solid #F1F5F9;
-}
-.modal-header h3 { font-size: 15px; font-weight: 600; color: #1E293B; }
-.modal-close {
-  background: none; border: none; cursor: pointer;
-  color: #94A3B8; font-size: 16px; padding: 4px;
-}
-.modal-close:hover { color: #475569; }
-.modal-body   { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-.modal-footer {
-  display: flex; justify-content: flex-end; gap: 10px;
-  padding: 14px 20px; border-top: 1px solid #F1F5F9;
-}
-.btn-danger-submit {
-  background: #DC2626; color: #fff; border: none; border-radius: 9px;
-  padding: 9px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
-  transition: background 0.15s; font-family: 'Inter', sans-serif;
-}
-.btn-danger-submit:hover { background: #B91C1C; }
+  .dokter-spes-table {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 1px;
+  }
 
-.warning-box {
-  display: flex; gap: 12px;
-  background: #FFFBEB; border: 1px solid #FDE68A;
-  border-radius: 10px; padding: 14px;
-}
-.warning-box i { color: #D97706; font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-.warning-box p { font-size: 13px; color: #92400E; line-height: 1.5; }
+  .td-tgl-jam {
+    font-size: 12px;
+    color: #475569;
+    white-space: nowrap;
+  }
 
-/* Responsive */
-@media (max-width: 1300px) {
-  .pendaftaran-layout.has-detail { grid-template-columns: 1fr; }
-  .detail-panel { position: static; max-height: none; }
-}
-@media (max-width: 900px) {
-  .date-range-wrap { flex-wrap: wrap; }
-  .date-input { width: 120px; }
-  .detail-kv { grid-template-columns: 1fr; }
-}
+  .jam-table {
+    font-size: 11px;
+    color: #94A3B8;
+  }
+
+  /* Badge status pendaftaran (3 status visual) */
+  .badge-pendaftaran {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .badge-pendaftaran.menunggu {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+
+  .badge-pendaftaran.dikonfirmasi {
+    background: #DCFCE7;
+    color: #16A34A;
+  }
+
+  .badge-pendaftaran.dibatalkan {
+    background: #FEE2E2;
+    color: #DC2626;
+  }
+
+  .badge-pendaftaran.sm {
+    padding: 2px 9px;
+    font-size: 10px;
+  }
+
+  /* ── PANEL DETAIL ── */
+  .detail-panel {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 220px);
+    position: sticky;
+    top: 88px;
+  }
+
+  .detail-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid #F1F5F9;
+    flex-shrink: 0;
+  }
+
+  .detail-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .detail-panel-title h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E293B;
+  }
+
+  .detail-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+
+  .detail-close:hover {
+    background: #F1F5F9;
+    color: #475569;
+  }
+
+  .detail-panel-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .detail-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 16px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .detail-section-title:first-child {
+    margin-top: 0;
+  }
+
+  .detail-kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .detail-kv {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 8px;
+    font-size: 12.5px;
+    align-items: start;
+  }
+
+  .kv-label {
+    color: #94A3B8;
+  }
+
+  .kv-value {
+    color: #1E293B;
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  .detail-pasien-box {
+    display: flex;
+    gap: 12px;
+    background: #F8FAFC;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .detail-pasien-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .link-bukti {
+    color: #2563EB;
+    text-decoration: none;
+    font-size: 12px;
+  }
+
+  .link-bukti:hover {
+    text-decoration: underline;
+  }
+
+  /* Tombol aksi panel detail */
+  .detail-panel-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 18px;
+    border-top: 1px solid #F1F5F9;
+    flex-shrink: 0;
+  }
+
+  .btn-ubah-status,
+  .btn-reschedule,
+  .btn-batalkan {
+    width: 100%;
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-ubah-status {
+    background: #2563EB;
+    color: #fff;
+    border: none;
+  }
+
+  .btn-ubah-status:hover {
+    background: #1D4ED8;
+  }
+
+  .btn-reschedule {
+    background: #fff;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+  }
+
+  .btn-reschedule:hover {
+    background: #F8FAFC;
+  }
+
+  .btn-batalkan {
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+  }
+
+  .btn-batalkan:hover {
+    background: #FEE2E2;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+
+  .modal-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E293B;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #94A3B8;
+    font-size: 16px;
+    padding: 4px;
+  }
+
+  .modal-close:hover {
+    color: #475569;
+  }
+
+  .modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid #F1F5F9;
+  }
+
+  .btn-danger-submit {
+    background: #DC2626;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-danger-submit:hover {
+    background: #B91C1C;
+  }
+
+  .warning-box {
+    display: flex;
+    gap: 12px;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .warning-box i {
+    color: #D97706;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .warning-box p {
+    font-size: 13px;
+    color: #92400E;
+    line-height: 1.5;
+  }
+
+  /* Responsive */
+  @media (max-width: 1300px) {
+    .pendaftaran-layout.has-detail {
+      grid-template-columns: 1fr;
+    }
+
+    .detail-panel {
+      position: static;
+      max-height: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .date-range-wrap {
+      flex-wrap: wrap;
+    }
+
+    .date-input {
+      width: 120px;
+    }
+
+    .detail-kv {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 @endpush
 
 @push('scripts')
 <script>
-// Tutup modal jika klik di luar box
-document.querySelectorAll('.modal-overlay').forEach(overlay => {
-  overlay.addEventListener('click', function(e) {
-    if (e.target === overlay) overlay.classList.remove('show');
+  // Tutup modal jika klik di luar box
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) overlay.classList.remove('show');
+    });
   });
-});
 </script>
 @endpush

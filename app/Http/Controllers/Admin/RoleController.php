@@ -12,7 +12,7 @@ class RoleController extends Controller
 {
     public function index()
     {
-        $users = User::select('id','name','email','role')->get();
+        $users = User::select('id', 'name', 'email', 'role')->get();
         return view('admin.role.index', compact('users'));
     }
 

@@ -4,8 +4,8 @@
 @section('page-title', 'Verifikasi Pembayaran')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Verifikasi Pembayaran</span>
+<span class="bc-sep">/</span>
+<span class="bc-current">Verifikasi Pembayaran</span>
 @endsection
 
 @section('content')
@@ -59,29 +59,29 @@
 
     <select name="status" class="select-filter-pasien" onchange="this.form.submit()">
       <option value="semua" {{ !request('status') || request('status')==='semua' ? 'selected':'' }}>Semua Status</option>
-      <option value="menunggu"  {{ request('status')==='menunggu' ? 'selected':'' }}>Menunggu Verifikasi</option>
-      <option value="lunas"     {{ request('status')==='lunas' ? 'selected':'' }}>Terverifikasi</option>
-      <option value="ditolak"   {{ request('status')==='ditolak' ? 'selected':'' }}>Ditolak</option>
+      <option value="menunggu" {{ request('status')==='menunggu' ? 'selected':'' }}>Menunggu Verifikasi</option>
+      <option value="lunas" {{ request('status')==='lunas' ? 'selected':'' }}>Terverifikasi</option>
+      <option value="ditolak" {{ request('status')==='ditolak' ? 'selected':'' }}>Ditolak</option>
     </select>
 
     <div class="date-range-wrap">
-      <input type="date" name="tanggal_mulai" value="{{ request('tanggal_mulai') }}" class="form-input date-input"/>
+      <input type="date" name="tanggal_mulai" value="{{ request('tanggal_mulai') }}" class="form-input date-input" />
       <span class="date-sep">-</span>
-      <input type="date" name="tanggal_akhir" value="{{ request('tanggal_akhir') }}" class="form-input date-input"/>
+      <input type="date" name="tanggal_akhir" value="{{ request('tanggal_akhir') }}" class="form-input date-input" />
     </div>
 
     <select name="metode" class="select-filter-pasien" onchange="this.form.submit()">
       <option value="semua" {{ !request('metode') || request('metode')==='semua' ? 'selected':'' }}>Semua Metode Pembayaran</option>
       <option value="transfer" {{ request('metode')==='transfer' ? 'selected':'' }}>Transfer Bank</option>
-      <option value="tunai"    {{ request('metode')==='tunai' ? 'selected':'' }}>Tunai</option>
-      <option value="qris"     {{ request('metode')==='qris' ? 'selected':'' }}>QRIS</option>
+      <option value="tunai" {{ request('metode')==='tunai' ? 'selected':'' }}>Tunai</option>
+      <option value="qris" {{ request('metode')==='qris' ? 'selected':'' }}>QRIS</option>
     </select>
 
     <div class="search-wrap">
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
       <input type="text" name="search" value="{{ request('search') }}"
-             placeholder="Cari nama pasien atau no. transaksi..."
-             class="input-search"/>
+        placeholder="Cari nama pasien atau no. transaksi..."
+        class="input-search" />
     </div>
 
     <button type="submit" class="btn-filter">
@@ -129,7 +129,7 @@
         <tr class="{{ $selected && $selected->id === $p->id ? 'row-selected' : '' }}">
           <td>
             <a href="{{ route('admin.pembayaran.index', array_merge(request()->except('detail'), ['detail'=>$p->id])) }}"
-               class="no-daftar-link">
+              class="no-daftar-link">
               {{ $p->no_invoice }}
             </a>
           </td>
@@ -154,7 +154,7 @@
           <td>
             <p class="dokter-nama-table">{{ ucfirst($p->metode_pembayaran) === 'Transfer' ? 'Transfer Bank' : ucfirst($p->metode_pembayaran) }}</p>
             @if($p->metode_pembayaran === 'transfer')
-              <p class="dokter-spes-table">BCA</p>
+            <p class="dokter-spes-table">BCA</p>
             @endif
           </td>
           <td>
@@ -164,7 +164,7 @@
           </td>
           <td>
             <a href="{{ route('admin.pembayaran.index', array_merge(request()->except('detail'), ['detail'=>$p->id])) }}"
-               class="btn-aksi view" title="Lihat Detail">
+              class="btn-aksi view" title="Lihat Detail">
               <i class="fa-solid fa-eye"></i>
             </a>
           </td>
@@ -188,28 +188,28 @@
       </span>
       <div class="pagination-links">
         @if($pembayarans->onFirstPage())
-          <span class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></span>
+        <span class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></span>
         @else
-          <a href="{{ $pembayarans->previousPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-left"></i></a>
+        <a href="{{ $pembayarans->previousPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-left"></i></a>
         @endif
 
         @foreach($pembayarans->getUrlRange(max(1,$pembayarans->currentPage()-2), min($pembayarans->lastPage(),$pembayarans->currentPage()+2)) as $page => $url)
-          @if($page == $pembayarans->currentPage())
-            <span class="page-btn active">{{ $page }}</span>
-          @else
-            <a href="{{ $url }}" class="page-btn">{{ $page }}</a>
-          @endif
+        @if($page == $pembayarans->currentPage())
+        <span class="page-btn active">{{ $page }}</span>
+        @else
+        <a href="{{ $url }}" class="page-btn">{{ $page }}</a>
+        @endif
         @endforeach
 
         @if($pembayarans->lastPage() > $pembayarans->currentPage() + 2)
-          <span class="page-btn disabled">...</span>
-          <a href="{{ $pembayarans->url($pembayarans->lastPage()) }}" class="page-btn">{{ $pembayarans->lastPage() }}</a>
+        <span class="page-btn disabled">...</span>
+        <a href="{{ $pembayarans->url($pembayarans->lastPage()) }}" class="page-btn">{{ $pembayarans->lastPage() }}</a>
         @endif
 
         @if($pembayarans->hasMorePages())
-          <a href="{{ $pembayarans->nextPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-right"></i></a>
+        <a href="{{ $pembayarans->nextPageUrl() }}" class="page-btn"><i class="fa-solid fa-chevron-right"></i></a>
         @else
-          <span class="page-btn disabled"><i class="fa-solid fa-chevron-right"></i></span>
+        <span class="page-btn disabled"><i class="fa-solid fa-chevron-right"></i></span>
         @endif
       </div>
     </div>
@@ -257,7 +257,7 @@
           <span class="kv-label">No. Pendaftaran</span>
           <span class="kv-value">
             <a href="{{ route('admin.pendaftaran.index', ['detail' => $selected->id]) }}"
-               class="no-daftar-link">{{ $selected->no_pendaftaran }}</a>
+              class="no-daftar-link">{{ $selected->no_pendaftaran }}</a>
           </span>
         </div>
       </div>
@@ -326,31 +326,31 @@
       {{-- Bukti Pembayaran --}}
       <p class="detail-section-title">Bukti Pembayaran</p>
       @if($selected->bukti_pembayaran)
-        @php
-          $ext = strtolower(pathinfo($selected->bukti_pembayaran, PATHINFO_EXTENSION));
-          $isImage = in_array($ext, ['jpg','jpeg','png','gif','webp']);
-          $url = asset('storage/' . $selected->bukti_pembayaran);
-        @endphp
-        @if($isImage)
-          <div class="bukti-preview">
-            <img src="{{ $url }}" alt="Bukti Pembayaran" class="bukti-img"/>
-          </div>
-        @else
-          <div class="bukti-file">
-            <i class="fa-solid fa-file-pdf bukti-file-icon"></i>
-            <div class="bukti-file-info">
-              <p class="bukti-file-name">{{ basename($selected->bukti_pembayaran) }}</p>
-              <a href="{{ $url }}" target="_blank" class="bukti-file-link">
-                <i class="fa-solid fa-download"></i> Download Bukti
-              </a>
-            </div>
-          </div>
-        @endif
+      @php
+      $ext = strtolower(pathinfo($selected->bukti_pembayaran, PATHINFO_EXTENSION));
+      $isImage = in_array($ext, ['jpg','jpeg','png','gif','webp']);
+      $url = asset('storage/' . $selected->bukti_pembayaran);
+      @endphp
+      @if($isImage)
+      <div class="bukti-preview">
+        <img src="{{ $url }}" alt="Bukti Pembayaran" class="bukti-img" />
+      </div>
       @else
-        <div class="bukti-empty">
-          <i class="fa-solid fa-image fa-2x"></i>
-          <p>Belum ada bukti pembayaran diunggah.</p>
+      <div class="bukti-file">
+        <i class="fa-solid fa-file-pdf bukti-file-icon"></i>
+        <div class="bukti-file-info">
+          <p class="bukti-file-name">{{ basename($selected->bukti_pembayaran) }}</p>
+          <a href="{{ $url }}" target="_blank" class="bukti-file-link">
+            <i class="fa-solid fa-download"></i> Download Bukti
+          </a>
         </div>
+      </div>
+      @endif
+      @else
+      <div class="bukti-empty">
+        <i class="fa-solid fa-image fa-2x"></i>
+        <p>Belum ada bukti pembayaran diunggah.</p>
+      </div>
       @endif
 
     </div>
@@ -359,20 +359,20 @@
     @if($selected->status_pembayaran === 'menunggu')
     <div class="detail-panel-actions">
       <button type="button" class="btn-verifikasi"
-              onclick="document.getElementById('modalVerifikasi').classList.add('show')">
+        onclick="document.getElementById('modalVerifikasi').classList.add('show')">
         Verifikasi Pembayaran
       </button>
       <button type="button" class="btn-batalkan"
-              onclick="document.getElementById('modalTolak').classList.add('show')">
+        onclick="document.getElementById('modalTolak').classList.add('show')">
         Tolak Pembayaran
       </button>
       <a href="{{ route('admin.pembayaran.index', request()->except('detail')) }}"
-         class="btn-kembali">Kembali</a>
+        class="btn-kembali">Kembali</a>
     </div>
     @else
     <div class="detail-panel-actions">
       <a href="{{ route('admin.pembayaran.index', request()->except('detail')) }}"
-         class="btn-kembali" style="text-align:center;">Kembali</a>
+        class="btn-kembali" style="text-align:center;">Kembali</a>
     </div>
     @endif
   </div>
@@ -388,14 +388,14 @@
     <div class="modal-header">
       <h3>Verifikasi Pembayaran</h3>
       <button type="button" class="modal-close"
-              onclick="document.getElementById('modalVerifikasi').classList.remove('show')">
+        onclick="document.getElementById('modalVerifikasi').classList.remove('show')">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
     <form method="POST" action="{{ route('admin.pembayaran.verifikasi', $selected->id) }}">
       @csrf
       @method('PATCH')
-      <input type="hidden" name="status_pembayaran" value="lunas"/>
+      <input type="hidden" name="status_pembayaran" value="lunas" />
       <div class="modal-body">
         <div class="konfirmasi-box">
           <i class="fa-solid fa-circle-check" style="color:#16A34A; font-size:40px;"></i>
@@ -415,12 +415,12 @@
         <div class="form-group">
           <label class="form-label">Catatan (opsional)</label>
           <textarea name="catatan_admin" rows="2" class="form-input form-textarea"
-                    placeholder="Catatan verifikasi...">{{ $selected->catatan_admin }}</textarea>
+            placeholder="Catatan verifikasi...">{{ $selected->catatan_admin }}</textarea>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-cancel"
-                onclick="document.getElementById('modalVerifikasi').classList.remove('show')">
+          onclick="document.getElementById('modalVerifikasi').classList.remove('show')">
           Batal
         </button>
         <button type="submit" class="btn-submit">
@@ -437,14 +437,14 @@
     <div class="modal-header">
       <h3>Tolak Pembayaran</h3>
       <button type="button" class="modal-close"
-              onclick="document.getElementById('modalTolak').classList.remove('show')">
+        onclick="document.getElementById('modalTolak').classList.remove('show')">
         <i class="fa-solid fa-xmark"></i>
       </button>
     </div>
     <form method="POST" action="{{ route('admin.pembayaran.verifikasi', $selected->id) }}">
       @csrf
       @method('PATCH')
-      <input type="hidden" name="status_pembayaran" value="ditolak"/>
+      <input type="hidden" name="status_pembayaran" value="ditolak" />
       <div class="modal-body">
         <div class="warning-box">
           <i class="fa-solid fa-triangle-exclamation"></i>
@@ -457,12 +457,12 @@
         <div class="form-group" style="margin-top:14px;">
           <label class="form-label">Alasan Penolakan <span class="required">*</span></label>
           <textarea name="catatan_admin" rows="3" class="form-input form-textarea"
-                    placeholder="Tulis alasan penolakan pembayaran..." required></textarea>
+            placeholder="Tulis alasan penolakan pembayaran..." required></textarea>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn-cancel"
-                onclick="document.getElementById('modalTolak').classList.remove('show')">
+          onclick="document.getElementById('modalTolak').classList.remove('show')">
           Batal
         </button>
         <button type="submit" class="btn-danger-submit">
@@ -478,220 +478,568 @@
 
 @push('styles')
 <style>
-/* =============================================
+  /* =============================================
    CSS KHUSUS HALAMAN VERIFIKASI PEMBAYARAN
    ============================================= */
 
-/* Date range */
-.date-range-wrap { display: flex; align-items: center; gap: 6px; }
-.date-input      { width: 140px; padding: 9px 10px; font-size: 12px; }
-.date-sep        { color: #94A3B8; font-size: 13px; }
+  /* Date range */
+  .date-range-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
 
-/* Layout 2 kolom */
-.pendaftaran-layout {
-  display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start;
-}
-.pendaftaran-layout.has-detail { grid-template-columns: 1fr 400px; }
+  .date-input {
+    width: 140px;
+    padding: 9px 10px;
+    font-size: 12px;
+  }
 
-.list-card-header { padding: 16px 20px 0; }
-.list-card-header h3 { font-size: 15px; font-weight: 600; color: #1E293B; }
+  .date-sep {
+    color: #94A3B8;
+    font-size: 13px;
+  }
 
-.row-selected td { background: #EFF6FF !important; }
+  /* Layout 2 kolom */
+  .pendaftaran-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
+  }
 
-.no-daftar-link { color: #2563EB; font-weight: 600; font-size: 13px; text-decoration: none; }
-.no-daftar-link:hover { text-decoration: underline; }
+  .pendaftaran-layout.has-detail {
+    grid-template-columns: 1fr 400px;
+  }
 
-.pasien-nama-table { font-size: 13px; font-weight: 600; color: #1E293B; }
-.pasien-hp-table   { font-size: 11px; color: #94A3B8; margin-top: 1px; }
-.dokter-nama-table { font-size: 13px; font-weight: 600; color: #1E293B; }
-.dokter-spes-table { font-size: 11px; color: #94A3B8; margin-top: 1px; }
-.td-tgl-jam        { font-size: 12px; color: #475569; white-space: nowrap; }
-.jam-table         { font-size: 11px; color: #94A3B8; }
-.td-nominal        { font-size: 13px; font-weight: 700; color: #1E293B; white-space: nowrap; }
+  .list-card-header {
+    padding: 16px 20px 0;
+  }
 
-/* Badge pembayaran */
-.badge-pembayaran {
-  display: inline-block; padding: 3px 10px;
-  border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap;
-}
-.badge-pembayaran.menunggu { background: #FEF3C7; color: #D97706; }
-.badge-pembayaran.lunas    { background: #DCFCE7; color: #16A34A; }
-.badge-pembayaran.ditolak  { background: #FEE2E2; color: #DC2626; }
-.badge-pembayaran.sm       { padding: 2px 8px; font-size: 10px; }
+  .list-card-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E293B;
+  }
 
-/* Panel detail */
-.detail-panel {
-  background: #fff; border-radius: 14px;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  display: flex; flex-direction: column;
-  max-height: calc(100vh - 200px);
-  position: sticky; top: 88px;
-}
-.detail-panel-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 16px 18px; border-bottom: 1px solid #F1F5F9; flex-shrink: 0;
-}
-.detail-panel-title { display: flex; align-items: center; gap: 10px; }
-.detail-panel-title h3 { font-size: 15px; font-weight: 600; color: #1E293B; }
-.detail-close {
-  width: 28px; height: 28px; border-radius: 8px;
-  display: flex; align-items: center; justify-content: center;
-  color: #94A3B8; text-decoration: none; font-size: 13px; transition: background 0.15s;
-}
-.detail-close:hover { background: #F1F5F9; color: #475569; }
+  .row-selected td {
+    background: #EFF6FF !important;
+  }
 
-.detail-panel-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
-.detail-section-title {
-  font-size: 12px; font-weight: 700; color: #1E293B;
-  margin: 16px 0 10px; text-transform: uppercase; letter-spacing: 0.3px;
-}
-.detail-section-title:first-child { margin-top: 0; }
+  .no-daftar-link {
+    color: #2563EB;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+  }
 
-.detail-kv-list { display: flex; flex-direction: column; gap: 9px; }
-.detail-kv {
-  display: grid; grid-template-columns: 140px 1fr; gap: 8px;
-  font-size: 12.5px; align-items: start;
-}
-.kv-label   { color: #94A3B8; }
-.kv-value   { color: #1E293B; font-weight: 500; word-break: break-word; }
-.kv-nominal { font-size: 15px; font-weight: 700; color: #1E293B; }
+  .no-daftar-link:hover {
+    text-decoration: underline;
+  }
 
-.detail-pasien-box {
-  display: flex; gap: 12px;
-  background: #F8FAFC; border-radius: 10px; padding: 12px;
-}
-.detail-pasien-avatar {
-  width: 40px; height: 40px; border-radius: 50%;
-  background: linear-gradient(135deg,#DBEAFE,#EDE9FE);
-  color: #2563EB; font-size: 13px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-}
+  .pasien-nama-table {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1E293B;
+  }
 
-/* Bukti pembayaran */
-.bukti-preview {
-  border-radius: 10px; overflow: hidden;
-  border: 1px solid #E2E8F0; margin-top: 4px;
-}
-.bukti-img {
-  width: 100%; max-height: 200px; object-fit: cover;
-  display: block; cursor: pointer; transition: opacity 0.15s;
-}
-.bukti-img:hover { opacity: 0.9; }
-.bukti-file {
-  display: flex; align-items: center; gap: 12px;
-  background: #F8FAFC; border: 1px solid #E2E8F0;
-  border-radius: 10px; padding: 14px;
-}
-.bukti-file-icon { font-size: 28px; color: #EF4444; flex-shrink: 0; }
-.bukti-file-info { flex: 1; }
-.bukti-file-name { font-size: 13px; font-weight: 600; color: #1E293B; margin-bottom: 4px; }
-.bukti-file-link { font-size: 12px; color: #2563EB; text-decoration: none; display: flex; align-items: center; gap: 4px; }
-.bukti-file-link:hover { text-decoration: underline; }
-.bukti-empty {
-  text-align: center; padding: 24px; color: #94A3B8;
-  display: flex; flex-direction: column; align-items: center; gap: 8px;
-}
-.bukti-empty p { font-size: 13px; }
+  .pasien-hp-table {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 1px;
+  }
 
-/* Tombol aksi panel */
-.detail-panel-actions {
-  display: flex; flex-direction: column; gap: 8px;
-  padding: 14px 18px; border-top: 1px solid #F1F5F9; flex-shrink: 0;
-}
-.btn-verifikasi {
-  width: 100%; padding: 10px; background: #16A34A; color: #fff;
-  border: none; border-radius: 9px; font-size: 13px; font-weight: 600;
-  cursor: pointer; transition: background 0.15s; font-family: 'Inter', sans-serif;
-}
-.btn-verifikasi:hover { background: #15803D; }
-.btn-batalkan {
-  width: 100%; padding: 10px; background: #FEF2F2; color: #DC2626;
-  border: 1px solid #FECACA; border-radius: 9px; font-size: 13px; font-weight: 600;
-  cursor: pointer; transition: background 0.15s; font-family: 'Inter', sans-serif;
-}
-.btn-batalkan:hover { background: #FEE2E2; }
-.btn-kembali {
-  display: block; width: 100%; padding: 10px;
-  background: #fff; color: #475569;
-  border: 1px solid #E2E8F0; border-radius: 9px;
-  font-size: 13px; font-weight: 600; text-decoration: none;
-  text-align: center; transition: background 0.15s;
-}
-.btn-kembali:hover { background: #F8FAFC; }
+  .dokter-nama-table {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1E293B;
+  }
 
-/* Modal */
-.modal-overlay {
-  display: none; position: fixed; inset: 0;
-  background: rgba(15,23,42,0.45); z-index: 1000;
-  align-items: center; justify-content: center; padding: 20px;
-}
-.modal-overlay.show { display: flex; }
-.modal-box {
-  background: #fff; border-radius: 14px;
-  width: 100%; max-width: 460px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-  max-height: 90vh; overflow-y: auto;
-}
-.modal-header {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 20px; border-bottom: 1px solid #F1F5F9;
-}
-.modal-header h3 { font-size: 15px; font-weight: 600; color: #1E293B; }
-.modal-close {
-  background: none; border: none; cursor: pointer;
-  color: #94A3B8; font-size: 16px; padding: 4px;
-}
-.modal-close:hover { color: #475569; }
-.modal-body   { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-.modal-footer {
-  display: flex; justify-content: flex-end; gap: 10px;
-  padding: 14px 20px; border-top: 1px solid #F1F5F9;
-}
-.btn-danger-submit {
-  background: #DC2626; color: #fff; border: none; border-radius: 9px;
-  padding: 9px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
-  transition: background 0.15s; font-family: 'Inter', sans-serif;
-  display: flex; align-items: center; gap: 6px;
-}
-.btn-danger-submit:hover { background: #B91C1C; }
+  .dokter-spes-table {
+    font-size: 11px;
+    color: #94A3B8;
+    margin-top: 1px;
+  }
 
-/* Konfirmasi box */
-.konfirmasi-box {
-  display: flex; gap: 14px; align-items: flex-start;
-  background: #F0FDF4; border: 1px solid #BBF7D0;
-  border-radius: 10px; padding: 16px;
-}
-.konfirmasi-title { font-size: 14px; font-weight: 600; color: #15803D; margin-bottom: 6px; }
-.konfirmasi-sub   { font-size: 12px; color: #166534; line-height: 1.5; }
+  .td-tgl-jam {
+    font-size: 12px;
+    color: #475569;
+    white-space: nowrap;
+  }
 
-/* Warning box */
-.warning-box {
-  display: flex; gap: 12px;
-  background: #FFFBEB; border: 1px solid #FDE68A;
-  border-radius: 10px; padding: 14px;
-}
-.warning-box i { color: #D97706; font-size: 18px; flex-shrink: 0; margin-top: 1px; }
-.warning-box p { font-size: 13px; color: #92400E; line-height: 1.5; }
+  .jam-table {
+    font-size: 11px;
+    color: #94A3B8;
+  }
 
-/* Responsive */
-@media (max-width: 1300px) {
-  .pendaftaran-layout.has-detail { grid-template-columns: 1fr; }
-  .detail-panel { position: static; max-height: none; }
-}
-@media (max-width: 900px) {
-  .date-range-wrap { flex-wrap: wrap; }
-  .date-input      { width: 120px; }
-  .detail-kv       { grid-template-columns: 1fr; }
-}
+  .td-nominal {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1E293B;
+    white-space: nowrap;
+  }
+
+  /* Badge pembayaran */
+  .badge-pembayaran {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .badge-pembayaran.menunggu {
+    background: #FEF3C7;
+    color: #D97706;
+  }
+
+  .badge-pembayaran.lunas {
+    background: #DCFCE7;
+    color: #16A34A;
+  }
+
+  .badge-pembayaran.ditolak {
+    background: #FEE2E2;
+    color: #DC2626;
+  }
+
+  .badge-pembayaran.sm {
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+
+  /* Panel detail */
+  .detail-panel {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 200px);
+    position: sticky;
+    top: 88px;
+  }
+
+  .detail-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    border-bottom: 1px solid #F1F5F9;
+    flex-shrink: 0;
+  }
+
+  .detail-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .detail-panel-title h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E293B;
+  }
+
+  .detail-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94A3B8;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.15s;
+  }
+
+  .detail-close:hover {
+    background: #F1F5F9;
+    color: #475569;
+  }
+
+  .detail-panel-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .detail-section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 16px 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+  }
+
+  .detail-section-title:first-child {
+    margin-top: 0;
+  }
+
+  .detail-kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .detail-kv {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 8px;
+    font-size: 12.5px;
+    align-items: start;
+  }
+
+  .kv-label {
+    color: #94A3B8;
+  }
+
+  .kv-value {
+    color: #1E293B;
+    font-weight: 500;
+    word-break: break-word;
+  }
+
+  .kv-nominal {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1E293B;
+  }
+
+  .detail-pasien-box {
+    display: flex;
+    gap: 12px;
+    background: #F8FAFC;
+    border-radius: 10px;
+    padding: 12px;
+  }
+
+  .detail-pasien-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
+    color: #2563EB;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* Bukti pembayaran */
+  .bukti-preview {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #E2E8F0;
+    margin-top: 4px;
+  }
+
+  .bukti-img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+
+  .bukti-img:hover {
+    opacity: 0.9;
+  }
+
+  .bukti-file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .bukti-file-icon {
+    font-size: 28px;
+    color: #EF4444;
+    flex-shrink: 0;
+  }
+
+  .bukti-file-info {
+    flex: 1;
+  }
+
+  .bukti-file-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 4px;
+  }
+
+  .bukti-file-link {
+    font-size: 12px;
+    color: #2563EB;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .bukti-file-link:hover {
+    text-decoration: underline;
+  }
+
+  .bukti-empty {
+    text-align: center;
+    padding: 24px;
+    color: #94A3B8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bukti-empty p {
+    font-size: 13px;
+  }
+
+  /* Tombol aksi panel */
+  .detail-panel-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 18px;
+    border-top: 1px solid #F1F5F9;
+    flex-shrink: 0;
+  }
+
+  .btn-verifikasi {
+    width: 100%;
+    padding: 10px;
+    background: #16A34A;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-verifikasi:hover {
+    background: #15803D;
+  }
+
+  .btn-batalkan {
+    width: 100%;
+    padding: 10px;
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .btn-batalkan:hover {
+    background: #FEE2E2;
+  }
+
+  .btn-kembali {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #fff;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.15s;
+  }
+
+  .btn-kembali:hover {
+    background: #F8FAFC;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-bottom: 1px solid #F1F5F9;
+  }
+
+  .modal-header h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1E293B;
+  }
+
+  .modal-close {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #94A3B8;
+    font-size: 16px;
+    padding: 4px;
+  }
+
+  .modal-close:hover {
+    color: #475569;
+  }
+
+  .modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px;
+    border-top: 1px solid #F1F5F9;
+  }
+
+  .btn-danger-submit {
+    background: #DC2626;
+    color: #fff;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-danger-submit:hover {
+    background: #B91C1C;
+  }
+
+  /* Konfirmasi box */
+  .konfirmasi-box {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .konfirmasi-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #15803D;
+    margin-bottom: 6px;
+  }
+
+  .konfirmasi-sub {
+    font-size: 12px;
+    color: #166534;
+    line-height: 1.5;
+  }
+
+  /* Warning box */
+  .warning-box {
+    display: flex;
+    gap: 12px;
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 14px;
+  }
+
+  .warning-box i {
+    color: #D97706;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .warning-box p {
+    font-size: 13px;
+    color: #92400E;
+    line-height: 1.5;
+  }
+
+  /* Responsive */
+  @media (max-width: 1300px) {
+    .pendaftaran-layout.has-detail {
+      grid-template-columns: 1fr;
+    }
+
+    .detail-panel {
+      position: static;
+      max-height: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .date-range-wrap {
+      flex-wrap: wrap;
+    }
+
+    .date-input {
+      width: 120px;
+    }
+
+    .detail-kv {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 @endpush
 
 @push('scripts')
 <script>
-document.querySelectorAll('.modal-overlay').forEach(overlay => {
-  overlay.addEventListener('click', function(e) {
-    if (e.target === overlay) overlay.classList.remove('show');
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) overlay.classList.remove('show');
+    });
   });
-});
 </script>
 @endpush

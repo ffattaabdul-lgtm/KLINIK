@@ -18,9 +18,9 @@ class PendaftaranController extends Controller
             $s = $request->search;
             $query->where(function ($q) use ($s) {
                 $q->where('nomor_antrian', 'like', "%$s%")
-                ->orWhereHas('pasien', fn($p) => $p->where('nama_lengkap', 'like', "%$s%"))
-                ->orWhereHas('pasien.user', fn($u) => $u->where('name', 'like', "%$s%"))
-                ->orWhereHas('dokter', fn($d) => $d->where('nama_lengkap', 'like', "%$s%"));
+                    ->orWhereHas('pasien', fn($p) => $p->where('nama_lengkap', 'like', "%$s%"))
+                    ->orWhereHas('pasien.user', fn($u) => $u->where('name', 'like', "%$s%"))
+                    ->orWhereHas('dokter', fn($d) => $d->where('nama_lengkap', 'like', "%$s%"));
             });
         }
 
@@ -57,8 +57,12 @@ class PendaftaranController extends Controller
         }
 
         return view('admin.pendaftaran.index', compact(
-            'pendaftarans', 'totalPendaftaran', 'menungguKonfirmasi',
-            'dikonfirmasi', 'dibatalkan', 'selected'
+            'pendaftarans',
+            'totalPendaftaran',
+            'menungguKonfirmasi',
+            'dikonfirmasi',
+            'dibatalkan',
+            'selected'
         ));
     }
 

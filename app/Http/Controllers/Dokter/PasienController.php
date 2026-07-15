@@ -31,7 +31,7 @@ class PasienController extends Controller
             $s = $request->search;
             $base->whereHas('pasien', function ($q) use ($s) {
                 $q->where('nama_lengkap', 'like', "%{$s}%")
-                ->orWhere('no_hp', 'like', "%{$s}%");
+                    ->orWhere('no_hp', 'like', "%{$s}%");
             });
         }
 
@@ -63,7 +63,12 @@ class PasienController extends Controller
             ->count();
 
         return view('dokter.pasien.index', compact(
-            'pasiens', 'dokter', 'totalPasien', 'menunggu', 'selesai', 'baruBulanIni'
+            'pasiens',
+            'dokter',
+            'totalPasien',
+            'menunggu',
+            'selesai',
+            'baruBulanIni'
         ));
     }
 

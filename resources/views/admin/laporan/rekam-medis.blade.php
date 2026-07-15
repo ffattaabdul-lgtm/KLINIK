@@ -17,21 +17,28 @@
   <table class="report-table">
     <thead>
       <tr>
-        <th>No</th><th>Tanggal</th><th>Pasien</th><th>Dokter</th><th>Diagnosa</th><th>Tindakan</th>
+        <th>No</th>
+        <th>Tanggal</th>
+        <th>Pasien</th>
+        <th>Dokter</th>
+        <th>Diagnosa</th>
+        <th>Tindakan</th>
       </tr>
     </thead>
     <tbody>
       @forelse($rekamMedis as $i => $rekam)
-        <tr>
-          <td>{{ $rekamMedis->firstItem() + $i }}</td>
-          <td>{{ \Carbon\Carbon::parse($rekam->tanggal_periksa)->isoFormat('D MMM YYYY') }}</td>
-          <td>{{ $rekam->pasien->nama_lengkap ?? '-' }}</td>
-          <td>dr. {{ $rekam->dokter->nama_lengkap ?? '-' }}</td>
-          <td>{{ $rekam->diagnosa ?? '-' }}</td>
-          <td>{{ $rekam->tindakan ?? '-' }}</td>
-        </tr>
+      <tr>
+        <td>{{ $rekamMedis->firstItem() + $i }}</td>
+        <td>{{ \Carbon\Carbon::parse($rekam->tanggal_periksa)->isoFormat('D MMM YYYY') }}</td>
+        <td>{{ $rekam->pasien->nama_lengkap ?? '-' }}</td>
+        <td>dr. {{ $rekam->dokter->nama_lengkap ?? '-' }}</td>
+        <td>{{ $rekam->diagnosa ?? '-' }}</td>
+        <td>{{ $rekam->tindakan ?? '-' }}</td>
+      </tr>
       @empty
-        <tr><td colspan="6" class="empty-row">Tidak ada rekam medis pada periode ini.</td></tr>
+      <tr>
+        <td colspan="6" class="empty-row">Tidak ada rekam medis pada periode ini.</td>
+      </tr>
       @endforelse
     </tbody>
   </table>

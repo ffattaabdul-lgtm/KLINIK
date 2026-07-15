@@ -24,13 +24,13 @@ class RekamMedisController extends Controller
             $search = $request->search;
             $pasienQuery->where(function ($q) use ($search) {
                 $q->where('nama_lengkap', 'like', "%$search%")
-                ->orWhere('nik', 'like', "%$search%");
+                    ->orWhere('nik', 'like', "%$search%");
             });
         }
 
         // Urutkan berdasarkan kunjungan terakhir (subquery ke rekam_medis)
         $pasienQuery->withMax('rekamMedis as kunjungan_terakhir', 'tanggal_periksa')
-                    ->orderByDesc('kunjungan_terakhir');
+            ->orderByDesc('kunjungan_terakhir');
 
         $pasiens = $pasienQuery->paginate(10)->withQueryString();
 
@@ -124,12 +124,11 @@ class RekamMedisController extends Controller
 
         // 2. Load view khusus cetak PDF dan lempar datanya
         $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('admin.rekam-medis.pdf', compact('rekam'));
-        
+
         // 3. Set ukuran kertas A4 potrait
         $pdf->setPaper('a4', 'portrait');
 
         // 4. Langsung download filenya
         return $pdf->download('Rekam_Medis_' . ($rekam->pasien->nama ?? 'Pasien') . '.pdf');
     }
-
 }

@@ -5,9 +5,20 @@
 
 @push('styles')
 <style>
-  .breadcrumb-profil { font-size: 12.5px; color: #94A3B8; margin: -10px 0 18px; }
-  .breadcrumb-profil a { color: #94A3B8; text-decoration: none; }
-  .breadcrumb-profil a:hover { text-decoration: underline; }
+  .breadcrumb-profil {
+    font-size: 12.5px;
+    color: #94A3B8;
+    margin: -10px 0 18px;
+  }
+
+  .breadcrumb-profil a {
+    color: #94A3B8;
+    text-decoration: none;
+  }
+
+  .breadcrumb-profil a:hover {
+    text-decoration: underline;
+  }
 
   /* ===== Header Card ===== */
   .profil-header-card {
@@ -20,133 +31,420 @@
     align-items: flex-start;
     justify-content: space-between;
     gap: 24px;
-    box-shadow: 0 1px 3px rgba(15,23,42,0.05);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
     margin-bottom: 20px;
   }
-  .profil-header-left { display: flex; align-items: flex-start; gap: 20px; }
 
-  .profil-avatar-wrap { position: relative; flex-shrink: 0; }
+  .profil-header-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .profil-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+
   .profil-avatar {
-    width: 92px; height: 92px; border-radius: 50%;
-    background: #E2E8F0; color: #94A3B8;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 34px; overflow: hidden; border: 4px solid #fff;
-    box-shadow: 0 2px 8px rgba(15,23,42,0.08);
-  }
-  .profil-avatar img { width: 100%; height: 100%; object-fit: cover; }
-  .profil-avatar-cam {
-    position: absolute; right: 2px; bottom: 2px;
-    width: 28px; height: 28px; border-radius: 50%;
-    background: #2563EB; color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; border: 3px solid #fff; cursor: pointer;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: #94A3B8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    overflow: hidden;
+    border: 4px solid #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
   }
 
-  .profil-name-row { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
-  .profil-name { font-size: 21px; font-weight: 800; color: #0F172A; }
-  .badge-role-pasien {
-    font-size: 11px; font-weight: 700; color: #2563EB;
-    background: #EFF6FF; border: 1px solid #BFDBFE;
-    padding: 3px 10px; border-radius: 999px;
+  .profil-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .profil-meta { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
-  .profil-meta-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #475569; }
-  .profil-meta-item i { width: 16px; color: #94A3B8; text-align: center; }
+
+  .profil-avatar-cam {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #2563EB;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    border: 3px solid #fff;
+    cursor: pointer;
+  }
+
+  .profil-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .profil-name {
+    font-size: 21px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+
+  .badge-role-pasien {
+    font-size: 11px;
+    font-weight: 700;
+    color: #2563EB;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  .profil-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .profil-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #475569;
+  }
+
+  .profil-meta-item i {
+    width: 16px;
+    color: #94A3B8;
+    text-align: center;
+  }
 
   .btn-edit-profil {
-    display: flex; align-items: center; gap: 8px;
-    background: #fff; color: #2563EB; border: 1px solid #BFDBFE;
-    padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 700;
-    text-decoration: none; white-space: nowrap; flex-shrink: 0;
-    box-shadow: 0 1px 2px rgba(15,23,42,0.04);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    color: #2563EB;
+    border: 1px solid #BFDBFE;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   }
-  .btn-edit-profil:hover { background: #EFF6FF; }
+
+  .btn-edit-profil:hover {
+    background: #EFF6FF;
+  }
 
   /* ===== Content Grid ===== */
-  .profil-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+  .profil-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
 
   .info-icon-badge {
-    width: 34px; height: 34px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
   }
-  .info-icon-badge.blue  { background: #EFF6FF; color: #2563EB; }
-  .info-icon-badge.green { background: #F0FDF4; color: #16A34A; }
-  .info-icon-badge.orange{ background: #FFF7ED; color: #EA580C; }
 
-  .card-title-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-  .card-title-row h3 { font-size: 14.5px; font-weight: 700; color: #0F172A; }
+  .info-icon-badge.blue {
+    background: #EFF6FF;
+    color: #2563EB;
+  }
+
+  .info-icon-badge.green {
+    background: #F0FDF4;
+    color: #16A34A;
+  }
+
+  .info-icon-badge.orange {
+    background: #FFF7ED;
+    color: #EA580C;
+  }
+
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .card-title-row h3 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #0F172A;
+  }
 
   /* Key-value rows (Informasi Pribadi) */
-  .kv-list { display: flex; flex-direction: column; }
-  .kv-row {
-    display: flex; align-items: flex-start; gap: 14px;
-    padding: 12px 0; border-bottom: 1px solid #F1F5F9;
+  .kv-list {
+    display: flex;
+    flex-direction: column;
   }
-  .kv-row:last-child { border-bottom: none; }
-  .kv-icon { width: 15px; color: #94A3B8; font-size: 13px; margin-top: 2px; }
-  .kv-label { width: 130px; flex-shrink: 0; font-size: 12.5px; color: #64748B; }
-  .kv-sep { width: 8px; flex-shrink: 0; color: #CBD5E1; }
-  .kv-value { font-size: 13px; font-weight: 600; color: #1E293B; line-height: 1.5; }
+
+  .kv-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #F1F5F9;
+  }
+
+  .kv-row:last-child {
+    border-bottom: none;
+  }
+
+  .kv-icon {
+    width: 15px;
+    color: #94A3B8;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .kv-label {
+    width: 130px;
+    flex-shrink: 0;
+    font-size: 12.5px;
+    color: #64748B;
+  }
+
+  .kv-sep {
+    width: 8px;
+    flex-shrink: 0;
+    color: #CBD5E1;
+  }
+
+  .kv-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1E293B;
+    line-height: 1.5;
+  }
 
   /* Informasi Kesehatan mini cards */
-  .kesehatan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .kesehatan-box {
-    background: #F8FAFC; border-radius: 12px; padding: 14px;
-    display: flex; align-items: flex-start; gap: 10px;
+  .kesehatan-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
   }
-  .kesehatan-box .ico {
-    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center; font-size: 14px;
-  }
-  .kesehatan-box .ico.blue   { background: #EFF6FF; color: #2563EB; }
-  .kesehatan-box .ico.orange { background: #FFF7ED; color: #EA580C; }
-  .kesehatan-box .ico.yellow { background: #FEFCE8; color: #CA8A04; }
-  .kesehatan-box .ico.purple { background: #F5F3FF; color: #7C3AED; }
-  .kesehatan-box .ico.red    { background: #FEF2F2; color: #DC2626; }
-  .kesehatan-box .ico.teal   { background: #F0FDFA; color: #0D9488; }
-  .kesehatan-box .lbl { font-size: 11.5px; color: #64748B; margin-bottom: 3px; }
-  .kesehatan-box .val { font-size: 15px; font-weight: 800; color: #0F172A; line-height: 1.2; }
-  .kesehatan-box .val.muted { color: #94A3B8; font-weight: 700; font-size: 14px; }
-  .kesehatan-box .sub-note { font-size: 10.5px; color: #94A3B8; margin-top: 2px; font-weight: 600; }
 
-  .card-user.mt-gap { margin-top: 18px; }
+  .kesehatan-box {
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .kesehatan-box .ico {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .kesehatan-box .ico.blue {
+    background: #EFF6FF;
+    color: #2563EB;
+  }
+
+  .kesehatan-box .ico.orange {
+    background: #FFF7ED;
+    color: #EA580C;
+  }
+
+  .kesehatan-box .ico.yellow {
+    background: #FEFCE8;
+    color: #CA8A04;
+  }
+
+  .kesehatan-box .ico.purple {
+    background: #F5F3FF;
+    color: #7C3AED;
+  }
+
+  .kesehatan-box .ico.red {
+    background: #FEF2F2;
+    color: #DC2626;
+  }
+
+  .kesehatan-box .ico.teal {
+    background: #F0FDFA;
+    color: #0D9488;
+  }
+
+  .kesehatan-box .lbl {
+    font-size: 11.5px;
+    color: #64748B;
+    margin-bottom: 3px;
+  }
+
+  .kesehatan-box .val {
+    font-size: 15px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.2;
+  }
+
+  .kesehatan-box .val.muted {
+    color: #94A3B8;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .kesehatan-box .sub-note {
+    font-size: 10.5px;
+    color: #94A3B8;
+    margin-top: 2px;
+    font-weight: 600;
+  }
+
+  .card-user.mt-gap {
+    margin-top: 18px;
+  }
 
   /* Kontak darurat */
-  .darurat-list { display: flex; flex-direction: column; }
-  .darurat-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 0; border-bottom: 1px solid #F1F5F9; font-size: 13px;
+  .darurat-list {
+    display: flex;
+    flex-direction: column;
   }
-  .darurat-row:last-child { border-bottom: none; }
-  .darurat-row .dl { color: #64748B; display: flex; align-items: center; gap: 8px; }
-  .darurat-row .dl i { width: 15px; text-align: center; color: #94A3B8; }
-  .darurat-row .dv { font-weight: 600; color: #1E293B; }
+
+  .darurat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13px;
+  }
+
+  .darurat-row:last-child {
+    border-bottom: none;
+  }
+
+  .darurat-row .dl {
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .darurat-row .dl i {
+    width: 15px;
+    text-align: center;
+    color: #94A3B8;
+  }
+
+  .darurat-row .dv {
+    font-weight: 600;
+    color: #1E293B;
+  }
 
   /* Banner keamanan data */
   .keamanan-banner {
     margin-top: 18px;
-    background: #EFF6FF; border: 1px solid #DBEAFE;
-    border-radius: 14px; padding: 18px 22px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    background: #EFF6FF;
+    border: 1px solid #DBEAFE;
+    border-radius: 14px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
   }
-  .keamanan-left { display: flex; align-items: flex-start; gap: 12px; }
+
+  .keamanan-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
   .keamanan-left .ic {
-    width: 36px; height: 36px; border-radius: 10px; background: #DBEAFE; color: #2563EB;
-    display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #DBEAFE;
+    color: #2563EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
   }
-  .keamanan-left h4 { font-size: 13.5px; font-weight: 700; color: #0F172A; margin-bottom: 3px; }
-  .keamanan-left p  { font-size: 12px; color: #475569; line-height: 1.5; max-width: 560px; }
-  .keamanan-link { font-size: 12.5px; font-weight: 700; color: #2563EB; text-decoration: none; white-space: nowrap; }
-  .keamanan-link:hover { text-decoration: underline; }
+
+  .keamanan-left h4 {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-bottom: 3px;
+  }
+
+  .keamanan-left p {
+    font-size: 12px;
+    color: #475569;
+    line-height: 1.5;
+    max-width: 560px;
+  }
+
+  .keamanan-link {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #2563EB;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .keamanan-link:hover {
+    text-decoration: underline;
+  }
 
   @media (max-width: 1000px) {
-    .profil-grid { grid-template-columns: 1fr; }
-    .kesehatan-grid { grid-template-columns: 1fr 1fr; }
+    .profil-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .kesehatan-grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
+
   @media (max-width: 600px) {
-    .profil-header-card { flex-direction: column; }
-    .kesehatan-grid { grid-template-columns: 1fr; }
-    .keamanan-banner { flex-direction: column; align-items: flex-start; }
+    .profil-header-card {
+      flex-direction: column;
+    }
+
+    .kesehatan-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .keamanan-banner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 </style>
 @endpush
@@ -158,16 +456,16 @@
 </div>
 
 @php
-  // Umur tidak dipakai langsung, tapi tanggal lahir diformat rapi kalau ada.
-  $tanggalLahirFormatted = $pasien?->tanggal_lahir
-      ? \Carbon\Carbon::parse($pasien->tanggal_lahir)->translatedFormat('d F Y')
-      : null;
+// Umur tidak dipakai langsung, tapi tanggal lahir diformat rapi kalau ada.
+$tanggalLahirFormatted = $pasien?->tanggal_lahir
+? \Carbon\Carbon::parse($pasien->tanggal_lahir)->translatedFormat('d F Y')
+: null;
 
-  $jenisKelaminLabel = match($pasien?->jenis_kelamin) {
-      'L' => 'Laki-laki',
-      'P' => 'Perempuan',
-      default => null,
-  };
+$jenisKelaminLabel = match($pasien?->jenis_kelamin) {
+'L' => 'Laki-laki',
+'P' => 'Perempuan',
+default => null,
+};
 @endphp
 
 {{-- ===== HEADER CARD ===== --}}
@@ -176,9 +474,9 @@
     <div class="profil-avatar-wrap">
       <div class="profil-avatar">
         @if($user->avatar ?? false)
-          <img src="{{ asset('storage/'.$user->avatar) }}" alt="{{ $user->name }}">
+        <img src="{{ asset('storage/'.$user->avatar) }}" alt="{{ $user->name }}">
         @else
-          <i class="fa-solid fa-user"></i>
+        <i class="fa-solid fa-user"></i>
         @endif
       </div>
       <div class="profil-avatar-cam" title="Ubah foto profil belum tersedia">
@@ -363,10 +661,10 @@
 </div>
 
 @if(!$pasien)
-  <div class="alert alert-error" style="margin-top:18px;">
-    <i class="fa-solid fa-circle-exclamation"></i>
-    Data pasien Anda belum lengkap. Silakan lengkapi lewat menu Pendaftaran Online terlebih dahulu.
-  </div>
+<div class="alert alert-error" style="margin-top:18px;">
+  <i class="fa-solid fa-circle-exclamation"></i>
+  Data pasien Anda belum lengkap. Silakan lengkapi lewat menu Pendaftaran Online terlebih dahulu.
+</div>
 @endif
 
 @endsection

@@ -4,8 +4,8 @@
 @section('page-title', 'Kelola User')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Kelola User</span>
+<span class="bc-sep">/</span>
+<span class="bc-current">Kelola User</span>
 @endsection
 
 @section('content')
@@ -70,14 +70,14 @@
     <div class="search-wrap">
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
       <input type="text" name="search" value="{{ request('search') }}"
-             placeholder="Cari nama, email, atau no. HP..."
-             class="input-search"/>
+        placeholder="Cari nama, email, atau no. HP..."
+        class="input-search" />
     </div>
 
     {{-- Filter Role --}}
     <select name="role" class="select-filter-pasien select-sm">
       <option value="">Semua Role</option>
-      <option value="admin"  {{ request('role') === 'admin'  ? 'selected' : '' }}>Admin</option>
+      <option value="admin" {{ request('role') === 'admin'  ? 'selected' : '' }}>Admin</option>
       <option value="dokter" {{ request('role') === 'dokter' ? 'selected' : '' }}>Dokter</option>
       <option value="pasien" {{ request('role') === 'pasien' ? 'selected' : '' }}>Pasien</option>
     </select>
@@ -85,14 +85,14 @@
     {{-- Filter Status --}}
     <select name="status" class="select-filter-pasien select-sm">
       <option value="">Semua Status</option>
-      <option value="aktif"     {{ request('status') === 'aktif'     ? 'selected' : '' }}>Aktif</option>
-      <option value="nonaktif"  {{ request('status') === 'nonaktif'  ? 'selected' : '' }}>Non Aktif</option>
+      <option value="aktif" {{ request('status') === 'aktif'     ? 'selected' : '' }}>Aktif</option>
+      <option value="nonaktif" {{ request('status') === 'nonaktif'  ? 'selected' : '' }}>Non Aktif</option>
     </select>
 
     {{-- Filter Verifikasi Email --}}
     <select name="verifikasi" class="select-filter-pasien select-sm">
       <option value="">Semua Status Verifikasi</option>
-      <option value="terverifikasi"    {{ request('verifikasi') === 'terverifikasi'    ? 'selected' : '' }}>Terverifikasi</option>
+      <option value="terverifikasi" {{ request('verifikasi') === 'terverifikasi'    ? 'selected' : '' }}>Terverifikasi</option>
       <option value="belum-verifikasi" {{ request('verifikasi') === 'belum-verifikasi' ? 'selected' : '' }}>Belum Verifikasi</option>
     </select>
 
@@ -127,13 +127,13 @@
         <th style="width:50px;">Foto</th>
         <th>
           <a href="{{ route('admin.user.index', array_merge(request()->all(), ['sort'=>'name','dir'=> request('sort')==='name' && request('dir')==='asc' ? 'desc':'asc'])) }}"
-             class="th-sort">
+            class="th-sort">
             Nama <i class="fa-solid fa-sort{{ request('sort')==='name' ? (request('dir')==='asc'?'-up':'-down'):'' }}"></i>
           </a>
         </th>
         <th>
           <a href="{{ route('admin.user.index', array_merge(request()->all(), ['sort'=>'email','dir'=> request('sort')==='email' && request('dir')==='asc' ? 'desc':'asc'])) }}"
-             class="th-sort">
+            class="th-sort">
             Email <i class="fa-solid fa-sort{{ request('sort')==='email' ? (request('dir')==='asc'?'-up':'-down'):'' }}"></i>
           </a>
         </th>
@@ -175,9 +175,9 @@
         </td>
         <td>
           @if($user->email_verified_at)
-            <span class="badge-verif terverifikasi"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>
+          <span class="badge-verif terverifikasi"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>
           @else
-            <span class="badge-verif belum-verifikasi"><i class="fa-solid fa-circle-exclamation"></i> Belum Verifikasi</span>
+          <span class="badge-verif belum-verifikasi"><i class="fa-solid fa-circle-exclamation"></i> Belum Verifikasi</span>
           @endif
         </td>
         <td class="td-tgl">
@@ -187,22 +187,22 @@
           <div class="aksi-pasien">
             {{-- Lihat Detail --}}
             <a href="{{ route('admin.user.show', $user->id) }}"
-               class="btn-aksi view" title="Lihat Detail">
+              class="btn-aksi view" title="Lihat Detail">
               <i class="fa-solid fa-eye"></i>
             </a>
             {{-- Edit --}}
             <a href="{{ route('admin.user.edit', $user->id) }}"
-               class="btn-aksi edit" title="Edit">
+              class="btn-aksi edit" title="Edit">
               <i class="fa-solid fa-pen"></i>
             </a>
             {{-- Hapus --}}
             <form method="POST"
-                  action="{{ route('admin.user.destroy', $user->id) }}"
-                  onsubmit="return confirm('Hapus user {{ $user->name }}? Tindakan ini tidak dapat dibatalkan.')">
+              action="{{ route('admin.user.destroy', $user->id) }}"
+              onsubmit="return confirm('Hapus user {{ $user->name }}? Tindakan ini tidak dapat dibatalkan.')">
               @csrf
               @method('DELETE')
               <button type="submit" class="btn-aksi delete" title="Hapus"
-                      {{ $user->id === auth()->id() ? 'disabled' : '' }}>
+                {{ $user->id === auth()->id() ? 'disabled' : '' }}>
                 <i class="fa-solid fa-trash"></i>
               </button>
             </form>
@@ -215,7 +215,7 @@
           <i class="fa-solid fa-user-slash fa-2x"></i>
           <p>Tidak ada data user ditemukan.</p>
           @if(request()->hasAny(['search','role','status','verifikasi']))
-            <a href="{{ route('admin.user.index') }}" class="link-reset">Reset filter</a>
+          <a href="{{ route('admin.user.index') }}" class="link-reset">Reset filter</a>
           @endif
         </td>
       </tr>
@@ -233,36 +233,36 @@
     <div class="pagination-links">
       {{-- Prev --}}
       @if($users->onFirstPage())
-        <span class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></span>
+      <span class="page-btn disabled"><i class="fa-solid fa-chevron-left"></i></span>
       @else
-        <a href="{{ $users->previousPageUrl() }}" class="page-btn">
-          <i class="fa-solid fa-chevron-left"></i>
-        </a>
+      <a href="{{ $users->previousPageUrl() }}" class="page-btn">
+        <i class="fa-solid fa-chevron-left"></i>
+      </a>
       @endif
 
       {{-- Angka halaman --}}
       @foreach($users->getUrlRange(max(1, $users->currentPage()-2), min($users->lastPage(), $users->currentPage()+2)) as $page => $url)
-        @if($page == $users->currentPage())
-          <span class="page-btn active">{{ $page }}</span>
-        @else
-          <a href="{{ $url }}" class="page-btn">{{ $page }}</a>
-        @endif
+      @if($page == $users->currentPage())
+      <span class="page-btn active">{{ $page }}</span>
+      @else
+      <a href="{{ $url }}" class="page-btn">{{ $page }}</a>
+      @endif
       @endforeach
 
       @if($users->lastPage() > $users->currentPage() + 2)
-        <span class="page-btn disabled">...</span>
-        <a href="{{ $users->url($users->lastPage()) }}" class="page-btn">
-          {{ $users->lastPage() }}
-        </a>
+      <span class="page-btn disabled">...</span>
+      <a href="{{ $users->url($users->lastPage()) }}" class="page-btn">
+        {{ $users->lastPage() }}
+      </a>
       @endif
 
       {{-- Next --}}
       @if($users->hasMorePages())
-        <a href="{{ $users->nextPageUrl() }}" class="page-btn">
-          <i class="fa-solid fa-chevron-right"></i>
-        </a>
+      <a href="{{ $users->nextPageUrl() }}" class="page-btn">
+        <i class="fa-solid fa-chevron-right"></i>
+      </a>
       @else
-        <span class="page-btn disabled"><i class="fa-solid fa-chevron-right"></i></span>
+      <span class="page-btn disabled"><i class="fa-solid fa-chevron-right"></i></span>
       @endif
     </div>
   </div>

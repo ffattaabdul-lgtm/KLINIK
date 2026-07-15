@@ -9,8 +9,12 @@ class Dokter extends Model
     protected $table = 'dokters';
 
     protected $fillable = [
-        'user_id', 'poli_id', 'sip', 'nama_lengkap',
-        'no_hp', 'alamat',
+        'user_id',
+        'poli_id',
+        'sip',
+        'nama_lengkap',
+        'no_hp',
+        'alamat',
     ];
 
     // Relasi ke users (1–1)

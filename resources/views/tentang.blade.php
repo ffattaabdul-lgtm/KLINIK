@@ -32,8 +32,8 @@
 
 /* ===== STATS ===== */
 .tentang-stats{
-  background:#fff; border:1px solid #EEF2F7; border-radius:18px; box-shadow:0 6px 24px rgba(15,23,42,.05);
-  display:flex; align-items:center; justify-content:space-around; padding:26px 20px; flex-wrap:wrap; gap:20px;
+background:#fff; border:1px solid #EEF2F7; border-radius:18px; box-shadow:0 6px 24px rgba(15,23,42,.05);
+display:flex; align-items:center; justify-content:space-around; padding:26px 20px; flex-wrap:wrap; gap:20px;
 }
 .tentang-stats .stat-item{ display:flex; align-items:center; gap:14px; }
 .tentang-stats .stat-ico{ width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
@@ -111,17 +111,23 @@
         <p class="desc">Klinik Sehat hadir untuk memberikan pelayanan kesehatan yang berkualitas, profesional, dan terpercaya. Kami berkomitmen untuk menjadi mitra kesehatan keluarga Anda.</p>
 
         <div class="tentang-points">
-          <div class="tentang-point"><div class="tp-ico"><i class="fa-solid fa-check"></i></div> Pelayanan Berkualitas</div>
-          <div class="tentang-point"><div class="tp-ico"><i class="fa-solid fa-check"></i></div> Dokter Profesional</div>
-          <div class="tentang-point"><div class="tp-ico"><i class="fa-solid fa-check"></i></div> Keamanan Terjamin</div>
+          <div class="tentang-point">
+            <div class="tp-ico"><i class="fa-solid fa-check"></i></div> Pelayanan Berkualitas
+          </div>
+          <div class="tentang-point">
+            <div class="tp-ico"><i class="fa-solid fa-check"></i></div> Dokter Profesional
+          </div>
+          <div class="tentang-point">
+            <div class="tp-ico"><i class="fa-solid fa-check"></i></div> Keamanan Terjamin
+          </div>
         </div>
       </div>
 
       <div class="tentang-hero-visual">
         @if(file_exists(public_path('images/tentang-gedung-klinik.jpg')))
-          <img src="{{ asset('images/tentang-gedung-klinik.jpg') }}" alt="Gedung Klinik Sehat">
+        <img src="{{ asset('images/tentang-gedung-klinik.jpg') }}" alt="Gedung Klinik Sehat">
         @else
-          <div class="ph"><i class="fa-solid fa-hospital"></i><span>images/tentang-gedung-klinik.jpg</span></div>
+        <div class="ph"><i class="fa-solid fa-hospital"></i><span>images/tentang-gedung-klinik.jpg</span></div>
         @endif
       </div>
     </div>
@@ -167,19 +173,31 @@
     <div class="tentang-stats">
       <div class="stat-item">
         <div class="stat-ico blue"><i class="fa-solid fa-user-doctor"></i></div>
-        <div><div class="stat-num">{{ $totalDokter }}+</div><div class="stat-label">Dokter Profesional</div></div>
+        <div>
+          <div class="stat-num">{{ $totalDokter }}+</div>
+          <div class="stat-label">Dokter Profesional</div>
+        </div>
       </div>
       <div class="stat-item">
         <div class="stat-ico green"><i class="fa-solid fa-users"></i></div>
-        <div><div class="stat-num">{{ number_format($totalPasien, 0, ',', '.') }}+</div><div class="stat-label">Pasien Terdaftar</div></div>
+        <div>
+          <div class="stat-num">{{ number_format($totalPasien, 0, ',', '.') }}+</div>
+          <div class="stat-label">Pasien Terdaftar</div>
+        </div>
       </div>
       <div class="stat-item">
         <div class="stat-ico purple"><i class="fa-solid fa-heart-pulse"></i></div>
-        <div><div class="stat-num">15+</div><div class="stat-label">Layanan Kesehatan</div></div>
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Layanan Kesehatan</div>
+        </div>
       </div>
       <div class="stat-item">
         <div class="stat-ico amber"><i class="fa-regular fa-calendar"></i></div>
-        <div><div class="stat-num">10+</div><div class="stat-label">Tahun Melayani</div></div>
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Tahun Melayani</div>
+        </div>
       </div>
     </div>
   </div>
@@ -231,24 +249,24 @@
 
     <div class="dokter-grid">
       @forelse($dokterUnggulan as $dokter)
-        <div class="dokter-card">
-          <img class="dokter-avatar"
-               src="https://ui-avatars.com/api/?name={{ urlencode($dokter->nama_lengkap) }}&background=DBEAFE&color=1D4ED8&size=128"
-               alt="{{ $dokter->nama_lengkap }}">
-          <h4>dr. {{ $dokter->nama_lengkap }}</h4>
-          <div class="dokter-spesialis">{{ $dokter->spesialisasi }}</div>
-          <div class="dokter-jadwal">{{ $dokter->jadwal_ringkas }}</div>
-          <div class="dokter-social">
-            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-solid fa-envelope"></i></a>
-          </div>
+      <div class="dokter-card">
+        <img class="dokter-avatar"
+          src="https://ui-avatars.com/api/?name={{ urlencode($dokter->nama_lengkap) }}&background=DBEAFE&color=1D4ED8&size=128"
+          alt="{{ $dokter->nama_lengkap }}">
+        <h4>dr. {{ $dokter->nama_lengkap }}</h4>
+        <div class="dokter-spesialis">{{ $dokter->spesialisasi }}</div>
+        <div class="dokter-jadwal">{{ $dokter->jadwal_ringkas }}</div>
+        <div class="dokter-social">
+          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-solid fa-envelope"></i></a>
         </div>
+      </div>
       @empty
-        <div class="dokter-empty">
-          <i class="fa-solid fa-user-doctor fa-2x" style="display:block; margin-bottom:10px; opacity:.4;"></i>
-          Data dokter belum tersedia.
-        </div>
+      <div class="dokter-empty">
+        <i class="fa-solid fa-user-doctor fa-2x" style="display:block; margin-bottom:10px; opacity:.4;"></i>
+        Data dokter belum tersedia.
+      </div>
       @endforelse
     </div>
 
@@ -264,9 +282,9 @@
     <div class="fasilitas-grid">
       <div class="fasilitas-photo">
         @if(file_exists(public_path('images/tentang-fasilitas.jpg')))
-          <img src="{{ asset('images/tentang-fasilitas.jpg') }}" alt="Fasilitas Klinik Sehat">
+        <img src="{{ asset('images/tentang-fasilitas.jpg') }}" alt="Fasilitas Klinik Sehat">
         @else
-          <div class="ph"><i class="fa-solid fa-building"></i><span>images/tentang-fasilitas.jpg</span></div>
+        <div class="ph"><i class="fa-solid fa-building"></i><span>images/tentang-fasilitas.jpg</span></div>
         @endif
       </div>
       <div class="fasilitas-content">

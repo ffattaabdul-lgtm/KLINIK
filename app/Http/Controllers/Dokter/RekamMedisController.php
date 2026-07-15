@@ -28,8 +28,8 @@ class RekamMedisController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('diagnosa', 'like', "%{$search}%")
-                  ->orWhere('keluhan', 'like', "%{$search}%")
-                  ->orWhereHas('pasien', fn ($p) => $p->where('nama_lengkap', 'like', "%{$search}%"));
+                    ->orWhere('keluhan', 'like', "%{$search}%")
+                    ->orWhereHas('pasien', fn($p) => $p->where('nama_lengkap', 'like', "%{$search}%"));
             });
         }
 

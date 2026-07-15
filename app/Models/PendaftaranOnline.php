@@ -9,12 +9,18 @@ class PendaftaranOnline extends Model
     protected $table = 'pendaftaran_online';
 
     protected $fillable = [
-       'pasien_id', 'dokter_id', 'jadwal_id',
-       'tanggal_daftar', 'keluhan_awal',
-       'metode_pembayaran', 'biaya', 'bukti_pembayaran',
-       'status_pembayaran', 'status_pendaftaran',
-       'catatan_admin',
-   ];
+        'pasien_id',
+        'dokter_id',
+        'jadwal_id',
+        'tanggal_daftar',
+        'keluhan_awal',
+        'metode_pembayaran',
+        'biaya',
+        'bukti_pembayaran',
+        'status_pembayaran',
+        'status_pendaftaran',
+        'catatan_admin',
+    ];
 
     // ENUM status_pembayaran  : menunggu | lunas | ditolak
     // ENUM status_pendaftaran : menunggu | diperiksa | selesai | dibatalkan
@@ -35,7 +41,7 @@ class PendaftaranOnline extends Model
             if ($item->status_pembayaran === 'lunas' && empty($item->nomor_antrian)) {
                 $last = static::whereDate('tanggal_daftar', $item->tanggal_daftar)
                     ->whereNotNull('nomor_antrian')
-                    ->when($item->exists, fn ($q) => $q->where('id', '!=', $item->id))
+                    ->when($item->exists, fn($q) => $q->where('id', '!=', $item->id))
                     ->orderByDesc('id')
                     ->first();
 

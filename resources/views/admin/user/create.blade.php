@@ -4,10 +4,10 @@
 @section('page-title', 'Kelola User')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <a href="{{ route('admin.user.index') }}" class="bc-link">Kelola User</a>
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Tambah User</span>
+<span class="bc-sep">/</span>
+<a href="{{ route('admin.user.index') }}" class="bc-link">Kelola User</a>
+<span class="bc-sep">/</span>
+<span class="bc-current">Tambah User</span>
 @endsection
 
 @section('content')
@@ -42,24 +42,24 @@
         <div class="form-group">
           <label class="form-label">Nama Lengkap <span class="required">*</span></label>
           <input type="text" name="name" value="{{ old('name') }}"
-                 class="form-input {{ $errors->has('name') ? 'is-error' : '' }}"
-                 placeholder="Masukkan nama lengkap"/>
+            class="form-input {{ $errors->has('name') ? 'is-error' : '' }}"
+            placeholder="Masukkan nama lengkap" />
           @error('name')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
         <div class="form-group">
           <label class="form-label">Email <span class="required">*</span></label>
           <input type="email" name="email" value="{{ old('email') }}"
-                 class="form-input {{ $errors->has('email') ? 'is-error' : '' }}"
-                 placeholder="nama@kliniksehat.com"/>
+            class="form-input {{ $errors->has('email') ? 'is-error' : '' }}"
+            placeholder="nama@kliniksehat.com" />
           @error('email')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
         <div class="form-group">
           <label class="form-label">No. HP</label>
           <input type="text" name="no_hp" value="{{ old('no_hp') }}"
-                 class="form-input {{ $errors->has('no_hp') ? 'is-error' : '' }}"
-                 placeholder="Contoh: 0812-3456-7890"/>
+            class="form-input {{ $errors->has('no_hp') ? 'is-error' : '' }}"
+            placeholder="Contoh: 0812-3456-7890" />
           @error('no_hp')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
@@ -67,7 +67,7 @@
           <label class="form-label">Role <span class="required">*</span></label>
           <select name="role" class="form-input {{ $errors->has('role') ? 'is-error' : '' }}">
             <option value="">-- Pilih Role --</option>
-            <option value="admin"  {{ old('role') === 'admin'  ? 'selected' : '' }}>Admin</option>
+            <option value="admin" {{ old('role') === 'admin'  ? 'selected' : '' }}>Admin</option>
             <option value="dokter" {{ old('role') === 'dokter' ? 'selected' : '' }}>Dokter</option>
             <option value="pasien" {{ old('role') === 'pasien' ? 'selected' : '' }}>Pasien</option>
           </select>
@@ -93,25 +93,25 @@
         <div class="form-group">
           <label class="form-label">Password <span class="required">*</span></label>
           <input type="password" name="password"
-                 class="form-input {{ $errors->has('password') ? 'is-error' : '' }}"
-                 placeholder="Minimal 8 karakter"/>
+            class="form-input {{ $errors->has('password') ? 'is-error' : '' }}"
+            placeholder="Minimal 8 karakter" />
           @error('password')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
         <div class="form-group">
           <label class="form-label">Konfirmasi Password <span class="required">*</span></label>
           <input type="password" name="password_confirmation"
-                 class="form-input" placeholder="Ulangi password"/>
+            class="form-input" placeholder="Ulangi password" />
         </div>
 
         <div class="form-group">
           <label class="form-label">Status Akun</label>
           <div class="radio-group">
             <label class="radio-option selected">
-              <input type="radio" name="is_active" value="1" checked/> Aktif
+              <input type="radio" name="is_active" value="1" checked /> Aktif
             </label>
             <label class="radio-option">
-              <input type="radio" name="is_active" value="0"/> Non Aktif
+              <input type="radio" name="is_active" value="0" /> Non Aktif
             </label>
           </div>
         </div>

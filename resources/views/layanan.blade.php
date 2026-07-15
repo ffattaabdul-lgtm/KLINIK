@@ -44,16 +44,16 @@
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 40px;">
                 @php
-                    $layanan = [
-                        ['icon' => 'fa-stethoscope', 'title' => 'Poli Umum', 'desc' => 'Pemeriksaan dan pengobatan penyakit umum oleh dokter berpengalaman.', 'color' => '#10B981', 'bg' => '#E6F4EA'],
-                        ['icon' => 'fa-baby', 'title' => 'Poli Anak', 'desc' => 'Layanan kesehatan khusus anak mulai dari bayi, balita hingga remaja.', 'color' => '#EC4899', 'bg' => '#FCE7F3'],
-                        ['icon' => 'fa-brain', 'title' => 'Poli Saraf', 'desc' => 'Penanganan gangguan sistem saraf seperti sakit kepala, vertigo, dan kesemutan.', 'color' => '#8B5CF6', 'bg' => '#EDE9FE'],
-                        ['icon' => 'fa-tooth', 'title' => 'Poli Gigi', 'desc' => 'Perawatan kesehatan gigi dan mulut untuk senyum yang sehat dan percaya diri.', 'color' => '#3B82F6', 'bg' => '#DBEAFE'],
-                        ['icon' => 'fa-users', 'title' => 'Pelayanan KB', 'desc' => 'Konsultasi dan layanan program keluarga berencana dengan metode yang aman.', 'color' => '#059669', 'bg' => '#D1FAE5'],
-                        ['icon' => 'fa-syringe', 'title' => 'Imunisasi', 'desc' => 'Pemberian vaksin untuk bayi, anak, dan dewasa sesuai kebutuhan.', 'color' => '#D97706', 'bg' => '#FEF3C7'],
-                        ['icon' => 'fa-flask', 'title' => 'Pemeriksaan Laboratorium', 'desc' => 'Pemeriksaan penunjang dengan peralatan modern dan hasil yang akurat.', 'color' => '#06B6D4', 'bg' => '#ECFEFF'],
-                        ['icon' => 'fa-heart-pulse', 'title' => 'Medical Check Up', 'desc' => 'Pemeriksaan kesehatan menyeluruh untuk mengetahui kondisi tubuh Anda.', 'color' => '#EF4444', 'bg' => '#FEE2E2']
-                    ];
+                $layanan = [
+                ['icon' => 'fa-stethoscope', 'title' => 'Poli Umum', 'desc' => 'Pemeriksaan dan pengobatan penyakit umum oleh dokter berpengalaman.', 'color' => '#10B981', 'bg' => '#E6F4EA'],
+                ['icon' => 'fa-baby', 'title' => 'Poli Anak', 'desc' => 'Layanan kesehatan khusus anak mulai dari bayi, balita hingga remaja.', 'color' => '#EC4899', 'bg' => '#FCE7F3'],
+                ['icon' => 'fa-brain', 'title' => 'Poli Saraf', 'desc' => 'Penanganan gangguan sistem saraf seperti sakit kepala, vertigo, dan kesemutan.', 'color' => '#8B5CF6', 'bg' => '#EDE9FE'],
+                ['icon' => 'fa-tooth', 'title' => 'Poli Gigi', 'desc' => 'Perawatan kesehatan gigi dan mulut untuk senyum yang sehat dan percaya diri.', 'color' => '#3B82F6', 'bg' => '#DBEAFE'],
+                ['icon' => 'fa-users', 'title' => 'Pelayanan KB', 'desc' => 'Konsultasi dan layanan program keluarga berencana dengan metode yang aman.', 'color' => '#059669', 'bg' => '#D1FAE5'],
+                ['icon' => 'fa-syringe', 'title' => 'Imunisasi', 'desc' => 'Pemberian vaksin untuk bayi, anak, dan dewasa sesuai kebutuhan.', 'color' => '#D97706', 'bg' => '#FEF3C7'],
+                ['icon' => 'fa-flask', 'title' => 'Pemeriksaan Laboratorium', 'desc' => 'Pemeriksaan penunjang dengan peralatan modern dan hasil yang akurat.', 'color' => '#06B6D4', 'bg' => '#ECFEFF'],
+                ['icon' => 'fa-heart-pulse', 'title' => 'Medical Check Up', 'desc' => 'Pemeriksaan kesehatan menyeluruh untuk mengetahui kondisi tubuh Anda.', 'color' => '#EF4444', 'bg' => '#FEE2E2']
+                ];
                 @endphp
 
                 @foreach($layanan as $l)
@@ -70,15 +70,15 @@
         </div>
     </section>
 
-   <section style="padding: 80px 0; background: #F8FAFC;">
+    <section style="padding: 80px 0; background: #F8FAFC;">
         <div class="container" style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; align-items: start;">
-            
+
             <div>
                 <span class="section-label" style="text-align: left; margin: 0 0 12px 0; display: inline-block; background: #E6F4EA; color: #14532D; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;"><i class="fa-solid fa-arrow-right-to-bracket"></i> Mengapa Memilih Kami?</span>
                 <h2 style="font-size: 28px; font-weight: 800; color: #0F172A; line-height: 1.3; margin-bottom: 32px; text-align: left;">
                     Pelayanan Kesehatan <br>Yang Membuat Anda <span style="color: #2563EB;">Nyaman</span>
                 </h2>
-                
+
                 <div style="display: flex; flex-direction: column; gap: 24px;">
                     <div style="display: flex; align-items: flex-start; gap: 16px;">
                         <div style="width: 44px; height: 44px; background: #E6F4EA; color: #16A34A; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;"><i class="fa-solid fa-user-user"></i></div>
@@ -117,7 +117,7 @@
                         <div style="width: 36px; height: 36px; background: #EFF6FF; color: #2563EB; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;"><i class="fa-regular fa-clock"></i></div>
                         <h3 style="font-size: 16px; font-weight: 700; color: #0F172A;">Jam Operasional</h3>
                     </div>
-                    
+
                     <div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #F1F5F9; font-size: 13.5px;">
                         <span style="color: #475569; font-weight: 500;">Senin - Jumat</span>
                         <span style="color: #0F172A; font-weight: 700;">08.00 - 20.00</span>

@@ -10,7 +10,12 @@ class Jadwal extends Model
     protected $table = 'jadwals';
 
     protected $fillable = [
-        'dokter_id', 'hari', 'jam_mulai', 'jam_selesai', 'kuota', 'status',
+        'dokter_id',
+        'hari',
+        'jam_mulai',
+        'jam_selesai',
+        'kuota',
+        'status',
     ];
 
     // Relasi ke dokter (many-1)

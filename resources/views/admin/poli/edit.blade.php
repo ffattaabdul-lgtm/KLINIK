@@ -4,16 +4,16 @@
 @section('page-title', 'Edit Poli')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <a href="{{ route('admin.poli.index') }}">Poli</a>
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Edit {{ $poli->nama_poli }}</span>
+<span class="bc-sep">/</span>
+<a href="{{ route('admin.poli.index') }}">Poli</a>
+<span class="bc-sep">/</span>
+<span class="bc-current">Edit {{ $poli->nama_poli }}</span>
 @endsection
 
 @section('content')
 
 @php
-  $currentStatus = old('is_active', $poli->is_active ? '1' : '0');
+$currentStatus = old('is_active', $poli->is_active ? '1' : '0');
 @endphp
 
 <div class="page-header">
@@ -36,7 +36,7 @@
     <div class="pf-group">
       <label>Nama Poli <span class="pf-required">*</span></label>
       <input type="text" id="namaPoli" name="nama_poli" value="{{ old('nama_poli', $poli->nama_poli) }}"
-             placeholder="Contoh: Dokter Umum" required autocomplete="off">
+        placeholder="Contoh: Dokter Umum" required autocomplete="off">
       @error('nama_poli') <small class="pf-error">{{ $message }}</small> @enderror
     </div>
 
@@ -64,7 +64,7 @@
         {{ $currentStatus == '1' ? 'Aktif — tampil di pendaftaran pasien' : 'Nonaktif — disembunyikan dari pendaftaran pasien' }}
       </span>
       @if($poli->dokters_count ?? 0)
-        <span class="pf-hint">Poli ini punya {{ $poli->dokters_count }} dokter terdaftar. Menonaktifkan poli tidak menghapus data dokter, hanya menyembunyikannya dari pendaftaran baru.</span>
+      <span class="pf-hint">Poli ini punya {{ $poli->dokters_count }} dokter terdaftar. Menonaktifkan poli tidak menghapus data dokter, hanya menyembunyikannya dari pendaftaran baru.</span>
       @endif
       @error('is_active') <small class="pf-error">{{ $message }}</small> @enderror
     </div>

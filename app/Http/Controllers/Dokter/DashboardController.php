@@ -30,8 +30,11 @@ class DashboardController extends Controller
         $totalRekamMedis = RekamMedis::where('dokter_id', $dokter->id)->count();
 
         return view('dokter.dashboard', compact(
-            'dokter', 'jadwalHariIni', 'pasienHariIni',
-            'totalPasien', 'totalRekamMedis'
+            'dokter',
+            'jadwalHariIni',
+            'pasienHariIni',
+            'totalPasien',
+            'totalRekamMedis'
         ));
     }
 }

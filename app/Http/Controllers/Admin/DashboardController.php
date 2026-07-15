@@ -43,23 +43,23 @@ class DashboardController extends Controller
         $deltaDokter = Dokter::whereMonth('created_at', $bulanIni)
             ->whereYear('created_at', $tahunIni)->count();
 
-        $deltaRekamMedis = RekamMedis::whereMonth('created_at', $bulanIni)
-            ->whereYear('created_at', $tahunIni)->count();
+        $deltaRekamMedis = RekamMedis::whereMonth('tanggal_periksa', $bulanIni)
+            ->whereYear('tanggal_periksa', $tahunIni)->count();
 
-        $deltaPendaftaran = PendaftaranOnline::whereMonth('created_at', $bulanIni)
-            ->whereYear('created_at', $tahunIni)->count();
+        $deltaPendaftaran = PendaftaranOnline::whereMonth('tanggal_daftar', $bulanIni)
+            ->whereYear('tanggal_daftar', $tahunIni)->count();
 
         $deltaPembayaran = PendaftaranOnline::where('status_pembayaran', 'lunas')
-            ->whereMonth('created_at', $bulanIni)
-            ->whereYear('created_at', $tahunIni)->count();
+            ->whereMonth('tanggal_daftar', $bulanIni)
+            ->whereYear('tanggal_daftar', $tahunIni)->count();
 
         // ── 2. TABEL PENDAFTARAN MENUNGGU VERIFIKASI ──────────────────
         // Sesuai use case: Admin – Verifikasi Pendaftaran Online
         // status_pendaftaran = 'menunggu' ATAU status_pembayaran = 'menunggu'
         $pendaftaranMenunggu = PendaftaranOnline::with(['pasien.user', 'dokter', 'jadwal'])
-            ->where(function($q) {
-                $q->where('status_pendaftaran', 'menunggu') 
-                ->orWhere('status_pembayaran', 'menunggu');
+            ->where(function ($q) {
+                $q->where('status_pendaftaran', 'menunggu')
+                    ->orWhere('status_pembayaran', 'menunggu');
             })
             ->orderBy('created_at', 'desc')
             ->take(5)
@@ -74,12 +74,12 @@ class DashboardController extends Controller
             $bln = $now->copy()->subMonths($i);
             $chartLabels[] = $bln->locale('id')->isoFormat('MMM');
 
-            $chartPendaftaran[] = PendaftaranOnline::whereMonth('created_at', $bln->month)
-                ->whereYear('created_at', $bln->year)->count();
+            $chartPendaftaran[] = PendaftaranOnline::whereMonth('tanggal_daftar', $bln->month)
+                ->whereYear('tanggal_daftar', $bln->year)->count();
 
             // "Diterima" = status_pendaftaran diperiksa/selesai
-            $chartDiterima[] = PendaftaranOnline::whereMonth('created_at', $bln->month)
-                ->whereYear('created_at', $bln->year)
+            $chartDiterima[] = PendaftaranOnline::whereMonth('tanggal_daftar', $bln->month)
+                ->whereYear('tanggal_daftar', $bln->year)
                 ->whereIn('status_pendaftaran', ['diperiksa', 'selesai'])->count();
         }
 
@@ -104,18 +104,18 @@ class DashboardController extends Controller
         // Sesuai ERD: metode_pembayaran ENUM('transfer','tunai') + QRIS (jika ditambah)
         $metodePembayaran = [
             'tunai'    => PendaftaranOnline::where('metode_pembayaran', 'tunai')
-                            ->where('status_pembayaran', 'lunas')->count(),
+                ->where('status_pembayaran', 'lunas')->count(),
             'transfer' => PendaftaranOnline::where('metode_pembayaran', 'transfer')
-                            ->where('status_pembayaran', 'lunas')->count(),
+                ->where('status_pembayaran', 'lunas')->count(),
             'qris'     => PendaftaranOnline::where('metode_pembayaran', 'qris')
-                            ->where('status_pembayaran', 'lunas')->count(),
+                ->where('status_pembayaran', 'lunas')->count(),
         ];
 
         // ── 6. NOTIFIKASI SISTEM ──────────────────────────────────────
         $notifData = [
-            'pendaftaran_hari_ini' => PendaftaranOnline::whereDate('created_at', today())->count(),
+            'pendaftaran_hari_ini' => PendaftaranOnline::whereDate('tanggal_daftar', today())->count(),
             'pembayaran_menunggu'  => PendaftaranOnline::where('status_pembayaran', 'menunggu')->count(),
-            'rekam_medis_baru'     => RekamMedis::whereDate('created_at', today())->count(),
+            'rekam_medis_baru'     => RekamMedis::whereDate('tanggal_periksa', today())->count(),
             'jadwal_baru'          => Jadwal::with('dokter')
                 ->whereDate('created_at', today())
                 ->first()?->dokter?->nama_lengkap,
@@ -129,20 +129,30 @@ class DashboardController extends Controller
 
         return view('admin.dashboard', compact(
             // Stat cards
-            'totalPasien', 'totalDokter', 'totalRekamMedis',
-            'totalPendaftaran', 'totalPembayaran',
-            'deltaPasien', 'deltaDokter', 'deltaRekamMedis',
-            'deltaPendaftaran', 'deltaPembayaran',
+            'totalPasien',
+            'totalDokter',
+            'totalRekamMedis',
+            'totalPendaftaran',
+            'totalPembayaran',
+            'deltaPasien',
+            'deltaDokter',
+            'deltaRekamMedis',
+            'deltaPendaftaran',
+            'deltaPembayaran',
             // Tabel menunggu
             'pendaftaranMenunggu',
             // Chart
-            'chartLabels', 'chartPendaftaran', 'chartDiterima',
+            'chartLabels',
+            'chartPendaftaran',
+            'chartDiterima',
             // Pendapatan
-            'pendapatanBulanIni', 'deltaPendapatan',
+            'pendapatanBulanIni',
+            'deltaPendapatan',
             // Metode
             'metodePembayaran',
             // Notifikasi
-            'notifData', 'notifCount',
+            'notifData',
+            'notifCount',
             // Klinik
             'pengaturan'
         ));
@@ -168,3 +178,4 @@ class DashboardController extends Controller
             ->with('success', 'Pendaftaran berhasil diverifikasi.');
     }
 }
+

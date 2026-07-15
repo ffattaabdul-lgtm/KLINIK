@@ -24,10 +24,10 @@ class PengaturanController extends Controller
             'alamat'         => 'required|string',
             'no_telepon'     => 'required|string|max:20',
             'email'          => 'required|email',
-            'jam_operasional'=> 'nullable|string',
+            'jam_operasional' => 'nullable|string',
         ]);
 
-        $data = $request->only(['nama_klinik','alamat','no_telepon','email']);
+        $data = $request->only(['nama_klinik', 'alamat', 'no_telepon', 'email']);
 
         // Konversi jam_operasional ke JSON jika diisi
         if ($request->filled('jam_operasional')) {

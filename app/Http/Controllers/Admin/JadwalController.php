@@ -59,8 +59,13 @@ class JadwalController extends Controller
         $tanggalBertanda = $this->tanggalDenganJadwal($bulanKalender);
 
         return view('admin.jadwal.index', compact(
-            'jadwals', 'dokters', 'stats', 'jadwalHariIni',
-            'tanggalDipilih', 'bulanKalender', 'tanggalBertanda'
+            'jadwals',
+            'dokters',
+            'stats',
+            'jadwalHariIni',
+            'tanggalDipilih',
+            'bulanKalender',
+            'tanggalBertanda'
         ) + ['hariList' => self::HARI_LIST]);
     }
 
@@ -129,8 +134,13 @@ class JadwalController extends Controller
     private function hariIndonesia(Carbon $date): string
     {
         $map = [
-            'Monday' => 'Senin', 'Tuesday' => 'Selasa', 'Wednesday' => 'Rabu',
-            'Thursday' => 'Kamis', 'Friday' => 'Jumat', 'Saturday' => 'Sabtu', 'Sunday' => 'Minggu',
+            'Monday' => 'Senin',
+            'Tuesday' => 'Selasa',
+            'Wednesday' => 'Rabu',
+            'Thursday' => 'Kamis',
+            'Friday' => 'Jumat',
+            'Saturday' => 'Sabtu',
+            'Sunday' => 'Minggu',
         ];
 
         return $map[$date->format('l')];

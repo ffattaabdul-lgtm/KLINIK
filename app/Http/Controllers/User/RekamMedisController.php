@@ -40,8 +40,12 @@ class RekamMedisController extends Controller
         $terakhirKunjungan = $rekamMedisList->first();
 
         return view('user.rekam-medis.index', compact(
-            'rekamMedisList', 'pasien', 'selected',
-            'totalKunjungan', 'riwayatPenyakit', 'terakhirKunjungan'
+            'rekamMedisList',
+            'pasien',
+            'selected',
+            'totalKunjungan',
+            'riwayatPenyakit',
+            'terakhirKunjungan'
         ));
     }
 

@@ -4,10 +4,10 @@
 @section('page-title', 'Kelola User')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <a href="{{ route('admin.user.index') }}" class="bc-link">Kelola User</a>
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Edit User</span>
+<span class="bc-sep">/</span>
+<a href="{{ route('admin.user.index') }}" class="bc-link">Kelola User</a>
+<span class="bc-sep">/</span>
+<span class="bc-current">Edit User</span>
 @endsection
 
 @section('content')
@@ -43,35 +43,35 @@
         <div class="form-group">
           <label class="form-label">Nama Lengkap <span class="required">*</span></label>
           <input type="text" name="name" value="{{ old('name', $user->name) }}"
-                 class="form-input {{ $errors->has('name') ? 'is-error' : '' }}"/>
+            class="form-input {{ $errors->has('name') ? 'is-error' : '' }}" />
           @error('name')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
         <div class="form-group">
           <label class="form-label">Email <span class="required">*</span></label>
           <input type="email" name="email" value="{{ old('email', $user->email) }}"
-                 class="form-input {{ $errors->has('email') ? 'is-error' : '' }}"/>
+            class="form-input {{ $errors->has('email') ? 'is-error' : '' }}" />
           @error('email')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
         <div class="form-group">
           <label class="form-label">No. HP</label>
           <input type="text" name="no_hp" value="{{ old('no_hp', $user->no_hp) }}"
-                 class="form-input {{ $errors->has('no_hp') ? 'is-error' : '' }}"/>
+            class="form-input {{ $errors->has('no_hp') ? 'is-error' : '' }}" />
           @error('no_hp')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
         <div class="form-group">
           <label class="form-label">Role <span class="required">*</span></label>
           <select name="role" class="form-input {{ $errors->has('role') ? 'is-error' : '' }}"
-                  {{ $user->id === auth()->id() ? 'disabled' : '' }}>
-            <option value="admin"  {{ old('role', $user->role) === 'admin'  ? 'selected' : '' }}>Admin</option>
+            {{ $user->id === auth()->id() ? 'disabled' : '' }}>
+            <option value="admin" {{ old('role', $user->role) === 'admin'  ? 'selected' : '' }}>Admin</option>
             <option value="dokter" {{ old('role', $user->role) === 'dokter' ? 'selected' : '' }}>Dokter</option>
             <option value="pasien" {{ old('role', $user->role) === 'pasien' ? 'selected' : '' }}>Pasien</option>
           </select>
           @if($user->id === auth()->id())
-            <input type="hidden" name="role" value="{{ $user->role }}">
-            <span class="form-hint"><i class="fa-solid fa-circle-info"></i> Role akun Anda sendiri tidak dapat diubah.</span>
+          <input type="hidden" name="role" value="{{ $user->role }}">
+          <span class="form-hint"><i class="fa-solid fa-circle-info"></i> Role akun Anda sendiri tidak dapat diubah.</span>
           @endif
           @error('role')<span class="form-error">{{ $message }}</span>@enderror
         </div>
@@ -94,15 +94,15 @@
         <div class="form-group">
           <label class="form-label">Password Baru</label>
           <input type="password" name="password"
-                 class="form-input {{ $errors->has('password') ? 'is-error' : '' }}"
-                 placeholder="Minimal 8 karakter (opsional)"/>
+            class="form-input {{ $errors->has('password') ? 'is-error' : '' }}"
+            placeholder="Minimal 8 karakter (opsional)" />
           @error('password')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
         <div class="form-group">
           <label class="form-label">Konfirmasi Password Baru</label>
           <input type="password" name="password_confirmation"
-                 class="form-input" placeholder="Ulangi password baru"/>
+            class="form-input" placeholder="Ulangi password baru" />
         </div>
 
         <div class="form-group">
@@ -110,15 +110,15 @@
           <div class="radio-group">
             <label class="radio-option {{ old('is_active', $user->is_active) ? 'selected' : '' }}">
               <input type="radio" name="is_active" value="1" {{ old('is_active', $user->is_active) ? 'checked' : '' }}
-                     {{ $user->id === auth()->id() ? 'disabled' : '' }}/> Aktif
+                {{ $user->id === auth()->id() ? 'disabled' : '' }} /> Aktif
             </label>
             <label class="radio-option {{ ! old('is_active', $user->is_active) ? 'selected' : '' }}">
               <input type="radio" name="is_active" value="0" {{ ! old('is_active', $user->is_active) ? 'checked' : '' }}
-                     {{ $user->id === auth()->id() ? 'disabled' : '' }}/> Non Aktif
+                {{ $user->id === auth()->id() ? 'disabled' : '' }} /> Non Aktif
             </label>
           </div>
           @if($user->id === auth()->id())
-            <input type="hidden" name="is_active" value="1">
+          <input type="hidden" name="is_active" value="1">
           @endif
         </div>
 

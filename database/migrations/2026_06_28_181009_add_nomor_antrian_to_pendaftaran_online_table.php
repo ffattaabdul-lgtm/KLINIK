@@ -11,9 +11,8 @@ return new class extends Migration
         Schema::table('pendaftaran_online', function (Blueprint $table) {
 
             $table->string('nomor_antrian', 20)
-                  ->nullable()
-                  ->after('tanggal_daftar');
-
+                ->nullable()
+                ->after('tanggal_daftar');
         });
     }
 
@@ -22,7 +21,6 @@ return new class extends Migration
         Schema::table('pendaftaran_online', function (Blueprint $table) {
 
             $table->dropColumn('nomor_antrian');
-
         });
     }
 };

@@ -5,13 +5,13 @@
 @section('content')
 <main style="background-color: #F8FAFC; font-family: 'Inter', sans-serif; overflow-x: hidden;">
 
-    <!-- ==========================================
-         1. HERO SECTION & CONTACT INFO BADGES
-         ========================================== -->
+    <!--==========================================
+        1. HERO SECTION & CONTACT INFO BADGES
+        ========================================== -->
     <section style="padding: 60px 0 40px; background: #fff;">
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; flex-wrap: wrap;">
-                
+
                 <!-- Kiri: Heading & Info -->
                 <div style="position: relative; z-index: 2;">
                     <span style="display: inline-block; background: #E6F4EA; color: #16A34A; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 20px;">
@@ -77,18 +77,18 @@
         </div>
     </section>
 
-    <!-- ==========================================
-         2. LOKASI MAPS & FORM KIRIM PESAN
-         ========================================== -->
+    <!--==========================================
+        2. LOKASI MAPS & FORM KIRIM PESAN
+        ========================================== -->
     <section style="padding: 60px 0;">
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
             <div style="display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: start;">
-                
+
                 <!-- Kiri: Peta Lokasi -->
                 <div style="background: #fff; padding: 32px; border-radius: 20px; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01);">
                     <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 6px;">Lokasi Kami</h3>
                     <p style="font-size: 13px; color: #64748B; margin-bottom: 24px;">Temukan lokasi kami dengan mudah melalui peta di bawah ini.</p>
-                    
+
                     <!-- Frame Mockup Google Maps -->
                     <div style="width: 100%; height: 280px; border-radius: 12px; overflow: hidden; position: relative; border: 1px solid #E2E8F0;">
                         <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.0317539077243!2d107.59124437430588!3d-6.886811467387401!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6f1406e6907%3A0x88f6af2cb0b0!2sSukajadi%2C%20Bandung%20City%2C%20West%20Java!5e0!3m2!1sen!2sid!4v1710000000000!5m2!1sen!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -118,7 +118,7 @@
                 <div style="background: #fff; padding: 32px; border-radius: 20px; border: 1px solid #E2E8F0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.01); position: relative;">
                     <!-- Ilustrasi Surat Melayang di Atas Kanan -->
                     <div style="position: absolute; top: -15px; right: 20px; width: 80px; height: 80px; background: url('https://illustrations.popsy.co/blue/sending-messages.svg') center/contain no-repeat; pointer-events: none;"></div>
-                    
+
                     <h3 style="font-size: 20px; font-weight: 800; color: #0F172A; margin-bottom: 6px;">Kirim Pesan</h3>
                     <p style="font-size: 13px; color: #64748B; margin-bottom: 24px;">Isi formulir di bawah ini dan kami akan segera menghubungi Anda.</p>
 
@@ -166,17 +166,17 @@
         </div>
     </section>
 
-    <!-- ==========================================
-         3. FAQ (PERTANYAAN SEPUTAR KLINIK) & SOSMED
-         ========================================== -->
+    <!--==========================================
+        3. FAQ (PERTANYAAN SEPUTAR KLINIK) & SOSMED
+        ========================================== -->
     <section style="padding: 40px 0 60px;">
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
             <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start;">
-                
+
                 <!-- Kiri: FAQ Accordion -->
                 <div>
                     <h3 style="font-size: 22px; font-weight: 800; color: #0F172A; margin-bottom: 24px;">Pertanyaan yang Sering Diajukan</h3>
-                    
+
                     <div style="display: flex; flex-direction: column; gap: 12px;">
                         <!-- FAQ Item 1 (Open by Default) -->
                         <div class="faq-item" style="background: #fff; border-radius: 12px; border: 1px solid #E2E8F0; overflow: hidden;">
@@ -242,7 +242,7 @@
                     <div style="background: #fff; padding: 28px; border-radius: 20px; border: 1px solid #E2E8F0;">
                         <h3 style="font-size: 16px; font-weight: 800; color: #0F172A; margin-bottom: 6px;">Ikuti Kami</h3>
                         <p style="font-size: 12px; color: #64748B; margin-bottom: 24px;">Dapatkan informasi kesehatan terbaru dan promo menarik melalui media sosial kami.</p>
-                        
+
                         <div style="display: flex; justify-content: space-between; align-items: center; text-align: center;">
                             <a href="#" style="text-decoration: none; color: #0F172A; display: flex; flex-direction: column; items: center; gap: 6px; font-size: 11px; font-weight: 600;">
                                 <div style="width: 44px; height: 44px; background: #FDF2F8; color: #DB2777; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; margin: 0 auto;"><i class="fa-brands fa-instagram"></i></div>
@@ -281,9 +281,9 @@
         </div>
     </section>
 
-    <!-- ==========================================
-         4. FOOTER CALL TO ACTION (CTA BLUE BANNER)
-         ========================================== -->
+    <!--==========================================
+        4. FOOTER CALL TO ACTION (CTA BLUE BANNER)
+        ========================================== -->
     <section style="padding: 20px 0 60px;">
         <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
             <div style="background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); padding: 36px 48px; border-radius: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; color: #fff; position: relative; overflow: hidden;">
@@ -308,15 +308,15 @@
 
 </main>
 
-<!-- ==========================================
-     5. JAVASCRIPT VANILLA UNTUK ACCORDION FAQ
-     ========================================== -->
+<!--==========================================
+    5. JAVASCRIPT VANILLA UNTUK ACCORDION FAQ
+    ========================================== -->
 <script>
     document.querySelectorAll('.faq-trigger').forEach(trigger => {
         trigger.addEventListener('click', () => {
             const content = trigger.nextElementSibling;
             const icon = trigger.querySelector('.faq-icon');
-            
+
             // Toggle open/close item yang diklik
             if (content.style.display === 'block') {
                 content.style.display = 'none';

@@ -4,10 +4,10 @@
 @section('page-title', 'Data Dokter')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <a href="{{ route('admin.dokter.index') }}" class="bc-link">Data Dokter</a>
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Tambah Dokter</span>
+<span class="bc-sep">/</span>
+<a href="{{ route('admin.dokter.index') }}" class="bc-link">Data Dokter</a>
+<span class="bc-sep">/</span>
+<span class="bc-current">Tambah Dokter</span>
 @endsection
 
 @section('content')
@@ -39,9 +39,9 @@
       <select name="poli_id" required>
         <option value="">-- Pilih Poli --</option>
         @foreach($polis as $poli)
-          <option value="{{ $poli->id }}" {{ old('poli_id') == $poli->id ? 'selected' : '' }}>
-            {{ $poli->nama_poli }} (Rp {{ number_format($poli->tarif_konsultasi, 0, ',', '.') }})
-          </option>
+        <option value="{{ $poli->id }}" {{ old('poli_id') == $poli->id ? 'selected' : '' }}>
+          {{ $poli->nama_poli }} (Rp {{ number_format($poli->tarif_konsultasi, 0, ',', '.') }})
+        </option>
         @endforeach
       </select>
       <span class="form-hint">Belum ada poli yang sesuai? <a href="{{ route('admin.poli.create') }}" target="_blank">Tambah poli baru</a>.</span>
@@ -77,18 +77,88 @@
 
 @push('styles')
 <style>
-.admin-form-card { background:#fff; border:1px solid #E2E8F0; border-radius:12px; padding:20px; }
-.form-grid-admin { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
-.form-group { display:flex; flex-direction:column; gap:6px; }
-.form-group.full { grid-column:1 / -1; }
-.form-group label { font-size:13px; font-weight:600; color:#334155; }
-.form-group label span, .form-group small { color:#DC2626; }
-.form-group input, .form-group textarea, .form-group select { border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px; font-size:13px; outline:none; }
-.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:#3B82F6; box-shadow:0 0 0 3px rgba(59,130,246,.08); }
-.form-actions-admin { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
-.btn-light, .btn-primary-admin { border-radius:8px; padding:10px 16px; font-weight:600; font-size:13px; }
-.btn-light { background:#fff; border:1px solid #E2E8F0; color:#475569; }
-.btn-primary-admin { background:#2563EB; color:#fff; border:none; }
-@media (max-width: 900px) { .form-grid-admin { grid-template-columns:1fr; } }
+  .admin-form-card {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .form-grid-admin {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full {
+    grid-column: 1 / -1;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .form-group label span,
+  .form-group small {
+    color: #DC2626;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 13px;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .08);
+  }
+
+  .form-actions-admin {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .btn-light,
+  .btn-primary-admin {
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .btn-light {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    color: #475569;
+  }
+
+  .btn-primary-admin {
+    background: #2563EB;
+    color: #fff;
+    border: none;
+  }
+
+  @media (max-width: 900px) {
+    .form-grid-admin {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 @endpush

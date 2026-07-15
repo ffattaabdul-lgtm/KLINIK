@@ -4,10 +4,10 @@
 @section('page-title', 'Kelola User')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <a href="{{ route('admin.user.index') }}" class="bc-link">Kelola User</a>
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Detail User</span>
+<span class="bc-sep">/</span>
+<a href="{{ route('admin.user.index') }}" class="bc-link">Kelola User</a>
+<span class="bc-sep">/</span>
+<span class="bc-current">Detail User</span>
 @endsection
 
 @section('content')
@@ -57,9 +57,9 @@
           <span class="detail-info-label"><i class="fa-solid fa-envelope-circle-check"></i> Email Terverifikasi</span>
           <span class="detail-info-value">
             @if($user->email_verified_at)
-              <span class="badge-verif terverifikasi"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>
+            <span class="badge-verif terverifikasi"><i class="fa-solid fa-circle-check"></i> Terverifikasi</span>
             @else
-              <span class="badge-verif belum-verifikasi"><i class="fa-solid fa-circle-exclamation"></i> Belum Verifikasi</span>
+            <span class="badge-verif belum-verifikasi"><i class="fa-solid fa-circle-exclamation"></i> Belum Verifikasi</span>
             @endif
           </span>
         </div>
@@ -80,43 +80,43 @@
   {{-- ── KOLOM KANAN: Data Terkait ── --}}
   <div>
     @if($user->role === 'pasien' && $user->pasien)
-      <div class="card-detail">
-        <p class="card-detail-title"><i class="fa-solid fa-user"></i> Data Pasien Terhubung</p>
-        <div class="detail-info-list">
-          <div class="detail-info-item">
-            <span class="detail-info-label">Nama Lengkap</span>
-            <span class="detail-info-value">{{ $user->pasien->nama_lengkap }}</span>
-          </div>
-          <div class="detail-info-item">
-            <span class="detail-info-label">NIK</span>
-            <span class="detail-info-value">{{ $user->pasien->nik }}</span>
-          </div>
+    <div class="card-detail">
+      <p class="card-detail-title"><i class="fa-solid fa-user"></i> Data Pasien Terhubung</p>
+      <div class="detail-info-list">
+        <div class="detail-info-item">
+          <span class="detail-info-label">Nama Lengkap</span>
+          <span class="detail-info-value">{{ $user->pasien->nama_lengkap }}</span>
         </div>
-        <a href="{{ route('admin.pasien.show', $user->pasien->id) }}" class="link-reset">Lihat detail pasien &rarr;</a>
+        <div class="detail-info-item">
+          <span class="detail-info-label">NIK</span>
+          <span class="detail-info-value">{{ $user->pasien->nik }}</span>
+        </div>
       </div>
+      <a href="{{ route('admin.pasien.show', $user->pasien->id) }}" class="link-reset">Lihat detail pasien &rarr;</a>
+    </div>
     @elseif($user->role === 'dokter' && $user->dokter)
-      <div class="card-detail">
-        <p class="card-detail-title"><i class="fa-solid fa-user-doctor"></i> Data Dokter Terhubung</p>
-        <div class="detail-info-list">
-          <div class="detail-info-item">
-            <span class="detail-info-label">Nama Lengkap</span>
-            <span class="detail-info-value">{{ $user->dokter->nama_lengkap }}</span>
-          </div>
-          <div class="detail-info-item">
-            <span class="detail-info-label">Spesialisasi</span>
-            <span class="detail-info-value">{{ $user->dokter->spesialisasi }}</span>
-          </div>
+    <div class="card-detail">
+      <p class="card-detail-title"><i class="fa-solid fa-user-doctor"></i> Data Dokter Terhubung</p>
+      <div class="detail-info-list">
+        <div class="detail-info-item">
+          <span class="detail-info-label">Nama Lengkap</span>
+          <span class="detail-info-value">{{ $user->dokter->nama_lengkap }}</span>
         </div>
-        <a href="{{ route('admin.dokter.show', $user->dokter->id) }}" class="link-reset">Lihat detail dokter &rarr;</a>
+        <div class="detail-info-item">
+          <span class="detail-info-label">Spesialisasi</span>
+          <span class="detail-info-value">{{ $user->dokter->spesialisasi }}</span>
+        </div>
       </div>
+      <a href="{{ route('admin.dokter.show', $user->dokter->id) }}" class="link-reset">Lihat detail dokter &rarr;</a>
+    </div>
     @else
-      <div class="card-detail">
-        <p class="card-detail-title"><i class="fa-solid fa-circle-info"></i> Data Terkait</p>
-        <p style="font-size:13px; color:#94A3B8;">
-          Belum ada data {{ $user->role === 'pasien' ? 'pasien' : ($user->role === 'dokter' ? 'dokter' : '') }}
-          yang terhubung dengan akun ini.
-        </p>
-      </div>
+    <div class="card-detail">
+      <p class="card-detail-title"><i class="fa-solid fa-circle-info"></i> Data Terkait</p>
+      <p style="font-size:13px; color:#94A3B8;">
+        Belum ada data {{ $user->role === 'pasien' ? 'pasien' : ($user->role === 'dokter' ? 'dokter' : '') }}
+        yang terhubung dengan akun ini.
+      </p>
+    </div>
     @endif
 
     <div class="card-detail">
@@ -131,11 +131,11 @@
           </button>
         </form>
         <form method="POST" action="{{ route('admin.user.destroy', $user->id) }}"
-              onsubmit="return confirm('Hapus user {{ $user->name }}? Tindakan ini tidak dapat dibatalkan.')">
+          onsubmit="return confirm('Hapus user {{ $user->name }}? Tindakan ini tidak dapat dibatalkan.')">
           @csrf
           @method('DELETE')
           <button type="submit" class="btn-cancel" style="color:#DC2626;border-color:#FCA5A5;"
-                  {{ $user->id === auth()->id() ? 'disabled' : '' }}>
+            {{ $user->id === auth()->id() ? 'disabled' : '' }}>
             <i class="fa-solid fa-trash"></i> Hapus Akun
           </button>
         </form>
