@@ -5,69 +5,388 @@
 
 @push('styles')
 <style>
-.profil-container { font-family: 'Inter', sans-serif; color: #1E293B; padding: 24px; }
-.page-header p { font-size: 13px; color: #64748B; margin: 4px 0 20px 0; }
+    .profil-container {
+        font-family: 'Inter', sans-serif;
+        color: #1E293B;
+        padding: 24px;
+    }
 
-.profil-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; margin-bottom: 16px; align-items: start; }
-@media (max-width: 992px) { .profil-grid { grid-template-columns: 1fr; } }
+    .page-header p {
+        font-size: 13px;
+        color: #64748B;
+        margin: 4px 0 20px 0;
+    }
 
-.card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; }
+    .profil-grid {
+        display: grid;
+        grid-template-columns: 340px 1fr;
+        gap: 16px;
+        margin-bottom: 16px;
+        align-items: start;
+    }
 
-/* Kartu kiri: foto profil */
-.profil-card-header { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); height: 90px; border-radius: 12px 12px 0 0; }
-.profil-card-body { padding: 0 24px 24px; text-align: center; margin-top: -55px; }
-.profil-avatar-wrap { position: relative; width: 110px; height: 110px; margin: 0 auto 12px; }
-.profil-avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; }
-.profil-avatar-edit { position: absolute; bottom: 4px; right: 4px; width: 32px; height: 32px; border-radius: 50%; background: #0061FF; color: #fff; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; }
-.profil-name { font-size: 18px; font-weight: 700; color: #0F172A; margin: 0; }
-.profil-role { font-size: 13px; color: #64748B; margin: 2px 0 8px; }
-.badge-active { display: inline-block; background: #DCFCE7; color: #15803D; font-size: 11px; font-weight: 600; padding: 3px 12px; border-radius: 20px; margin-bottom: 16px; }
+    @media (max-width: 992px) {
+        .profil-grid {
+            grid-template-columns: 1fr;
+        }
+    }
 
-.profil-info-list { text-align: left; display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
-.profil-info-item { display: flex; align-items: flex-start; gap: 10px; font-size: 12.5px; }
-.profil-info-item .icon-box { width: 30px; height: 30px; border-radius: 8px; background: #F1F5F9; color: #475569; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
-.profil-info-item span.label { display: block; color: #94A3B8; font-size: 11px; }
-.profil-info-item span.value { display: block; color: #334155; font-weight: 600; }
+    .card {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+    }
 
-.btn-outline-blue { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: #0061FF; background: #fff; cursor: pointer; }
+    /* Kartu kiri: foto profil */
+    .profil-card-header {
+        background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+        height: 90px;
+        border-radius: 12px 12px 0 0;
+    }
 
-/* Kartu kanan: form info */
-.card-padded { padding: 24px; }
-.card-title { font-size: 15px; font-weight: 700; color: #0F172A; margin: 0 0 2px; }
-.card-sub { font-size: 12.5px; color: #64748B; margin: 0 0 20px; }
-.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; }
-@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
-.form-group label { display: block; font-size: 12.5px; font-weight: 600; color: #334155; margin-bottom: 6px; }
-.form-control { width: 100%; padding: 9px 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 13px; color: #1E293B; }
-.form-control:disabled { background: #F8FAFC; color: #94A3B8; }
-.form-group.full { grid-column: 1 / -1; }
-.btn-save { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; background: #0061FF; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; margin-top: 16px; }
+    .profil-card-body {
+        padding: 0 24px 24px;
+        text-align: center;
+        margin-top: -55px;
+    }
 
-/* Preferensi & Aktivitas */
-.bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 992px) { .bottom-grid { grid-template-columns: 1fr; } }
-.pref-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid #F1F5F9; }
-.pref-item:last-child { border-bottom: none; }
-.pref-left { display: flex; align-items: center; gap: 12px; }
-.pref-icon { width: 38px; height: 38px; border-radius: 10px; background: #EFF6FF; color: #0061FF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.pref-title { font-size: 13px; font-weight: 600; color: #0F172A; margin: 0; }
-.pref-sub { font-size: 12px; color: #64748B; margin: 2px 0 0; }
-.pref-select { padding: 7px 10px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 12.5px; }
+    .profil-avatar-wrap {
+        position: relative;
+        width: 110px;
+        height: 110px;
+        margin: 0 auto 12px;
+    }
 
-.switch { position: relative; display: inline-block; width: 40px; height: 22px; flex-shrink: 0; }
-.switch input { opacity: 0; width: 0; height: 0; }
-.slider { position: absolute; cursor: pointer; inset: 0; background: #CBD5E1; border-radius: 22px; transition: .2s; }
-.slider:before { content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s; }
-input:checked + .slider { background: #0061FF; }
-input:checked + .slider:before { transform: translateX(18px); }
+    .profil-avatar {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #fff;
+    }
 
-.activity-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F1F5F9; }
-.activity-item:last-child { border-bottom: none; }
-.activity-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; flex-shrink: 0; }
-.activity-title { font-size: 13px; font-weight: 600; color: #0F172A; margin: 0; }
-.activity-desc { font-size: 12px; color: #64748B; margin: 2px 0 0; }
-.activity-time { font-size: 11px; color: #94A3B8; white-space: nowrap; }
-.activity-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .profil-avatar-edit {
+        position: absolute;
+        bottom: 4px;
+        right: 4px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: #0061FF;
+        color: #fff;
+        border: 2px solid #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 12px;
+    }
+
+    .profil-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0F172A;
+        margin: 0;
+    }
+
+    .profil-role {
+        font-size: 13px;
+        color: #64748B;
+        margin: 2px 0 8px;
+    }
+
+    .badge-active {
+        display: inline-block;
+        background: #DCFCE7;
+        color: #15803D;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 12px;
+        border-radius: 20px;
+        margin-bottom: 16px;
+    }
+
+    .profil-info-list {
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 16px;
+    }
+
+    .profil-info-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 12.5px;
+    }
+
+    .profil-info-item .icon-box {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: #F1F5F9;
+        color: #475569;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+
+    .profil-info-item span.label {
+        display: block;
+        color: #94A3B8;
+        font-size: 11px;
+    }
+
+    .profil-info-item span.value {
+        display: block;
+        color: #334155;
+        font-weight: 600;
+    }
+
+    .btn-outline-blue {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #0061FF;
+        background: #fff;
+        cursor: pointer;
+    }
+
+    /* Kartu kanan: form info */
+    .card-padded {
+        padding: 24px;
+    }
+
+    .card-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #0F172A;
+        margin: 0 0 2px;
+    }
+
+    .card-sub {
+        font-size: 12.5px;
+        color: #64748B;
+        margin: 0 0 20px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 20px;
+    }
+
+    @media (max-width: 640px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #1E293B;
+    }
+
+    .form-control:disabled {
+        background: #F8FAFC;
+        color: #94A3B8;
+    }
+
+    .form-group.full {
+        grid-column: 1 / -1;
+    }
+
+    .btn-save {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 20px;
+        background: #0061FF;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 16px;
+    }
+
+    /* Preferensi & Aktivitas */
+    .bottom-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    @media (max-width: 992px) {
+        .bottom-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .pref-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 0;
+        border-bottom: 1px solid #F1F5F9;
+    }
+
+    .pref-item:last-child {
+        border-bottom: none;
+    }
+
+    .pref-left {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .pref-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #EFF6FF;
+        color: #0061FF;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .pref-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0F172A;
+        margin: 0;
+    }
+
+    .pref-sub {
+        font-size: 12px;
+        color: #64748B;
+        margin: 2px 0 0;
+    }
+
+    .pref-select {
+        padding: 7px 10px;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        font-size: 12.5px;
+    }
+
+    .switch {
+        position: relative;
+        display: inline-block;
+        width: 40px;
+        height: 22px;
+        flex-shrink: 0;
+    }
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        inset: 0;
+        background: #CBD5E1;
+        border-radius: 22px;
+        transition: .2s;
+    }
+
+    .slider:before {
+        content: "";
+        position: absolute;
+        height: 16px;
+        width: 16px;
+        left: 3px;
+        bottom: 3px;
+        background: #fff;
+        border-radius: 50%;
+        transition: .2s;
+    }
+
+    input:checked+.slider {
+        background: #0061FF;
+    }
+
+    input:checked+.slider:before {
+        transform: translateX(18px);
+    }
+
+    .activity-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid #F1F5F9;
+    }
+
+    .activity-item:last-child {
+        border-bottom: none;
+    }
+
+    .activity-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+
+    .activity-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0F172A;
+        margin: 0;
+    }
+
+    .activity-desc {
+        font-size: 12px;
+        color: #64748B;
+        margin: 2px 0 0;
+    }
+
+    .activity-time {
+        font-size: 11px;
+        color: #94A3B8;
+        white-space: nowrap;
+    }
+
+    .activity-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+    }
 </style>
 @endpush
 
@@ -77,11 +396,11 @@ input:checked + .slider:before { transform: translateX(18px); }
     <p style="margin-top:-10px;">Kelola informasi profil dan preferensi akun Anda.</p>
 
     @if (session('status'))
-        <div style="background:#DCFCE7; color:#15803D; padding:10px 16px; border-radius:8px; font-size:13px; margin-bottom:16px;">
-            @if (session('status') === 'profil-updated') Profil berhasil diperbarui. @endif
-            @if (session('status') === 'foto-updated') Foto profil berhasil diperbarui. @endif
-            @if (session('status') === 'preferensi-updated') Preferensi berhasil disimpan. @endif
-        </div>
+    <div style="background:#DCFCE7; color:#15803D; padding:10px 16px; border-radius:8px; font-size:13px; margin-bottom:16px;">
+        @if (session('status') === 'profil-updated') Profil berhasil diperbarui. @endif
+        @if (session('status') === 'foto-updated') Foto profil berhasil diperbarui. @endif
+        @if (session('status') === 'preferensi-updated') Preferensi berhasil disimpan. @endif
+    </div>
     @endif
 
     <div class="profil-grid">
@@ -228,24 +547,24 @@ input:checked + .slider:before { transform: translateX(18px); }
             <p class="card-sub">Riwayat aktivitas terakhir pada akun Anda.</p>
 
             @forelse($aktivitas as $log)
-                <div class="activity-item">
-                    <div class="activity-icon" style="background:{{ match($log->warna) {
+            <div class="activity-item">
+                <div class="activity-icon" style="background:{{ match($log->warna) {
                         'green' => '#10B981', 'orange' => '#F97316', 'purple' => '#8B5CF6', default => '#0061FF'
                     } }}">
-                        <i class="fa-solid {{ $log->icon }}"></i>
-                    </div>
-                    <div style="flex:1;">
-                        <div class="activity-row">
-                            <div>
-                                <p class="activity-title">{{ $log->aktivitas }}</p>
-                                <p class="activity-desc">{{ $log->deskripsi }}</p>
-                            </div>
-                            <span class="activity-time">{{ $log->created_at->translatedFormat('d M Y H:i') }}</span>
+                    <i class="fa-solid {{ $log->icon }}"></i>
+                </div>
+                <div style="flex:1;">
+                    <div class="activity-row">
+                        <div>
+                            <p class="activity-title">{{ $log->aktivitas }}</p>
+                            <p class="activity-desc">{{ $log->deskripsi }}</p>
                         </div>
+                        <span class="activity-time">{{ $log->created_at->translatedFormat('d M Y H:i') }}</span>
                     </div>
                 </div>
+            </div>
             @empty
-                <p style="font-size:13px; color:#94A3B8; text-align:center; padding:20px 0;">Belum ada aktivitas tercatat.</p>
+            <p style="font-size:13px; color:#94A3B8; text-align:center; padding:20px 0;">Belum ada aktivitas tercatat.</p>
             @endforelse
         </div>
     </div>

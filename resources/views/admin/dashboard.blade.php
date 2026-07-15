@@ -4,7 +4,7 @@
 @section('page-title', 'Dashboard Admin')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span> <span class="bc-current">Dashboard</span>
+<span class="bc-sep">/</span> <span class="bc-current">Dashboard</span>
 @endsection
 
 @section('content')
@@ -37,7 +37,7 @@
     </div>
     <svg class="stat-sparkline" viewBox="0 0 80 30" preserveAspectRatio="none">
       <polyline points="0,25 13,20 26,22 39,15 52,18 65,12 80,8"
-        fill="none" stroke="#3B82F6" stroke-width="2"/>
+        fill="none" stroke="#3B82F6" stroke-width="2" />
     </svg>
   </div>
 
@@ -55,7 +55,7 @@
     </div>
     <svg class="stat-sparkline" viewBox="0 0 80 30" preserveAspectRatio="none">
       <polyline points="0,28 13,24 26,26 39,20 52,22 65,16 80,14"
-        fill="none" stroke="#22C55E" stroke-width="2"/>
+        fill="none" stroke="#22C55E" stroke-width="2" />
     </svg>
   </div>
 
@@ -73,7 +73,7 @@
     </div>
     <svg class="stat-sparkline" viewBox="0 0 80 30" preserveAspectRatio="none">
       <polyline points="0,26 13,22 26,24 39,16 52,20 65,13 80,10"
-        fill="none" stroke="#A855F7" stroke-width="2"/>
+        fill="none" stroke="#A855F7" stroke-width="2" />
     </svg>
   </div>
 
@@ -91,7 +91,7 @@
     </div>
     <svg class="stat-sparkline" viewBox="0 0 80 30" preserveAspectRatio="none">
       <polyline points="0,27 13,22 26,24 39,18 52,21 65,14 80,11"
-        fill="none" stroke="#F97316" stroke-width="2"/>
+        fill="none" stroke="#F97316" stroke-width="2" />
     </svg>
   </div>
 
@@ -109,7 +109,7 @@
     </div>
     <svg class="stat-sparkline" viewBox="0 0 80 30" preserveAspectRatio="none">
       <polyline points="0,28 13,24 26,22 39,17 52,20 65,14 80,10"
-        fill="none" stroke="#14B8A6" stroke-width="2"/>
+        fill="none" stroke="#14B8A6" stroke-width="2" />
     </svg>
   </div>
 
@@ -125,83 +125,83 @@
       <div>
         <h3>Pendaftaran Menunggu Verifikasi</h3>
         @if(isset($pendaftaranMenunggu) && $pendaftaranMenunggu->count() > 0)
-          <span class="badge-orange">{{ $pendaftaranMenunggu->count() }}</span>
+        <span class="badge-orange">{{ $pendaftaranMenunggu->count() }}</span>
         @endif
       </div>
       <a href="{{ route('admin.pendaftaran.index') }}" class="link-blue">Lihat Semua</a>
     </div>
 
     <div class="table-scroll">
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>No</th>
-          <th>Pasien</th>
-          <th>Dokter</th>
-          <th>Jadwal</th>
-          <th>Metode</th>
-          <th>Status Pembayaran</th>
-          <th>Aksi</th>
-        </tr>
-      </thead>
-      <tbody>
-        @forelse($pendaftaranMenunggu ?? [] as $i => $item)
-        @php
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>Pasien</th>
+            <th>Dokter</th>
+            <th>Jadwal</th>
+            <th>Metode</th>
+            <th>Status Pembayaran</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          @forelse($pendaftaranMenunggu ?? [] as $i => $item)
+          @php
           $namaPendaftar = $item->pasien->nama_lengkap ?? $item->pasien->user->name ?? '-';
-        @endphp
-        <tr>
-          <td>{{ $i + 1 }}</td>
-          <td>
-            <div class="patient-cell">
-              <div class="avatar-sm">
-                {{ strtoupper(substr($namaPendaftar !== '-' ? $namaPendaftar : 'P', 0, 2)) }}
+          @endphp
+          <tr>
+            <td>{{ $i + 1 }}</td>
+            <td>
+              <div class="patient-cell">
+                <div class="avatar-sm">
+                  {{ strtoupper(substr($namaPendaftar !== '-' ? $namaPendaftar : 'P', 0, 2)) }}
+                </div>
+                {{ $namaPendaftar }}
               </div>
-              {{ $namaPendaftar }}
-            </div>
-          </td>
-          <td>dr. {{ $item->dokter->nama_lengkap ?? '-' }}</td>
-          <td>
-            {{ \Carbon\Carbon::parse($item->tanggal_daftar)->isoFormat('D MMM YYYY') }}<br>
-            <small style="color:#94A3B8;">
-              {{ $item->jadwal->jam_mulai ?? '' }} – {{ $item->jadwal->jam_selesai ?? '' }}
-            </small>
-          </td>
-          <td>{{ ucfirst($item->metode_pembayaran) }}</td>
-          <td>
-            @php $sp = $item->status_pembayaran; @endphp
-            <span class="badge-status {{ $sp === 'lunas' ? 'lunas' : ($sp === 'ditolak' ? 'ditolak' : 'menunggu') }}">
-              {{ ucfirst(str_replace('_',' ',$sp)) }}
-            </span>
-          </td>
-          <td>
-            <div class="aksi-group">
-              <a href="{{ route('admin.pendaftaran.index', ['detail' => $item->id]) }}"
-                 class="btn-detail" title="Detail">
-                <i class="fa-solid fa-eye"></i>
-              </a>
-              <form method="POST"
-                    action="{{ route('admin.pendaftaran.verifikasi', $item->id) }}"
-                    style="display:inline;">
-                @csrf
-                @method('PATCH')
-                <input type="hidden" name="aksi" value="diperiksa">
-                <button type="submit" class="btn-verify"
-                        onclick="return confirm('Verifikasi pendaftaran ini?')">
-                  Verifikasi
-                </button>
-              </form>
-            </div>
-          </td>
-        </tr>
-        @empty
-        <tr>
-          <td colspan="7" class="empty-row">
-            <i class="fa-solid fa-inbox"></i> Tidak ada pendaftaran yang menunggu verifikasi.
-          </td>
-        </tr>
-        @endforelse
-      </tbody>
-    </table>
+            </td>
+            <td>dr. {{ $item->dokter->nama_lengkap ?? '-' }}</td>
+            <td>
+              {{ \Carbon\Carbon::parse($item->tanggal_daftar)->isoFormat('D MMM YYYY') }}<br>
+              <small style="color:#94A3B8;">
+                {{ $item->jadwal->jam_mulai ?? '' }} – {{ $item->jadwal->jam_selesai ?? '' }}
+              </small>
+            </td>
+            <td>{{ ucfirst($item->metode_pembayaran) }}</td>
+            <td>
+              @php $sp = $item->status_pembayaran; @endphp
+              <span class="badge-status {{ $sp === 'lunas' ? 'lunas' : ($sp === 'ditolak' ? 'ditolak' : 'menunggu') }}">
+                {{ ucfirst(str_replace('_',' ',$sp)) }}
+              </span>
+            </td>
+            <td>
+              <div class="aksi-group">
+                <a href="{{ route('admin.pendaftaran.index', ['detail' => $item->id]) }}"
+                  class="btn-detail" title="Detail">
+                  <i class="fa-solid fa-eye"></i>
+                </a>
+                <form method="POST"
+                  action="{{ route('admin.pendaftaran.verifikasi', $item->id) }}"
+                  style="display:inline;">
+                  @csrf
+                  @method('PATCH')
+                  <input type="hidden" name="aksi" value="diperiksa">
+                  <button type="submit" class="btn-verify"
+                    onclick="return confirm('Verifikasi pendaftaran ini?')">
+                    Verifikasi
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          @empty
+          <tr>
+            <td colspan="7" class="empty-row">
+              <i class="fa-solid fa-inbox"></i> Tidak ada pendaftaran yang menunggu verifikasi.
+            </td>
+          </tr>
+          @endforelse
+        </tbody>
+      </table>
     </div>{{-- /table-scroll --}}
   </div>
 
@@ -243,7 +243,7 @@
     </p>
     <svg viewBox="0 0 200 50" width="100%" height="50" style="margin-top:6px;">
       <polyline points="0,45 30,38 60,42 90,28 120,32 150,18 200,12"
-        fill="none" stroke="#22C55E" stroke-width="2"/>
+        fill="none" stroke="#22C55E" stroke-width="2" />
     </svg>
 
     <h4 class="sub-title">Metode Pembayaran</h4>
@@ -251,10 +251,10 @@
       <canvas id="donutChart" width="120" height="120"></canvas>
       <div class="donut-legend">
         @php
-          $tunai    = $metodePembayaran['tunai']    ?? 0;
-          $transfer = $metodePembayaran['transfer']  ?? 0;
-          $qris     = $metodePembayaran['qris']      ?? 0;
-          $totalM   = $tunai + $transfer + $qris;
+        $tunai = $metodePembayaran['tunai'] ?? 0;
+        $transfer = $metodePembayaran['transfer'] ?? 0;
+        $qris = $metodePembayaran['qris'] ?? 0;
+        $totalM = $tunai + $transfer + $qris;
         @endphp
         <div class="legend-row">
           <span class="dot" style="background:#3B82F6;"></span>
@@ -289,14 +289,14 @@
     <ul class="notif-list">
 
       @php
-        // Pendaftaran baru hari ini
-        $pendaftaranHariIni = $notifData['pendaftaran_hari_ini'] ?? 0;
-        // Pembayaran menunggu
-        $pembayaranMenunggu = $notifData['pembayaran_menunggu'] ?? 0;
-        // Rekam medis baru
-        $rekamMedisBaru = $notifData['rekam_medis_baru'] ?? 0;
-        // Jadwal baru
-        $jadwalBaru = $notifData['jadwal_baru'] ?? null;
+      // Pendaftaran baru hari ini
+      $pendaftaranHariIni = $notifData['pendaftaran_hari_ini'] ?? 0;
+      // Pembayaran menunggu
+      $pembayaranMenunggu = $notifData['pembayaran_menunggu'] ?? 0;
+      // Rekam medis baru
+      $rekamMedisBaru = $notifData['rekam_medis_baru'] ?? 0;
+      // Jadwal baru
+      $jadwalBaru = $notifData['jadwal_baru'] ?? null;
       @endphp
 
       <li class="notif-item">
@@ -358,11 +358,11 @@
     </div>
     <div class="klinik-img-wrap">
       @if(isset($pengaturan) && $pengaturan->logo)
-        <img src="{{ asset('storage/'.$pengaturan->logo) }}" alt="Logo Klinik" class="klinik-logo"/>
+      <img src="{{ asset('storage/'.$pengaturan->logo) }}" alt="Logo Klinik" class="klinik-logo" />
       @else
-        <div class="klinik-logo-placeholder">
-          <i class="fa-solid fa-hospital fa-3x" style="color:#3B82F6;"></i>
-        </div>
+      <div class="klinik-logo-placeholder">
+        <i class="fa-solid fa-hospital fa-3x" style="color:#3B82F6;"></i>
+      </div>
       @endif
     </div>
     <h4 class="klinik-name">{{ $pengaturan->nama_klinik ?? 'Klinik Sehat' }}</h4>
@@ -382,15 +382,15 @@
       <li>
         <i class="fa-solid fa-clock"></i>
         @if(isset($pengaturan) && $pengaturan->jam_operasional)
-          @php $jam = is_string($pengaturan->jam_operasional)
-            ? json_decode($pengaturan->jam_operasional, true)
-            : $pengaturan->jam_operasional;
-          @endphp
-          @foreach($jam ?? [] as $hari => $waktu)
-            {{ $hari }}: {{ $waktu }}<br>
-          @endforeach
+        @php $jam = is_string($pengaturan->jam_operasional)
+        ? json_decode($pengaturan->jam_operasional, true)
+        : $pengaturan->jam_operasional;
+        @endphp
+        @foreach($jam ?? [] as $hari => $waktu)
+        {{ $hari }}: {{ $waktu }}<br>
+        @endforeach
         @else
-          Senin – Sabtu: 08.00 – 20.00<br>Minggu: 09.00 – 14.00
+        Senin – Sabtu: 08.00 – 20.00<br>Minggu: 09.00 – 14.00
         @endif
       </li>
     </ul>
@@ -401,86 +401,89 @@
 @endsection
 
 @push('scripts')
-{{-- Chart.js via CDN --}}
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script>
-// ===== DATA DARI CONTROLLER (JSON) =====
-const chartLabels       = {!! json_encode($chartLabels ?? ['Jan','Feb','Mar','Apr','Mei','Jun']) !!};
-const chartPendaftaran  = {!! json_encode($chartPendaftaran ?? [120,145,165,180,210,260]) !!};
-const chartDiterima     = {!! json_encode($chartDiterima ?? [65,80,95,115,140,180]) !!};
-const donutTunai        = {{ $metodePembayaran['tunai'] ?? 45 }};
-const donutTransfer     = {{ $metodePembayaran['transfer'] ?? 78 }};
-const donutQris         = {{ $metodePembayaran['qris'] ?? 64 }};
+  // ===== DATA DARI CONTROLLER (JSON) =====
+  const chartLabels = {!! json_encode($chartLabels ?? ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun']) !!};
+  const chartPendaftaran = {!! json_encode($chartPendaftaran ?? [120, 145, 165, 180, 210, 260]) !!};
+  const chartDiterima = {!! json_encode($chartDiterima ?? [65, 80, 95, 115, 140, 180]) !!};
+  const donutTunai = {{ $metodePembayaran['tunai'] ?? 45 }};
+  const donutTransfer = {{ $metodePembayaran['transfer'] ?? 78 }};
+  const donutQris = {{ $metodePembayaran['qris'] ?? 64 }};
 
-// ===== LINE CHART STATISTIK =====
-const ctxLine = document.getElementById('statsChart').getContext('2d');
-const statsChart = new Chart(ctxLine, {
-  type: 'line',
-  data: {
-    labels: chartLabels,
-    datasets: [
-      {
-        label: 'Pendaftaran',
-        data: chartPendaftaran,
-        borderColor: '#3B82F6',
-        backgroundColor: 'rgba(59,130,246,0.08)',
-        tension: 0.4,
-        fill: true,
-        pointRadius: 4,
-        pointBackgroundColor: '#3B82F6',
-      },
-      {
-        label: 'Diterima',
-        data: chartDiterima,
-        borderColor: '#22C55E',
-        backgroundColor: 'rgba(34,197,94,0.06)',
-        tension: 0.4,
-        fill: true,
-        pointRadius: 4,
-        pointBackgroundColor: '#22C55E',
-      }
-    ]
-  },
-  options: {
-    responsive: true,
-    plugins: {
-      legend: { display: false },
-      tooltip: { mode: 'index', intersect: false }
+  // ===== LINE CHART STATISTIK =====
+  const ctxLine = document.getElementById('statsChart').getContext('2d');
+  const statsChart = new Chart(ctxLine, {
+    type: 'line',
+    data: {
+      labels: chartLabels,
+      datasets: [{
+          label: 'Pendaftaran',
+          data: chartPendaftaran,
+          borderColor: '#3B82F6',
+          backgroundColor: 'rgba(59,130,246,0.08)',
+          tension: 0.4,
+          fill: true,
+          pointRadius: 4,
+          pointBackgroundColor: '#3B82F6',
+        },
+        {
+          label: 'Diterima',
+          data: chartDiterima,
+          borderColor: '#22C55E',
+          backgroundColor: 'rgba(34,197,94,0.06)',
+          tension: 0.4,
+          fill: true,
+          pointRadius: 4,
+          pointBackgroundColor: '#22C55E',
+        }
+      ]
     },
-    scales: {
-      y: {
-        beginAtZero: true,
-        grid: { color: '#F1F5F9' },
-        ticks: { color: '#94A3B8', font: { size: 11 } }
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { mode: 'index', intersect: false }
       },
-      x: {
-        grid: { display: false },
-        ticks: { color: '#94A3B8', font: { size: 11 } }
+      scales: {
+        y: {
+          beginAtZero: true,
+          grid: { color: '#F1F5F9' },
+          ticks: { color: '#94A3B8', font: { size: 11 } }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { color: '#94A3B8', font: { size: 11 } }
+        }
       }
     }
-  }
-});
+  });
 
-// ===== DONUT CHART METODE PEMBAYARAN =====
-const ctxDonut = document.getElementById('donutChart').getContext('2d');
-new Chart(ctxDonut, {
-  type: 'doughnut',
-  data: {
-    labels: ['Tunai', 'Transfer Bank', 'QRIS'],
-    datasets: [{
-      data: [donutTunai, donutTransfer, donutQris],
-      backgroundColor: ['#3B82F6', '#22C55E', '#FBBF24'],
-      borderWidth: 2,
-      borderColor: '#fff',
-      hoverOffset: 4
-    }]
-  },
-  options: {
-    cutout: '68%',
-    plugins: { legend: { display: false }, tooltip: { callbacks: {
-      label: ctx => ` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.parsed/[donutTunai+donutTransfer+donutQris]*100)}%)`
-    }}}
-  }
-});
+  // ===== DONUT CHART METODE PEMBAYARAN =====
+  const ctxDonut = document.getElementById('donutChart').getContext('2d');
+  new Chart(ctxDonut, {
+    type: 'doughnut',
+    data: {
+      labels: ['Tunai', 'Transfer Bank', 'QRIS'],
+      datasets: [{
+        data: [donutTunai, donutTransfer, donutQris],
+        backgroundColor: ['#3B82F6', '#22C55E', '#FBBF24'],
+        borderWidth: 2,
+        borderColor: '#fff',
+        hoverOffset: 4
+      }]
+    },
+    options: {
+      cutout: '68%',
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ` ${ctx.label}: ${ctx.raw} (${Math.round(ctx.parsed / (donutTunai + donutTransfer + donutQris) * 100)}%)`
+          }
+        }
+      }
+    }
+  });
 </script>
 @endpush

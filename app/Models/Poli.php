@@ -9,7 +9,9 @@ class Poli extends Model
     protected $table = 'polis';
 
     protected $fillable = [
-        'nama_poli', 'tarif_konsultasi', 'is_active',
+        'nama_poli',
+        'tarif_konsultasi',
+        'is_active',
     ];
 
     protected $casts = [

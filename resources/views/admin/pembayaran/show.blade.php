@@ -21,9 +21,9 @@
   <div class="kv"><span>Bukti</span>
     <strong>
       @if($pembayaran->bukti_pembayaran)
-        <a class="link-blue" target="_blank" href="{{ asset('storage/'.$pembayaran->bukti_pembayaran) }}">Lihat bukti pembayaran</a>
+      <a class="link-blue" target="_blank" href="{{ asset('storage/'.$pembayaran->bukti_pembayaran) }}">Lihat bukti pembayaran</a>
       @else
-        -
+      -
       @endif
     </strong>
   </div>
@@ -54,16 +54,72 @@
 
 @push('styles')
 <style>
-.detail-card-admin { background:#fff; border:1px solid #E2E8F0; border-radius:12px; padding:18px; }
-.detail-card-admin h3 { font-size:15px; margin-bottom:14px; }
-.kv { display:grid; grid-template-columns:160px 1fr; gap:12px; padding:10px 0; border-bottom:1px solid #F1F5F9; font-size:13px; }
-.kv span { color:#64748B; }
-.kv strong { color:#0F172A; font-weight:600; }
-.form-grid-admin { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-.form-group { display:flex; flex-direction:column; gap:6px; }
-.form-group label { font-size:13px; font-weight:600; }
-.form-group input, .form-group select { border:1px solid #E2E8F0; border-radius:8px; padding:10px 12px; }
-.form-actions-admin { display:flex; justify-content:flex-end; margin-top:16px; }
-.btn-primary-admin { background:#2563EB; color:#fff; border-radius:8px; padding:10px 16px; font-weight:600; }
+  .detail-card-admin {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 18px;
+  }
+
+  .detail-card-admin h3 {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+
+  .kv {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #F1F5F9;
+    font-size: 13px;
+  }
+
+  .kv span {
+    color: #64748B;
+  }
+
+  .kv strong {
+    color: #0F172A;
+    font-weight: 600;
+  }
+
+  .form-grid-admin {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .form-group input,
+  .form-group select {
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .form-actions-admin {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+
+  .btn-primary-admin {
+    background: #2563EB;
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-weight: 600;
+  }
 </style>
 @endpush

@@ -9,8 +9,12 @@ class Pengaturan extends Model
     protected $table = 'pengaturan';
 
     protected $fillable = [
-        'nama_klinik', 'alamat', 'no_telepon',
-        'email', 'logo', 'jam_operasional',
+        'nama_klinik',
+        'alamat',
+        'no_telepon',
+        'email',
+        'logo',
+        'jam_operasional',
     ];
 
     protected $casts = [

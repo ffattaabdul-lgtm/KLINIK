@@ -4,10 +4,10 @@
 @section('page-title', 'Data Pasien')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <a href="{{ route('admin.pasien.index') }}" class="bc-link">Data Pasien</a>
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Detail Pasien</span>
+<span class="bc-sep">/</span>
+<a href="{{ route('admin.pasien.index') }}" class="bc-link">Data Pasien</a>
+<span class="bc-sep">/</span>
+<span class="bc-current">Detail Pasien</span>
 @endsection
 
 @section('content')
@@ -42,8 +42,8 @@
           <h3 class="profil-nama">{{ $pasien->nama_lengkap }}</h3>
           <p class="profil-nik">NIK: {{ $pasien->nik }}</p>
           @php
-            $isAktif = $pasien->pendaftaranOnline()
-              ->whereIn('status_pendaftaran',['menunggu','diperiksa','selesai'])->exists();
+          $isAktif = $pasien->pendaftaranOnline()
+          ->whereIn('status_pendaftaran',['menunggu','diperiksa','selesai'])->exists();
           @endphp
           <span class="badge-status-pasien {{ $isAktif ? 'aktif' : 'nonaktif' }}">
             {{ $isAktif ? 'Aktif' : 'Non Aktif' }}
@@ -69,9 +69,9 @@
           <span class="detail-info-label"><i class="fa-solid fa-venus-mars"></i> Jenis Kelamin</span>
           <span class="detail-info-value">
             @if($pasien->jenis_kelamin === 'L')
-              <span class="badge-jk laki"><i class="fa-solid fa-mars"></i> Laki-laki</span>
+            <span class="badge-jk laki"><i class="fa-solid fa-mars"></i> Laki-laki</span>
             @else
-              <span class="badge-jk perempuan"><i class="fa-solid fa-venus"></i> Perempuan</span>
+            <span class="badge-jk perempuan"><i class="fa-solid fa-venus"></i> Perempuan</span>
             @endif
           </span>
         </div>
@@ -176,7 +176,9 @@
             </td>
           </tr>
           @empty
-          <tr><td colspan="6" class="empty-td">Belum ada riwayat pendaftaran.</td></tr>
+          <tr>
+            <td colspan="6" class="empty-td">Belum ada riwayat pendaftaran.</td>
+          </tr>
           @endforelse
         </tbody>
       </table>
@@ -208,7 +210,9 @@
             </td>
           </tr>
           @empty
-          <tr><td colspan="5" class="empty-td">Belum ada rekam medis.</td></tr>
+          <tr>
+            <td colspan="5" class="empty-td">Belum ada rekam medis.</td>
+          </tr>
           @endforelse
         </tbody>
       </table>
@@ -221,11 +225,11 @@
 
 @push('scripts')
 <script>
-function switchTab(btn, tabId) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
-  btn.classList.add('active');
-  document.getElementById(tabId).style.display = 'block';
-}
+  function switchTab(btn, tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+    btn.classList.add('active');
+    document.getElementById(tabId).style.display = 'block';
+  }
 </script>
 @endpush

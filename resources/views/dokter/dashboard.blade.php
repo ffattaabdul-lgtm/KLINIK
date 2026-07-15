@@ -12,9 +12,9 @@
     <p>Semoga harimu menyenangkan dan sehat selalu.</p>
   </div>
   @php
-    $jadwalHariIni = $dokter->jadwals()
-      ->where('hari', \Carbon\Carbon::now()->locale('id')->isoFormat('dddd'))
-      ->first();
+  $jadwalHariIni = $dokter->jadwals()
+  ->where('hari', \Carbon\Carbon::now()->locale('id')->isoFormat('dddd'))
+  ->first();
   @endphp
   @if($jadwalHariIni)
   <div class="praktik-card">
@@ -48,8 +48,8 @@
     <div class="stat-body-dokter">
       <span class="stat-label-dokter">Pemeriksaan Hari Ini</span>
       @php
-        $pemeriksaanHariIni = \App\Models\RekamMedis::where('dokter_id', $dokter->id)
-          ->whereDate('tanggal_periksa', today())->count();
+      $pemeriksaanHariIni = \App\Models\RekamMedis::where('dokter_id', $dokter->id)
+      ->whereDate('tanggal_periksa', today())->count();
       @endphp
       <span class="stat-value-dokter">{{ $pemeriksaanHariIni }}</span>
       <span class="stat-sub-dokter">Pemeriksaan</span>
@@ -81,12 +81,12 @@
 
     {{-- Jadwal Praktik Hari Ini --}}
     @php
-      $jadwalPraktik = \App\Models\PendaftaranOnline::with(['pasien','jadwal'])
-        ->where('dokter_id', $dokter->id)
-        ->whereDate('tanggal_daftar', today())
-        ->where('status_pendaftaran', '!=', 'dibatalkan')
-        ->orderBy('created_at')
-        ->get();
+    $jadwalPraktik = \App\Models\PendaftaranOnline::with(['pasien','jadwal'])
+    ->where('dokter_id', $dokter->id)
+    ->whereDate('tanggal_daftar', today())
+    ->where('status_pendaftaran', '!=', 'dibatalkan')
+    ->orderBy('created_at')
+    ->get();
     @endphp
 
     <div class="card-dokter">
@@ -120,8 +120,8 @@
                 <div>
                   <p class="pasien-nama">{{ $jp->pasien->nama_lengkap ?? '-' }}</p>
                   @php
-                    $tl = $jp->pasien->tanggal_lahir ?? null;
-                    $umur = $tl ? \Carbon\Carbon::parse($tl)->age : '-';
+                  $tl = $jp->pasien->tanggal_lahir ?? null;
+                  $umur = $tl ? \Carbon\Carbon::parse($tl)->age : '-';
                   @endphp
                   <p class="pasien-umur">{{ $umur }} Th</p>
                 </div>
@@ -148,9 +148,9 @@
 
     {{-- Rekam Medis Terbaru --}}
     @php
-      $rekamTerbaru = \App\Models\RekamMedis::with('pasien')
-        ->where('dokter_id', $dokter->id)
-        ->latest('tanggal_periksa')->take(3)->get();
+    $rekamTerbaru = \App\Models\RekamMedis::with('pasien')
+    ->where('dokter_id', $dokter->id)
+    ->latest('tanggal_periksa')->take(3)->get();
     @endphp
 
     <div class="card-dokter" style="margin-top:18px;">
@@ -187,11 +187,11 @@
 
     {{-- Pasien Menunggu --}}
     @php
-      $pasienMenunggu = \App\Models\PendaftaranOnline::with('pasien')
-        ->where('dokter_id', $dokter->id)
-        ->whereDate('tanggal_daftar', today())
-        ->where('status_pendaftaran', 'menunggu')
-        ->orderBy('created_at')->take(5)->get();
+    $pasienMenunggu = \App\Models\PendaftaranOnline::with('pasien')
+    ->where('dokter_id', $dokter->id)
+    ->whereDate('tanggal_daftar', today())
+    ->where('status_pendaftaran', 'menunggu')
+    ->orderBy('created_at')->take(5)->get();
     @endphp
 
     <div class="card-dokter">
@@ -202,12 +202,12 @@
       <div class="pasien-menunggu-list">
         @forelse($pasienMenunggu as $i => $pm)
         @php
-          $tl   = $pm->pasien->tanggal_lahir ?? null;
-          $umur = $tl ? \Carbon\Carbon::parse($tl)->age : '-';
-          $jk   = ($pm->pasien->jenis_kelamin ?? 'L') === 'P' ? 'Perempuan' : 'Laki-laki';
-          // Estimasi waktu antrian (jam_mulai + i*25 menit)
-          $jamBase = $jadwalHariIni->jam_mulai ?? '08:00';
-          $jamEst  = \Carbon\Carbon::parse(today()->format('Y-m-d').' '.$jamBase)->addMinutes($i * 25)->format('H:i');
+        $tl = $pm->pasien->tanggal_lahir ?? null;
+        $umur = $tl ? \Carbon\Carbon::parse($tl)->age : '-';
+        $jk = ($pm->pasien->jenis_kelamin ?? 'L') === 'P' ? 'Perempuan' : 'Laki-laki';
+        // Estimasi waktu antrian (jam_mulai + i*25 menit)
+        $jamBase = $jadwalHariIni->jam_mulai ?? '08:00';
+        $jamEst = \Carbon\Carbon::parse(today()->format('Y-m-d').' '.$jamBase)->addMinutes($i * 25)->format('H:i');
         @endphp
         <div class="pm-item">
           <div class="pm-nomor">{{ $i + 1 }}</div>

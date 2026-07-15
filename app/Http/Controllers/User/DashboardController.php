@@ -19,8 +19,8 @@ class DashboardController extends Controller
         // ===== Stat cards =====
         $pendaftaranAktifCount = $pasien
             ? PendaftaranOnline::where('pasien_id', $pasien->id)
-                ->whereIn('status_pendaftaran', ['menunggu', 'diperiksa'])
-                ->count()
+            ->whereIn('status_pendaftaran', ['menunggu', 'diperiksa'])
+            ->count()
             : 0;
 
         $totalRekamMedis = $pasien
@@ -31,37 +31,37 @@ class DashboardController extends Controller
         // card "Nomor Antrian Hari Ini" dan section "Nomor Antrian" + "Jadwal Mendatang"
         $antrianAktif = $pasien
             ? PendaftaranOnline::with(['dokter', 'jadwal'])
-                ->where('pasien_id', $pasien->id)
-                ->where('status_pembayaran', 'lunas')
-                ->whereIn('status_pendaftaran', ['menunggu', 'diperiksa'])
-                ->latest()
-                ->first()
+            ->where('pasien_id', $pasien->id)
+            ->where('status_pembayaran', 'lunas')
+            ->whereIn('status_pendaftaran', ['menunggu', 'diperiksa'])
+            ->latest()
+            ->first()
             : null;
 
         // ===== Status pembayaran terakhir (untuk stat card + card detail) =====
         $pembayaranTerakhir = $pasien
             ? PendaftaranOnline::where('pasien_id', $pasien->id)
-                ->whereNotNull('status_pembayaran')
-                ->latest()
-                ->first()
+            ->whereNotNull('status_pembayaran')
+            ->latest()
+            ->first()
             : null;
 
         // ===== Riwayat pendaftaran terbaru (3 item) =====
         $pendaftaranTerbaru = $pasien
             ? PendaftaranOnline::with(['dokter', 'jadwal'])
-                ->where('pasien_id', $pasien->id)
-                ->latest()
-                ->take(3)
-                ->get()
+            ->where('pasien_id', $pasien->id)
+            ->latest()
+            ->take(3)
+            ->get()
             : collect();
 
         // ===== Rekam medis terbaru (3 item) =====
         $rekamMedisTerbaru = $pasien
             ? RekamMedis::with('dokter')
-                ->where('pasien_id', $pasien->id)
-                ->latest('tanggal_periksa')
-                ->take(3)
-                ->get()
+            ->where('pasien_id', $pasien->id)
+            ->latest('tanggal_periksa')
+            ->take(3)
+            ->get()
             : collect();
 
         return view('user.dashboard', compact(

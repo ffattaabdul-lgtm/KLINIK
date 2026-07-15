@@ -18,7 +18,7 @@ class PembayaranController extends Controller
             $s = $request->search;
             $query->where(function ($q) use ($s) {
                 $q->whereHas('pasien', fn($p) => $p->where('nama_lengkap', 'like', "%$s%"))
-                ->orWhere('id', 'like', "%$s%");
+                    ->orWhere('id', 'like', "%$s%");
             });
         }
 
@@ -58,8 +58,12 @@ class PembayaranController extends Controller
         }
 
         return view('admin.pembayaran.index', compact(
-            'pembayarans', 'totalPembayaran', 'menungguVerifikasi',
-            'terverifikasi', 'ditolak', 'selected'
+            'pembayarans',
+            'totalPembayaran',
+            'menungguVerifikasi',
+            'terverifikasi',
+            'ditolak',
+            'selected'
         ));
     }
 

@@ -42,7 +42,12 @@ class UserController extends Controller
         $totalPasien  = User::where('role', 'pasien')->count();
 
         return view('admin.user.index', compact(
-            'users', 'totalUser', 'userAktif', 'userNonAktif', 'totalAdmin', 'totalPasien'
+            'users',
+            'totalUser',
+            'userAktif',
+            'userNonAktif',
+            'totalAdmin',
+            'totalPasien'
         ));
     }
 

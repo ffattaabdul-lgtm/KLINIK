@@ -17,10 +17,10 @@ class PasienController extends Controller
         // Search
         if ($request->filled('search')) {
             $s = $request->search;
-            $query->where(function($q) use ($s) {
+            $query->where(function ($q) use ($s) {
                 $q->where('nama_lengkap', 'like', "%$s%")
-                ->orWhere('nik', 'like', "%$s%")
-                ->orWhere('no_hp', 'like', "%$s%");
+                    ->orWhere('nik', 'like', "%$s%")
+                    ->orWhere('no_hp', 'like', "%$s%");
             });
         }
 
@@ -32,12 +32,16 @@ class PasienController extends Controller
         // Filter status aktif/non-aktif
         if ($request->filled('status')) {
             if ($request->status === 'aktif') {
-                $query->whereHas('pendaftaranOnline', fn($q) =>
-                    $q->whereIn('status_pendaftaran', ['menunggu','diperiksa','selesai'])
+                $query->whereHas(
+                    'pendaftaranOnline',
+                    fn($q) =>
+                    $q->whereIn('status_pendaftaran', ['menunggu', 'diperiksa', 'selesai'])
                 );
             } else {
-                $query->whereDoesntHave('pendaftaranOnline', fn($q) =>
-                    $q->whereIn('status_pendaftaran', ['menunggu','diperiksa','selesai'])
+                $query->whereDoesntHave(
+                    'pendaftaranOnline',
+                    fn($q) =>
+                    $q->whereIn('status_pendaftaran', ['menunggu', 'diperiksa', 'selesai'])
                 );
             }
         }
@@ -45,7 +49,7 @@ class PasienController extends Controller
         // Sorting
         $sort = $request->get('sort', 'created_at');
         $dir  = $request->get('dir', 'desc');
-        $allowed = ['nama_lengkap','nik','tanggal_lahir','jenis_kelamin','alamat','created_at'];
+        $allowed = ['nama_lengkap', 'nik', 'tanggal_lahir', 'jenis_kelamin', 'alamat', 'created_at'];
         if (in_array($sort, $allowed)) {
             $query->orderBy($sort, $dir === 'asc' ? 'asc' : 'desc');
         }
@@ -99,7 +103,7 @@ class PasienController extends Controller
 
     public function show($id)
     {
-        $pasien = Pasien::with(['user','pendaftaranOnline.dokter','rekamMedis.dokter'])
+        $pasien = Pasien::with(['user', 'pendaftaranOnline.dokter', 'rekamMedis.dokter'])
             ->findOrFail($id);
         return view('admin.pasien.show', compact('pasien'));
     }
@@ -116,7 +120,7 @@ class PasienController extends Controller
 
         $request->validate([
             'nama_lengkap'  => 'required|string|max:255',
-            'nik'           => 'required|string|size:16|unique:pasiens,nik,'.$pasien->id,
+            'nik'           => 'required|string|size:16|unique:pasiens,nik,' . $pasien->id,
             'tempat_lahir'  => 'nullable|string',
             'tanggal_lahir' => 'required|date',
             'jenis_kelamin' => 'required|in:L,P',
@@ -125,8 +129,13 @@ class PasienController extends Controller
         ]);
 
         $pasien->update($request->only([
-            'nik','nama_lengkap','tempat_lahir',
-            'tanggal_lahir','jenis_kelamin','no_hp','alamat',
+            'nik',
+            'nama_lengkap',
+            'tempat_lahir',
+            'tanggal_lahir',
+            'jenis_kelamin',
+            'no_hp',
+            'alamat',
         ]));
 
         $pasien->user->update(['name' => $request->nama_lengkap]);

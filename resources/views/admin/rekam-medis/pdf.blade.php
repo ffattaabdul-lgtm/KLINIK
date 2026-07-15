@@ -1,59 +1,210 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<meta charset="utf-8">
-<title>Rekam Medis - {{ $rekam->pasien->nama_lengkap ?? '-' }}</title>
-<style>
-    @page { margin: 28px 34px; }
-    body { font-family: 'Helvetica', sans-serif; font-size: 12px; color: #1E293B; margin:0; }
+    <meta charset="utf-8">
+    <title>Rekam Medis - {{ $rekam->pasien->nama_lengkap ?? '-' }}</title>
+    <style>
+        @page {
+            margin: 28px 34px;
+        }
 
-    /* ── Kop Surat ── */
-    .letterhead-table { width:100%; border-collapse: collapse; margin-bottom: 10px; }
-    .letterhead-table td { vertical-align: middle; padding: 0; }
-    .clinic-logo { width: 56px; height: 56px; }
-    .clinic-name { font-size: 18px; font-weight: bold; color: #1D4ED8; margin: 0; }
-    .clinic-sub  { font-size: 10.5px; color: #64748B; margin: 2px 0 0; }
-    .clinic-contact { font-size: 9.5px; color: #64748B; text-align: right; line-height:1.5; }
-    .hr-double { border-top: 3px solid #1D4ED8; border-bottom: 1px solid #1D4ED8; height:0; margin: 8px 0 16px; font-size:1px; line-height:1px; }
+        body {
+            font-family: 'Helvetica', sans-serif;
+            font-size: 12px;
+            color: #1E293B;
+            margin: 0;
+        }
 
-    .doc-title { text-align:center; font-size: 15px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 4px; color:#0F172A; }
-    .doc-sub { text-align:center; font-size: 10.5px; color:#64748B; margin: 0 0 18px; }
+        /* ── Kop Surat ── */
+        .letterhead-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
 
-    /* ── Info pasien ── */
-    .info-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; background:#F8FAFC; }
-    .info-table td { padding: 9px 12px; font-size: 11px; border: 1px solid #E2E8F0; }
-    .info-label { color: #64748B; width: 26%; }
-    .info-value { color: #0F172A; font-weight: bold; width: 24%; }
+        .letterhead-table td {
+            vertical-align: middle;
+            padding: 0;
+        }
 
-    .status-badge {
-        display:inline-block; background:#DCFCE7; color:#15803D; font-size:10px; font-weight:bold;
-        padding: 3px 10px; border-radius: 10px;
-    }
+        .clinic-logo {
+            width: 56px;
+            height: 56px;
+        }
 
-    /* ── Section ── */
-    .section { margin-bottom: 16px; }
-    .section-title {
-        font-size: 12px; font-weight: bold; color: #1D4ED8; text-transform: uppercase;
-        border-bottom: 1.5px solid #BFDBFE; padding-bottom: 5px; margin-bottom: 8px; letter-spacing:.4px;
-    }
-    .section-body { font-size: 11.5px; color: #334155; line-height: 1.6; }
+        .clinic-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1D4ED8;
+            margin: 0;
+        }
 
-    .diagnosa-box { background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 6px; padding: 10px 12px; font-weight: bold; color: #1D4ED8; font-size: 12.5px; }
+        .clinic-sub {
+            font-size: 10.5px;
+            color: #64748B;
+            margin: 2px 0 0;
+        }
 
-    table.resep-table { width: 100%; border-collapse: collapse; }
-    table.resep-table td { padding: 6px 10px; font-size: 11px; border: 1px solid #BBF7D0; background: #F0FDF4; color:#14532D; }
-    table.resep-table td.no { width: 24px; text-align:center; font-weight:bold; color:#15803D; }
+        .clinic-contact {
+            font-size: 9.5px;
+            color: #64748B;
+            text-align: right;
+            line-height: 1.5;
+        }
 
-    /* ── Tanda tangan ── */
-    .ttd-table { width: 100%; border-collapse: collapse; margin-top: 34px; }
-    .ttd-table td { width: 50%; text-align: center; font-size: 11px; vertical-align: top; }
-    .ttd-space { height: 60px; }
-    .ttd-name { font-weight: bold; text-decoration: underline; }
-    .ttd-role { color:#64748B; font-size:10px; }
+        .hr-double {
+            border-top: 3px solid #1D4ED8;
+            border-bottom: 1px solid #1D4ED8;
+            height: 0;
+            margin: 8px 0 16px;
+            font-size: 1px;
+            line-height: 1px;
+        }
 
-    .footer-note { margin-top: 26px; font-size: 9px; color: #94A3B8; text-align: center; border-top: 1px solid #F1F5F9; padding-top: 10px; }
-</style>
+        .doc-title {
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 4px;
+            color: #0F172A;
+        }
+
+        .doc-sub {
+            text-align: center;
+            font-size: 10.5px;
+            color: #64748B;
+            margin: 0 0 18px;
+        }
+
+        /* ── Info pasien ── */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 18px;
+            background: #F8FAFC;
+        }
+
+        .info-table td {
+            padding: 9px 12px;
+            font-size: 11px;
+            border: 1px solid #E2E8F0;
+        }
+
+        .info-label {
+            color: #64748B;
+            width: 26%;
+        }
+
+        .info-value {
+            color: #0F172A;
+            font-weight: bold;
+            width: 24%;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #DCFCE7;
+            color: #15803D;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        /* ── Section ── */
+        .section {
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #1D4ED8;
+            text-transform: uppercase;
+            border-bottom: 1.5px solid #BFDBFE;
+            padding-bottom: 5px;
+            margin-bottom: 8px;
+            letter-spacing: .4px;
+        }
+
+        .section-body {
+            font-size: 11.5px;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .diagnosa-box {
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-weight: bold;
+            color: #1D4ED8;
+            font-size: 12.5px;
+        }
+
+        table.resep-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table.resep-table td {
+            padding: 6px 10px;
+            font-size: 11px;
+            border: 1px solid #BBF7D0;
+            background: #F0FDF4;
+            color: #14532D;
+        }
+
+        table.resep-table td.no {
+            width: 24px;
+            text-align: center;
+            font-weight: bold;
+            color: #15803D;
+        }
+
+        /* ── Tanda tangan ── */
+        .ttd-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 34px;
+        }
+
+        .ttd-table td {
+            width: 50%;
+            text-align: center;
+            font-size: 11px;
+            vertical-align: top;
+        }
+
+        .ttd-space {
+            height: 60px;
+        }
+
+        .ttd-name {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .ttd-role {
+            color: #64748B;
+            font-size: 10px;
+        }
+
+        .footer-note {
+            margin-top: 26px;
+            font-size: 9px;
+            color: #94A3B8;
+            text-align: center;
+            border-top: 1px solid #F1F5F9;
+            padding-top: 10px;
+        }
+    </style>
 </head>
+
 <body>
 
     {{-- KOP SURAT --}}
@@ -61,11 +212,11 @@
         <tr>
             <td style="width:60px;">
                 @if(!empty($pengaturan->logo) && file_exists(public_path('storage/'.$pengaturan->logo)))
-                    <img class="clinic-logo" src="{{ public_path('storage/'.$pengaturan->logo) }}">
+                <img class="clinic-logo" src="{{ public_path('storage/'.$pengaturan->logo) }}">
                 @else
-                    <div style="width:56px;height:56px;border-radius:50%;background:#1D4ED8;color:#fff;font-size:22px;font-weight:bold;text-align:center;line-height:56px;">
-                        {{ strtoupper(substr($pengaturan->nama_klinik ?? 'K', 0, 1)) }}
-                    </div>
+                <div style="width:56px;height:56px;border-radius:50%;background:#1D4ED8;color:#fff;font-size:22px;font-weight:bold;text-align:center;line-height:56px;">
+                    {{ strtoupper(substr($pengaturan->nama_klinik ?? 'K', 0, 1)) }}
+                </div>
                 @endif
             </td>
             <td>
@@ -133,16 +284,16 @@
     <div class="section">
         <div class="section-title">Resep Obat</div>
         @if($rekam->resep_obat)
-            <table class="resep-table">
-                @foreach(array_filter(preg_split('/[,\n]/', $rekam->resep_obat)) as $i => $obat)
-                    <tr>
-                        <td class="no">{{ $i + 1 }}</td>
-                        <td>{{ trim($obat) }}</td>
-                    </tr>
-                @endforeach
-            </table>
+        <table class="resep-table">
+            @foreach(array_filter(preg_split('/[,\n]/', $rekam->resep_obat)) as $i => $obat)
+            <tr>
+                <td class="no">{{ $i + 1 }}</td>
+                <td>{{ trim($obat) }}</td>
+            </tr>
+            @endforeach
+        </table>
         @else
-            <div class="section-body">Tidak ada resep.</div>
+        <div class="section-body">Tidak ada resep.</div>
         @endif
     </div>
 
@@ -178,4 +329,5 @@
     </div>
 
 </body>
+
 </html>

@@ -46,7 +46,7 @@ class JadwalController extends Controller
             $search = $request->search;
             $query->where(function ($q) use ($search) {
                 $q->where('hari', 'like', "%{$search}%")
-                ->orWhere('jam_mulai', 'like', "%{$search}%");
+                    ->orWhere('jam_mulai', 'like', "%{$search}%");
             });
         }
 
@@ -54,7 +54,7 @@ class JadwalController extends Controller
 
         $urutanHari = array_flip(self::HARI_LIST);
         $sortedJadwal = $hasilFilter
-            ->sortBy(fn ($j) => [$urutanHari[$j->hari] ?? 99, $j->jam_mulai])
+            ->sortBy(fn($j) => [$urutanHari[$j->hari] ?? 99, $j->jam_mulai])
             ->values();
 
         // Hanya tampilkan baris "Libur" (hari tanpa jadwal sama sekali)
@@ -71,9 +71,13 @@ class JadwalController extends Controller
                     }
                 } else {
                     $rows->push((object) [
-                        'id' => null, 'dokter_id' => $dokter->id, 'hari' => $hari,
-                        'jam_mulai' => null, 'jam_selesai' => null,
-                        'kuota' => 0, 'status' => 'libur',
+                        'id' => null,
+                        'dokter_id' => $dokter->id,
+                        'hari' => $hari,
+                        'jam_mulai' => null,
+                        'jam_selesai' => null,
+                        'kuota' => 0,
+                        'status' => 'libur',
                     ]);
                 }
             }
@@ -168,8 +172,13 @@ class JadwalController extends Controller
     private function tanggalDenganJadwal(Carbon $bulan, $hariAktifSet): array
     {
         $map = [
-            'Monday' => 'Senin', 'Tuesday' => 'Selasa', 'Wednesday' => 'Rabu',
-            'Thursday' => 'Kamis', 'Friday' => 'Jumat', 'Saturday' => 'Sabtu', 'Sunday' => 'Minggu',
+            'Monday' => 'Senin',
+            'Tuesday' => 'Selasa',
+            'Wednesday' => 'Rabu',
+            'Thursday' => 'Kamis',
+            'Friday' => 'Jumat',
+            'Saturday' => 'Sabtu',
+            'Sunday' => 'Minggu',
         ];
 
         $start = $bulan->copy()->startOfMonth();

@@ -5,194 +5,649 @@
 
 @push('styles')
 <style>
-* { box-sizing: border-box; }
-.page-header { margin-bottom: 20px; max-width: 100%; }
-.page-header h2 { font-size: 22px; font-weight: 700; color: #0F172A; margin-bottom: 4px; }
-.page-header p  { font-size: 13px; color: #64748B; }
+    * {
+        box-sizing: border-box;
+    }
 
-/* TOOLBAR */
-.toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-.search-wrap { position: relative; flex: 1; min-width: 220px; }
-.search-wrap input {
-    width: 100%; padding: 9px 14px 9px 38px;
-    border: 1px solid #E2E8F0; border-radius: 8px;
-    font-size: 13px; color: #0F172A; background: #fff; outline: none;
-}
-.search-wrap input:focus { border-color: #3B82F6; }
-.search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #94A3B8; font-size: 14px; }
-.toolbar-select {
-    padding: 9px 32px 9px 12px;
-    border: 1px solid #E2E8F0; border-radius: 8px;
-    font-size: 13px; color: #374151; background: #fff;
-    appearance: none; outline: none; cursor: pointer; min-width: 150px;
-}
-.toolbar-date {
-    display: flex; align-items: center; gap: 6px;
-    padding: 9px 12px; border: 1px solid #E2E8F0; border-radius: 8px;
-    background: #fff; font-size: 13px; color: #374151;
-}
-.toolbar-date input[type=date] { border: none; outline: none; font-size: 13px; color: #374151; background: transparent; }
-.btn-filter {
-    display: flex; align-items: center; gap: 6px;
-    padding: 9px 16px; background: #2563EB; color: #fff;
-    border: none; border-radius: 8px;
-    font-size: 13px; cursor: pointer; font-weight: 500;
-}
-.btn-filter:hover { background: #1D4ED8; }
-.toolbar-right { margin-left: auto; }
-.btn-export {
-    display: flex; align-items: center; gap: 6px;
-    padding: 9px 16px; background: #fff;
-    border: 1px solid #E2E8F0; border-radius: 8px;
-    font-size: 13px; color: #374151; cursor: pointer; font-weight: 500; text-decoration: none;
-}
-.btn-export:hover { background: #F8FAFC; }
+    .page-header {
+        margin-bottom: 20px;
+        max-width: 100%;
+    }
 
-/* LAYOUT 2 KOLOM */
-.rm-layout { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .page-header h2 {
+        font-size: 22px;
+        font-weight: 700;
+        color: #0F172A;
+        margin-bottom: 4px;
+    }
 
-/* PANEL PASIEN (KIRI) */
-.pasien-panel { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; }
-.pasien-panel-header { padding: 14px 16px; border-bottom: 1px solid #E2E8F0; }
-.pasien-panel-header h3 { font-size: 14px; font-weight: 600; color: #0F172A; }
-.pasien-list { max-height: 640px; overflow-y: auto; }
-.pasien-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 16px; border-bottom: 1px solid #F1F5F9;
-    text-decoration: none; cursor: pointer; transition: background .15s;
-}
-.pasien-item:hover { background: #F8FAFC; }
-.pasien-item.active { background: #EFF6FF; border-left: 3px solid #2563EB; padding-left: 13px; }
-.pasien-avatar {
-    width: 38px; height: 38px; border-radius: 50%;
-    background: #DBEAFE; color: #1D4ED8;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 700; flex-shrink: 0;
-}
-.pasien-info { flex: 1; min-width: 0; }
-.pasien-nama { font-size: 13px; font-weight: 600; color: #0F172A; }
-.pasien-item.active .pasien-nama { color: #2563EB; }
-.pasien-rm { font-size: 11px; color: #94A3B8; }
-.pasien-kunjungan { text-align: right; font-size: 10px; color: #94A3B8; white-space: nowrap; }
-.pasien-kunjungan strong { display: block; font-size: 10px; color: #64748B; font-weight: 500; }
+    .page-header p {
+        font-size: 13px;
+        color: #64748B;
+    }
 
-.pasien-footer {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 12px 16px; border-top: 1px solid #E2E8F0;
-}
-.pasien-footer-info { font-size: 11px; color: #64748B; }
-.pasien-pagination { display: flex; gap: 4px; }
-.pp-btn {
-    width: 26px; height: 26px; display: flex; align-items: center; justify-content: center;
-    border-radius: 6px; font-size: 11px; border: 1px solid #E2E8F0; color: #374151;
-    text-decoration: none; background: #fff;
-}
-.pp-btn.active { background: #2563EB; color: #fff; border-color: #2563EB; }
-.pp-btn:hover:not(.active) { background: #F1F5F9; }
+    /* TOOLBAR */
+    .toolbar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
+    }
 
-/* PANEL DETAIL (KANAN) */
-.detail-panel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .search-wrap {
+        position: relative;
+        flex: 1;
+        min-width: 220px;
+    }
 
-.pasien-card {
-    background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px;
-    display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; min-width: 0;
-}
-.pasien-card-foto {
-    width: 64px; height: 64px; border-radius: 12px;
-    background: #DBEAFE; color: #1D4ED8;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px; font-weight: 700; flex-shrink: 0; overflow: hidden;
-}
-.pasien-card-foto img { width: 100%; height: 100%; object-fit: cover; }
-.pasien-card-main { flex: 1 1 280px; min-width: 0; }
-.pasien-card-nama-row { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
-.pasien-card-nama { font-size: 17px; font-weight: 700; color: #0F172A; }
-.badge-aktif-pasien {
-    padding: 2px 10px; background: #DCFCE7; color: #15803D;
-    border-radius: 20px; font-size: 11px; font-weight: 600;
-}
-.pasien-card-meta { font-size: 12px; color: #64748B; }
-.pasien-card-meta span { margin-right: 6px; }
-.pasien-card-meta .sep { color: #CBD5E1; margin: 0 6px; }
+    .search-wrap input {
+        width: 100%;
+        padding: 9px 14px 9px 38px;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #0F172A;
+        background: #fff;
+        outline: none;
+    }
 
-.pasien-card-detail {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px 32px;
-    margin-top: 14px; padding-top: 14px; border-top: 1px solid #F1F5F9;
-}
-.pcd-row { display: flex; align-items: center; gap: 8px; font-size: 12px; }
-.pcd-row i { color: #3B82F6; width: 16px; text-align: center; }
-.pcd-label { color: #94A3B8; min-width: 90px; }
-.pcd-value { color: #1E293B; font-weight: 500; }
+    .search-wrap input:focus {
+        border-color: #3B82F6;
+    }
 
-.btn-lihat-profil {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 8px 14px; background: #fff; border: 1px solid #BFDBFE; color: #2563EB;
-    border-radius: 8px; font-size: 12px; font-weight: 600;
-    text-decoration: none; white-space: nowrap; flex-shrink: 0;
-}
-.btn-lihat-profil:hover { background: #EFF6FF; }
+    .search-wrap i {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94A3B8;
+        font-size: 14px;
+    }
 
-/* TABS */
-.rm-tabs-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; min-width: 0; }
-.rm-tabs { display: flex; border-bottom: 1px solid #E2E8F0; padding: 0 16px; }
-.rm-tab {
-    padding: 14px 16px; font-size: 13px; font-weight: 500; color: #64748B;
-    cursor: pointer; border-bottom: 2px solid transparent; transition: all .15s;
-    background: none; border-top: none; border-left: none; border-right: none;
-}
-.rm-tab.active { color: #2563EB; border-bottom-color: #2563EB; font-weight: 600; }
-.rm-tab:hover:not(.active) { color: #374151; }
+    .toolbar-select {
+        padding: 9px 32px 9px 12px;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #374151;
+        background: #fff;
+        appearance: none;
+        outline: none;
+        cursor: pointer;
+        min-width: 150px;
+    }
 
-.rm-table-wrap { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
-.rm-table { min-width: 900px; width: 100%; border-collapse: collapse; font-size: 13px; }
-.rm-table thead tr { background: #F8FAFC; }
-.rm-table th {
-    padding: 12px 16px; text-align: left; font-size: 12px; font-weight: 600;
-    color: #64748B; white-space: nowrap; border-bottom: 1px solid #E2E8F0;
-}
-.rm-table td { padding: 14px 16px; color: #1E293B; vertical-align: top; border-bottom: 1px solid #F1F5F9; }
-.rm-table tbody tr:last-child td { border-bottom: none; }
-.rm-table tbody tr:hover { background: #F8FAFC; }
-.rm-tanggal { font-weight: 600; color: #0F172A; }
-.rm-jam { font-size: 11px; color: #94A3B8; }
-.rm-dokter-nama { font-weight: 500; color: #0F172A; }
-.rm-dokter-spes { font-size: 11px; color: #94A3B8; }
-.rm-diagnosa { font-weight: 600; color: #0F172A; }
-.badge-resep { display: inline-flex; padding: 2px 9px; background: #F0FDF4; color: #15803D; border-radius: 20px; font-size: 11px; font-weight: 600; }
-.btn-lihat-detail {
-    display: inline-flex; align-items: center; gap: 5px;
-    padding: 6px 12px; border: 1px solid #BFDBFE; background: #fff; color: #2563EB;
-    border-radius: 7px; font-size: 12px; font-weight: 500;
-    text-decoration: none; white-space: nowrap;
-}
-.btn-lihat-detail:hover { background: #EFF6FF; }
+    .toolbar-date {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 12px;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 13px;
+        color: #374151;
+    }
 
-/* RINGKASAN */
-.ringkasan-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-@media (max-width: 1100px) {
-    .rm-layout { grid-template-columns: 1fr; }
-}
-@media (max-width: 700px) {
-    .ringkasan-grid { grid-template-columns: repeat(2, 1fr); }
-}
-.ringkasan-card {
-    background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px;
-    display: flex; align-items: center; gap: 12px; min-width: 0; overflow: hidden;
-}
-.ring-icon {
-    width: 44px; height: 44px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
-}
-.ring-icon.blue   { background: #3B82F6; color: #fff; }
-.ring-icon.green  { background: #22C55E; color: #fff; }
-.ring-icon.orange { background: #F97316; color: #fff; }
-.ring-icon.purple { background: #A855F7; color: #fff; }
-.ring-text { min-width: 0; overflow: hidden; }
-.ring-label { font-size: 11px; color: #64748B; display: block; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ring-value { font-size: 18px; font-weight: 700; color: #0F172A; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toolbar-date input[type=date] {
+        border: none;
+        outline: none;
+        font-size: 13px;
+        color: #374151;
+        background: transparent;
+    }
 
-.empty-state { text-align: center; padding: 60px 20px; color: #94A3B8; }
-.empty-state i { font-size: 32px; margin-bottom: 10px; display: block; }
+    .btn-filter {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        background: #2563EB;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .btn-filter:hover {
+        background: #1D4ED8;
+    }
+
+    .toolbar-right {
+        margin-left: auto;
+    }
+
+    .btn-export {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #374151;
+        cursor: pointer;
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .btn-export:hover {
+        background: #F8FAFC;
+    }
+
+    /* LAYOUT 2 KOLOM */
+    .rm-layout {
+        display: grid;
+        grid-template-columns: 330px minmax(0, 1fr);
+        gap: 16px;
+        align-items: start;
+    }
+
+    /* PANEL PASIEN (KIRI) */
+    .pasien-panel {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .pasien-panel-header {
+        padding: 14px 16px;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .pasien-panel-header h3 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #0F172A;
+    }
+
+    .pasien-list {
+        max-height: 640px;
+        overflow-y: auto;
+    }
+
+    .pasien-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-bottom: 1px solid #F1F5F9;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background .15s;
+    }
+
+    .pasien-item:hover {
+        background: #F8FAFC;
+    }
+
+    .pasien-item.active {
+        background: #EFF6FF;
+        border-left: 3px solid #2563EB;
+        padding-left: 13px;
+    }
+
+    .pasien-avatar {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #DBEAFE;
+        color: #1D4ED8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .pasien-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .pasien-nama {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0F172A;
+    }
+
+    .pasien-item.active .pasien-nama {
+        color: #2563EB;
+    }
+
+    .pasien-rm {
+        font-size: 11px;
+        color: #94A3B8;
+    }
+
+    .pasien-kunjungan {
+        text-align: right;
+        font-size: 10px;
+        color: #94A3B8;
+        white-space: nowrap;
+    }
+
+    .pasien-kunjungan strong {
+        display: block;
+        font-size: 10px;
+        color: #64748B;
+        font-weight: 500;
+    }
+
+    .pasien-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-top: 1px solid #E2E8F0;
+    }
+
+    .pasien-footer-info {
+        font-size: 11px;
+        color: #64748B;
+    }
+
+    .pasien-pagination {
+        display: flex;
+        gap: 4px;
+    }
+
+    .pp-btn {
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px;
+        font-size: 11px;
+        border: 1px solid #E2E8F0;
+        color: #374151;
+        text-decoration: none;
+        background: #fff;
+    }
+
+    .pp-btn.active {
+        background: #2563EB;
+        color: #fff;
+        border-color: #2563EB;
+    }
+
+    .pp-btn:hover:not(.active) {
+        background: #F1F5F9;
+    }
+
+    /* PANEL DETAIL (KANAN) */
+    .detail-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        min-width: 0;
+    }
+
+    .pasien-card {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .pasien-card-foto {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        background: #DBEAFE;
+        color: #1D4ED8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        font-weight: 700;
+        flex-shrink: 0;
+        overflow: hidden;
+    }
+
+    .pasien-card-foto img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .pasien-card-main {
+        flex: 1 1 280px;
+        min-width: 0;
+    }
+
+    .pasien-card-nama-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 4px;
+    }
+
+    .pasien-card-nama {
+        font-size: 17px;
+        font-weight: 700;
+        color: #0F172A;
+    }
+
+    .badge-aktif-pasien {
+        padding: 2px 10px;
+        background: #DCFCE7;
+        color: #15803D;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .pasien-card-meta {
+        font-size: 12px;
+        color: #64748B;
+    }
+
+    .pasien-card-meta span {
+        margin-right: 6px;
+    }
+
+    .pasien-card-meta .sep {
+        color: #CBD5E1;
+        margin: 0 6px;
+    }
+
+    .pasien-card-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 32px;
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px solid #F1F5F9;
+    }
+
+    .pcd-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .pcd-row i {
+        color: #3B82F6;
+        width: 16px;
+        text-align: center;
+    }
+
+    .pcd-label {
+        color: #94A3B8;
+        min-width: 90px;
+    }
+
+    .pcd-value {
+        color: #1E293B;
+        font-weight: 500;
+    }
+
+    .btn-lihat-profil {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        background: #fff;
+        border: 1px solid #BFDBFE;
+        color: #2563EB;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .btn-lihat-profil:hover {
+        background: #EFF6FF;
+    }
+
+    /* TABS */
+    .rm-tabs-card {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        overflow: hidden;
+        min-width: 0;
+    }
+
+    .rm-tabs {
+        display: flex;
+        border-bottom: 1px solid #E2E8F0;
+        padding: 0 16px;
+    }
+
+    .rm-tab {
+        padding: 14px 16px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #64748B;
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        transition: all .15s;
+        background: none;
+        border-top: none;
+        border-left: none;
+        border-right: none;
+    }
+
+    .rm-tab.active {
+        color: #2563EB;
+        border-bottom-color: #2563EB;
+        font-weight: 600;
+    }
+
+    .rm-tab:hover:not(.active) {
+        color: #374151;
+    }
+
+    .rm-table-wrap {
+        overflow-x: auto;
+        max-width: 100%;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .rm-table {
+        min-width: 900px;
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    .rm-table thead tr {
+        background: #F8FAFC;
+    }
+
+    .rm-table th {
+        padding: 12px 16px;
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: #64748B;
+        white-space: nowrap;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .rm-table td {
+        padding: 14px 16px;
+        color: #1E293B;
+        vertical-align: top;
+        border-bottom: 1px solid #F1F5F9;
+    }
+
+    .rm-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .rm-table tbody tr:hover {
+        background: #F8FAFC;
+    }
+
+    .rm-tanggal {
+        font-weight: 600;
+        color: #0F172A;
+    }
+
+    .rm-jam {
+        font-size: 11px;
+        color: #94A3B8;
+    }
+
+    .rm-dokter-nama {
+        font-weight: 500;
+        color: #0F172A;
+    }
+
+    .rm-dokter-spes {
+        font-size: 11px;
+        color: #94A3B8;
+    }
+
+    .rm-diagnosa {
+        font-weight: 600;
+        color: #0F172A;
+    }
+
+    .badge-resep {
+        display: inline-flex;
+        padding: 2px 9px;
+        background: #F0FDF4;
+        color: #15803D;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .btn-lihat-detail {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        border: 1px solid #BFDBFE;
+        background: #fff;
+        color: #2563EB;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 500;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .btn-lihat-detail:hover {
+        background: #EFF6FF;
+    }
+
+    /* RINGKASAN */
+    .ringkasan-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+    }
+
+    @media (max-width: 1100px) {
+        .rm-layout {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 700px) {
+        .ringkasan-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    .ringkasan-card {
+        background: #fff;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .ring-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+
+    .ring-icon.blue {
+        background: #3B82F6;
+        color: #fff;
+    }
+
+    .ring-icon.green {
+        background: #22C55E;
+        color: #fff;
+    }
+
+    .ring-icon.orange {
+        background: #F97316;
+        color: #fff;
+    }
+
+    .ring-icon.purple {
+        background: #A855F7;
+        color: #fff;
+    }
+
+    .ring-text {
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .ring-label {
+        font-size: 11px;
+        color: #64748B;
+        display: block;
+        margin-bottom: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .ring-value {
+        font-size: 18px;
+        font-weight: 700;
+        color: #0F172A;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #94A3B8;
+    }
+
+    .empty-state i {
+        font-size: 32px;
+        margin-bottom: 10px;
+        display: block;
+    }
 </style>
 @endpush
 
@@ -205,48 +660,48 @@
 
 {{-- TOOLBAR --}}
 <form method="GET" action="{{ route('admin.rekam-medis.index') }}" id="filterForm">
-@if($pasienAktif)
-<input type="hidden" name="pasien_id" value="{{ $pasienAktif->id }}" id="pasienIdInput"/>
-@endif
-<div class="toolbar">
-    <div class="search-wrap">
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <input type="text" name="search" placeholder="Cari pasien (nama, NIK, no. RM)..." value="{{ request('search') }}"/>
-    </div>
+    @if($pasienAktif)
+    <input type="hidden" name="pasien_id" value="{{ $pasienAktif->id }}" id="pasienIdInput" />
+    @endif
+    <div class="toolbar">
+        <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" name="search" placeholder="Cari pasien (nama, NIK, no. RM)..." value="{{ request('search') }}" />
+        </div>
 
-    <select class="toolbar-select" name="dokter_id">
-        <option value="">Semua Dokter</option>
-        @foreach($dokterList as $d)
+        <select class="toolbar-select" name="dokter_id">
+            <option value="">Semua Dokter</option>
+            @foreach($dokterList as $d)
             <option value="{{ $d->id }}" {{ request('dokter_id') == $d->id ? 'selected' : '' }}>
                 dr. {{ $d->nama_lengkap }}
             </option>
-        @endforeach
-    </select>
+            @endforeach
+        </select>
 
-    <div class="toolbar-date">
-        <i class="fa-regular fa-calendar" style="color:#94A3B8;"></i>
-        <input type="date" name="tanggal_mulai" value="{{ request('tanggal_mulai') }}"/>
-        –
-        <input type="date" name="tanggal_akhir" value="{{ request('tanggal_akhir') }}"/>
-    </div>
+        <div class="toolbar-date">
+            <i class="fa-regular fa-calendar" style="color:#94A3B8;"></i>
+            <input type="date" name="tanggal_mulai" value="{{ request('tanggal_mulai') }}" />
+            –
+            <input type="date" name="tanggal_akhir" value="{{ request('tanggal_akhir') }}" />
+        </div>
 
-    <select class="toolbar-select" name="diagnosa">
-        <option value="">Semua Diagnosa</option>
-        @foreach($diagnosaList as $dg)
+        <select class="toolbar-select" name="diagnosa">
+            <option value="">Semua Diagnosa</option>
+            @foreach($diagnosaList as $dg)
             <option value="{{ $dg }}" {{ request('diagnosa') == $dg ? 'selected' : '' }}>{{ $dg }}</option>
-        @endforeach
-    </select>
+            @endforeach
+        </select>
 
-    <button type="submit" class="btn-filter">
-        <i class="fa-solid fa-filter"></i> Filter
-    </button>
+        <button type="submit" class="btn-filter">
+            <i class="fa-solid fa-filter"></i> Filter
+        </button>
 
-    <div class="toolbar-right">
-        <a href="{{ route('admin.rekam-medis.index', array_merge(request()->query(), ['export'=>'1'])) }}" class="btn-export">
-            <i class="fa-solid fa-download"></i> Export
-        </a>
+        <div class="toolbar-right">
+            <a href="{{ route('admin.rekam-medis.index', array_merge(request()->query(), ['export'=>'1'])) }}" class="btn-export">
+                <i class="fa-solid fa-download"></i> Export
+            </a>
+        </div>
     </div>
-</div>
 </form>
 
 <div class="rm-layout">
@@ -258,23 +713,23 @@
         </div>
         <div class="pasien-list">
             @forelse($pasiens as $p)
-                <a href="{{ route('admin.rekam-medis.index', array_merge(request()->except('pasien_id', 'page'), ['pasien_id' => $p->id])) }}"
-                   class="pasien-item {{ $pasienAktif && $pasienAktif->id == $p->id ? 'active' : '' }}">
-                    <div class="pasien-avatar">{{ strtoupper(substr($p->nama_lengkap, 0, 2)) }}</div>
-                    <div class="pasien-info">
-                        <div class="pasien-nama">{{ $p->nama_lengkap }}</div>
-                        <div class="pasien-rm">RM.{{ str_pad($p->id, 4, '0', STR_PAD_LEFT) }}</div>
-                    </div>
-                    <div class="pasien-kunjungan">
-                        <strong>Kunjungan Terakhir</strong>
-                        {{ $p->kunjungan_terakhir ? \Carbon\Carbon::parse($p->kunjungan_terakhir)->locale('id')->isoFormat('D MMM YYYY') : '-' }}
-                    </div>
-                </a>
-            @empty
-                <div class="empty-state">
-                    <i class="fa-solid fa-user-slash"></i>
-                    Tidak ada data pasien.
+            <a href="{{ route('admin.rekam-medis.index', array_merge(request()->except('pasien_id', 'page'), ['pasien_id' => $p->id])) }}"
+                class="pasien-item {{ $pasienAktif && $pasienAktif->id == $p->id ? 'active' : '' }}">
+                <div class="pasien-avatar">{{ strtoupper(substr($p->nama_lengkap, 0, 2)) }}</div>
+                <div class="pasien-info">
+                    <div class="pasien-nama">{{ $p->nama_lengkap }}</div>
+                    <div class="pasien-rm">RM.{{ str_pad($p->id, 4, '0', STR_PAD_LEFT) }}</div>
                 </div>
+                <div class="pasien-kunjungan">
+                    <strong>Kunjungan Terakhir</strong>
+                    {{ $p->kunjungan_terakhir ? \Carbon\Carbon::parse($p->kunjungan_terakhir)->locale('id')->isoFormat('D MMM YYYY') : '-' }}
+                </div>
+            </a>
+            @empty
+            <div class="empty-state">
+                <i class="fa-solid fa-user-slash"></i>
+                Tidak ada data pasien.
+            </div>
             @endforelse
         </div>
 
@@ -285,19 +740,19 @@
             </span>
             <div class="pasien-pagination">
                 @if($pasiens->onFirstPage())
-                    <span class="pp-btn" style="opacity:.4;"><i class="fa-solid fa-chevron-left"></i></span>
+                <span class="pp-btn" style="opacity:.4;"><i class="fa-solid fa-chevron-left"></i></span>
                 @else
-                    <a href="{{ $pasiens->previousPageUrl() }}" class="pp-btn"><i class="fa-solid fa-chevron-left"></i></a>
+                <a href="{{ $pasiens->previousPageUrl() }}" class="pp-btn"><i class="fa-solid fa-chevron-left"></i></a>
                 @endif
 
                 @foreach($pasiens->getUrlRange(1, min(3, $pasiens->lastPage())) as $page => $url)
-                    <a href="{{ $url }}" class="pp-btn {{ $page == $pasiens->currentPage() ? 'active' : '' }}">{{ $page }}</a>
+                <a href="{{ $url }}" class="pp-btn {{ $page == $pasiens->currentPage() ? 'active' : '' }}">{{ $page }}</a>
                 @endforeach
 
                 @if($pasiens->hasMorePages())
-                    <a href="{{ $pasiens->nextPageUrl() }}" class="pp-btn"><i class="fa-solid fa-chevron-right"></i></a>
+                <a href="{{ $pasiens->nextPageUrl() }}" class="pp-btn"><i class="fa-solid fa-chevron-right"></i></a>
                 @else
-                    <span class="pp-btn" style="opacity:.4;"><i class="fa-solid fa-chevron-right"></i></span>
+                <span class="pp-btn" style="opacity:.4;"><i class="fa-solid fa-chevron-right"></i></span>
                 @endif
             </div>
         </div>
@@ -410,7 +865,7 @@
                             <td>{{ $r->tindakan ?? '-' }}</td>
                             <td>
                                 @php
-                                    $jumlahObat = $r->resep_obat ? count(array_filter(preg_split('/[,\n]/', $r->resep_obat))) : 0;
+                                $jumlahObat = $r->resep_obat ? count(array_filter(preg_split('/[,\n]/', $r->resep_obat))) : 0;
                                 @endphp
                                 <span class="badge-resep">{{ $jumlahObat }} Obat</span>
                             </td>
@@ -481,9 +936,9 @@
 
 @push('scripts')
 <script>
-// Filter form: pastikan pasien_id ikut terkirim saat submit filter
-document.getElementById('filterForm')?.addEventListener('submit', function () {
-    // pasien_id sudah ada via hidden input jika pasienAktif ada
-});
+    // Filter form: pastikan pasien_id ikut terkirim saat submit filter
+    document.getElementById('filterForm')?.addEventListener('submit', function() {
+        // pasien_id sudah ada via hidden input jika pasienAktif ada
+    });
 </script>
 @endpush

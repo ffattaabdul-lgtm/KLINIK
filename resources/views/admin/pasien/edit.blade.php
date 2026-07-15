@@ -4,10 +4,10 @@
 @section('page-title', 'Data Pasien')
 
 @section('breadcrumb')
-  <span class="bc-sep">/</span>
-  <a href="{{ route('admin.pasien.index') }}" class="bc-link">Data Pasien</a>
-  <span class="bc-sep">/</span>
-  <span class="bc-current">Edit Pasien</span>
+<span class="bc-sep">/</span>
+<a href="{{ route('admin.pasien.index') }}" class="bc-link">Data Pasien</a>
+<span class="bc-sep">/</span>
+<span class="bc-current">Edit Pasien</span>
 @endsection
 
 @section('content')
@@ -43,18 +43,18 @@
         <div class="form-group">
           <label class="form-label">Nama Lengkap <span class="required">*</span></label>
           <input type="text" name="nama_lengkap"
-                 value="{{ old('nama_lengkap', $pasien->nama_lengkap) }}"
-                 class="form-input {{ $errors->has('nama_lengkap') ? 'is-error' : '' }}"
-                 placeholder="Masukkan nama lengkap"/>
+            value="{{ old('nama_lengkap', $pasien->nama_lengkap) }}"
+            class="form-input {{ $errors->has('nama_lengkap') ? 'is-error' : '' }}"
+            placeholder="Masukkan nama lengkap" />
           @error('nama_lengkap')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
         <div class="form-group">
           <label class="form-label">NIK (16 Digit) <span class="required">*</span></label>
           <input type="text" name="nik"
-                 value="{{ old('nik', $pasien->nik) }}"
-                 class="form-input {{ $errors->has('nik') ? 'is-error' : '' }}"
-                 placeholder="Contoh: 3175012606900001" maxlength="16"/>
+            value="{{ old('nik', $pasien->nik) }}"
+            class="form-input {{ $errors->has('nik') ? 'is-error' : '' }}"
+            placeholder="Contoh: 3175012606900001" maxlength="16" />
           @error('nik')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
@@ -62,14 +62,14 @@
           <div class="form-group">
             <label class="form-label">Tempat Lahir</label>
             <input type="text" name="tempat_lahir"
-                   value="{{ old('tempat_lahir', $pasien->tempat_lahir) }}"
-                   class="form-input" placeholder="Kota tempat lahir"/>
+              value="{{ old('tempat_lahir', $pasien->tempat_lahir) }}"
+              class="form-input" placeholder="Kota tempat lahir" />
           </div>
           <div class="form-group">
             <label class="form-label">Tanggal Lahir <span class="required">*</span></label>
             <input type="date" name="tanggal_lahir"
-                   value="{{ old('tanggal_lahir', $pasien->tanggal_lahir) }}"
-                   class="form-input {{ $errors->has('tanggal_lahir') ? 'is-error' : '' }}"/>
+              value="{{ old('tanggal_lahir', $pasien->tanggal_lahir) }}"
+              class="form-input {{ $errors->has('tanggal_lahir') ? 'is-error' : '' }}" />
             @error('tanggal_lahir')<span class="form-error">{{ $message }}</span>@enderror
           </div>
         </div>
@@ -79,12 +79,12 @@
           <div class="radio-group">
             <label class="radio-option {{ old('jenis_kelamin', $pasien->jenis_kelamin) === 'L' ? 'selected' : '' }}">
               <input type="radio" name="jenis_kelamin" value="L"
-                     {{ old('jenis_kelamin', $pasien->jenis_kelamin) === 'L' ? 'checked' : '' }}/>
+                {{ old('jenis_kelamin', $pasien->jenis_kelamin) === 'L' ? 'checked' : '' }} />
               <i class="fa-solid fa-mars"></i> Laki-laki
             </label>
             <label class="radio-option {{ old('jenis_kelamin', $pasien->jenis_kelamin) === 'P' ? 'selected' : '' }}">
               <input type="radio" name="jenis_kelamin" value="P"
-                     {{ old('jenis_kelamin', $pasien->jenis_kelamin) === 'P' ? 'checked' : '' }}/>
+                {{ old('jenis_kelamin', $pasien->jenis_kelamin) === 'P' ? 'checked' : '' }} />
               <i class="fa-solid fa-venus"></i> Perempuan
             </label>
           </div>
@@ -96,9 +96,9 @@
           <div class="input-prefix-wrap">
             <span class="input-prefix">+62</span>
             <input type="text" name="no_hp"
-                   value="{{ old('no_hp', $pasien->no_hp) }}"
-                   class="form-input with-prefix {{ $errors->has('no_hp') ? 'is-error' : '' }}"
-                   placeholder="812-3456-7890"/>
+              value="{{ old('no_hp', $pasien->no_hp) }}"
+              class="form-input with-prefix {{ $errors->has('no_hp') ? 'is-error' : '' }}"
+              placeholder="812-3456-7890" />
           </div>
           @error('no_hp')<span class="form-error">{{ $message }}</span>@enderror
         </div>
@@ -106,8 +106,8 @@
         <div class="form-group">
           <label class="form-label">Alamat Lengkap <span class="required">*</span></label>
           <textarea name="alamat" rows="3"
-                    class="form-input form-textarea {{ $errors->has('alamat') ? 'is-error' : '' }}"
-                    placeholder="Alamat lengkap pasien">{{ old('alamat', $pasien->alamat) }}</textarea>
+            class="form-input form-textarea {{ $errors->has('alamat') ? 'is-error' : '' }}"
+            placeholder="Alamat lengkap pasien">{{ old('alamat', $pasien->alamat) }}</textarea>
           @error('alamat')<span class="form-error">{{ $message }}</span>@enderror
         </div>
 
@@ -129,7 +129,7 @@
         <div class="form-group">
           <label class="form-label">Email</label>
           <input type="email" value="{{ $pasien->user->email ?? '-' }}"
-                 class="form-input" readonly style="background:#F8FAFC; color:#94A3B8;"/>
+            class="form-input" readonly style="background:#F8FAFC; color:#94A3B8;" />
           <span class="form-hint">
             <i class="fa-solid fa-circle-info"></i>
             Email tidak dapat diubah di sini. Gunakan menu
@@ -183,11 +183,11 @@
 
 @push('scripts')
 <script>
-document.querySelectorAll('.radio-option input').forEach(radio => {
-  radio.addEventListener('change', () => {
-    document.querySelectorAll('.radio-option').forEach(el => el.classList.remove('selected'));
-    radio.parentElement.classList.add('selected');
+  document.querySelectorAll('.radio-option input').forEach(radio => {
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.radio-option').forEach(el => el.classList.remove('selected'));
+      radio.parentElement.classList.add('selected');
+    });
   });
-});
 </script>
 @endpush

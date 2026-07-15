@@ -28,8 +28,8 @@
 .hero-illustration .ph{ height:300px; width:100%; }
 
 .hero-card-main{
-  position:relative; width:250px; background:#fff; border-radius:16px; padding:18px;
-  box-shadow:0 20px 45px rgba(15,23,42,.14); border:1px solid #F1F5F9; z-index:2;
+position:relative; width:250px; background:#fff; border-radius:16px; padding:18px;
+box-shadow:0 20px 45px rgba(15,23,42,.14); border:1px solid #F1F5F9; z-index:2;
 }
 .hero-card-main .hc-title{ display:flex; align-items:center; justify-content:space-between; font-size:13px; font-weight:700; color:#0F172A; margin-bottom:14px; }
 .hero-card-main .hc-title i{ color:#94A3B8; font-size:11px; }
@@ -54,8 +54,8 @@
 
 /* ===== STATS BAR ===== */
 .stats-bar{
-  background:#fff; border:1px solid #EEF2F7; border-radius:18px; box-shadow:0 6px 24px rgba(15,23,42,.05);
-  display:flex; align-items:center; justify-content:space-around; padding:26px 20px; margin-top:10px; flex-wrap:wrap; gap:20px;
+background:#fff; border:1px solid #EEF2F7; border-radius:18px; box-shadow:0 6px 24px rgba(15,23,42,.05);
+display:flex; align-items:center; justify-content:space-around; padding:26px 20px; margin-top:10px; flex-wrap:wrap; gap:20px;
 }
 .stat-item{ display:flex; align-items:center; gap:14px; }
 .stat-ico{ width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
@@ -89,8 +89,8 @@
 @media (max-width:480px){ .alur-grid{ grid-template-columns:1fr; } }
 .alur-item{ text-align:center; position:relative; }
 .alur-circle{
-  width:64px; height:64px; border-radius:50%; background:#fff; border:2px solid #DBEAFE; color:#2563EB;
-  display:flex; align-items:center; justify-content:center; font-size:20px; margin:0 auto 14px; position:relative; z-index:2;
+width:64px; height:64px; border-radius:50%; background:#fff; border:2px solid #DBEAFE; color:#2563EB;
+display:flex; align-items:center; justify-content:center; font-size:20px; margin:0 auto 14px; position:relative; z-index:2;
 }
 .alur-num{ position:absolute; top:-6px; left:50%; transform:translateX(-50%); background:#2563EB; color:#fff; font-size:10px; font-weight:800; width:22px; height:22px; border-radius:50%; display:flex; align-items:center; justify-content:center; z-index:3; }
 .alur-item h4{ font-size:13.5px; font-weight:700; color:#0F172A; margin-bottom:5px; }
@@ -116,9 +116,9 @@
 
 /* ===== CTA BANNER ===== */
 .cta-banner{
-  background:linear-gradient(120deg, #2563EB, #1D4ED8); border-radius:20px;
-  padding:38px 44px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
-  position:relative; overflow:hidden;
+background:linear-gradient(120deg, #2563EB, #1D4ED8); border-radius:20px;
+padding:38px 44px; display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+position:relative; overflow:hidden;
 }
 .cta-banner:before{ content:''; position:absolute; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,.06); right:-60px; top:-80px; }
 .cta-left{ display:flex; align-items:center; gap:18px; position:relative; z-index:1; }
@@ -151,10 +151,18 @@
         </div>
 
         <div class="hero-points">
-          <div class="hero-point"><div class="hp-ico green"><i class="fa-solid fa-user-plus"></i></div> Pendaftaran Online</div>
-          <div class="hero-point"><div class="hp-ico blue"><i class="fa-solid fa-folder-open"></i></div> Rekam Medis Digital</div>
-          <div class="hero-point"><div class="hp-ico purple"><i class="fa-solid fa-user-doctor"></i></div> Dokter Profesional</div>
-          <div class="hero-point"><div class="hp-ico orange"><i class="fa-regular fa-credit-card"></i></div> Pembayaran Aman</div>
+          <div class="hero-point">
+            <div class="hp-ico green"><i class="fa-solid fa-user-plus"></i></div> Pendaftaran Online
+          </div>
+          <div class="hero-point">
+            <div class="hp-ico blue"><i class="fa-solid fa-folder-open"></i></div> Rekam Medis Digital
+          </div>
+          <div class="hero-point">
+            <div class="hp-ico purple"><i class="fa-solid fa-user-doctor"></i></div> Dokter Profesional
+          </div>
+          <div class="hero-point">
+            <div class="hp-ico orange"><i class="fa-regular fa-credit-card"></i></div> Pembayaran Aman
+          </div>
         </div>
       </div>
 
@@ -164,38 +172,56 @@
 
         <div class="hero-illustration">
           @if(file_exists(public_path('images/hero-konsultasi.png')))
-            <img src="{{ asset('images/hero-konsultasi.png') }}" alt="Dokter berkonsultasi dengan pasien" style="position:relative; z-index:1;">
+          <img src="{{ asset('images/hero-konsultasi.png') }}" alt="Dokter berkonsultasi dengan pasien" style="position:relative; z-index:1;">
           @else
-            <div class="hero-card-main">
-              <div class="hc-title">Dashboard Pasien <i class="fa-solid fa-arrow-right"></i></div>
-              <div class="hc-row">
-                <div class="hc-ico blue"><i class="fa-regular fa-calendar"></i></div>
-                <div><div class="hc-t">Jadwal Dokter</div><div class="hc-s">12 Jan 2024</div></div>
-              </div>
-              <div class="hc-row">
-                <div class="hc-ico purple"><i class="fa-solid fa-folder-open"></i></div>
-                <div><div class="hc-t">Rekam Medis</div><div class="hc-s">Aman &amp; Digital</div></div>
-              </div>
-              <div class="hc-row done">
-                <div class="hc-ico green"><i class="fa-solid fa-check"></i></div>
-                <div><div class="hc-t">Pembayaran</div><div class="hc-s">Berhasil</div></div>
-                <i class="fa-solid fa-check-circle"></i>
-              </div>
-              <div class="hc-row">
-                <div class="hc-ico orange"><i class="fa-solid fa-bell"></i></div>
-                <div><div class="hc-t">Notifikasi</div><div class="hc-s">Pengingat</div></div>
+          <div class="hero-card-main">
+            <div class="hc-title">Dashboard Pasien <i class="fa-solid fa-arrow-right"></i></div>
+            <div class="hc-row">
+              <div class="hc-ico blue"><i class="fa-regular fa-calendar"></i></div>
+              <div>
+                <div class="hc-t">Jadwal Dokter</div>
+                <div class="hc-s">12 Jan 2024</div>
               </div>
             </div>
+            <div class="hc-row">
+              <div class="hc-ico purple"><i class="fa-solid fa-folder-open"></i></div>
+              <div>
+                <div class="hc-t">Rekam Medis</div>
+                <div class="hc-s">Aman &amp; Digital</div>
+              </div>
+            </div>
+            <div class="hc-row done">
+              <div class="hc-ico green"><i class="fa-solid fa-check"></i></div>
+              <div>
+                <div class="hc-t">Pembayaran</div>
+                <div class="hc-s">Berhasil</div>
+              </div>
+              <i class="fa-solid fa-check-circle"></i>
+            </div>
+            <div class="hc-row">
+              <div class="hc-ico orange"><i class="fa-solid fa-bell"></i></div>
+              <div>
+                <div class="hc-t">Notifikasi</div>
+                <div class="hc-s">Pengingat</div>
+              </div>
+            </div>
+          </div>
           @endif
 
           <div class="float-card float-card-1">
             <div class="fc-ico"><i class="fa-solid fa-heart-pulse"></i></div>
-            <div><div class="fc-t">Cek Kesehatan Rutin</div><div class="fc-s">Buat Hidup Lebih Berkualitas</div></div>
+            <div>
+              <div class="fc-t">Cek Kesehatan Rutin</div>
+              <div class="fc-s">Buat Hidup Lebih Berkualitas</div>
+            </div>
           </div>
 
           <div class="float-card float-card-2">
             <div class="fc-ico"><i class="fa-solid fa-check"></i></div>
-            <div><div class="fc-t">Pembayaran Berhasil</div><div class="fc-s">Rp 250.000</div></div>
+            <div>
+              <div class="fc-t">Pembayaran Berhasil</div>
+              <div class="fc-s">Rp 250.000</div>
+            </div>
           </div>
         </div>
       </div>
@@ -205,19 +231,31 @@
     <div class="stats-bar">
       <div class="stat-item">
         <div class="stat-ico blue"><i class="fa-solid fa-user-doctor"></i></div>
-        <div><div class="stat-num">{{ $totalDokter }}+</div><div class="stat-label">Dokter Profesional</div></div>
+        <div>
+          <div class="stat-num">{{ $totalDokter }}+</div>
+          <div class="stat-label">Dokter Profesional</div>
+        </div>
       </div>
       <div class="stat-item">
         <div class="stat-ico green"><i class="fa-solid fa-users"></i></div>
-        <div><div class="stat-num">{{ number_format($totalPasien, 0, ',', '.') }}+</div><div class="stat-label">Pasien Terdaftar</div></div>
+        <div>
+          <div class="stat-num">{{ number_format($totalPasien, 0, ',', '.') }}+</div>
+          <div class="stat-label">Pasien Terdaftar</div>
+        </div>
       </div>
       <div class="stat-item">
         <div class="stat-ico purple"><i class="fa-solid fa-heart-pulse"></i></div>
-        <div><div class="stat-num">15+</div><div class="stat-label">Layanan Kesehatan</div></div>
+        <div>
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Layanan Kesehatan</div>
+        </div>
       </div>
       <div class="stat-item">
         <div class="stat-ico amber"><i class="fa-solid fa-trophy"></i></div>
-        <div><div class="stat-num">10+</div><div class="stat-label">Tahun Pengalaman</div></div>
+        <div>
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Tahun Pengalaman</div>
+        </div>
       </div>
     </div>
   </div>
@@ -273,35 +311,43 @@
     <div class="alur-grid">
       <div class="alur-item">
         <div class="alur-circle"><span class="alur-num">01</span><i class="fa-solid fa-user-plus"></i></div>
-        <h4>Buat Akun</h4><p>Daftarkan akun Anda dengan mudah</p>
+        <h4>Buat Akun</h4>
+        <p>Daftarkan akun Anda dengan mudah</p>
       </div>
       <div class="alur-item">
         <div class="alur-circle"><span class="alur-num">02</span><i class="fa-solid fa-right-to-bracket"></i></div>
-        <h4>Login</h4><p>Masuk ke akun Anda</p>
+        <h4>Login</h4>
+        <p>Masuk ke akun Anda</p>
       </div>
       <div class="alur-item">
         <div class="alur-circle"><span class="alur-num">03</span><i class="fa-solid fa-user-doctor"></i></div>
-        <h4>Pilih Dokter</h4><p>Pilih dokter sesuai kebutuhan Anda</p>
+        <h4>Pilih Dokter</h4>
+        <p>Pilih dokter sesuai kebutuhan Anda</p>
       </div>
       <div class="alur-item">
         <div class="alur-circle"><span class="alur-num">04</span><i class="fa-regular fa-calendar"></i></div>
-        <h4>Pilih Jadwal</h4><p>Pilih tanggal dan jam konsultasi</p>
+        <h4>Pilih Jadwal</h4>
+        <p>Pilih tanggal dan jam konsultasi</p>
       </div>
       <div class="alur-item">
         <div class="alur-circle"><span class="alur-num">05</span><i class="fa-solid fa-file-lines"></i></div>
-        <h4>Pendaftaran</h4><p>Lengkapi data dan pendaftaran</p>
+        <h4>Pendaftaran</h4>
+        <p>Lengkapi data dan pendaftaran</p>
       </div>
       <div class="alur-item">
         <div class="alur-circle"><span class="alur-num">06</span><i class="fa-regular fa-credit-card"></i></div>
-        <h4>Pembayaran</h4><p>Lakukan pembayaran secara online</p>
+        <h4>Pembayaran</h4>
+        <p>Lakukan pembayaran secara online</p>
       </div>
       <div class="alur-item">
         <div class="alur-circle"><span class="alur-num">07</span><i class="fa-solid fa-stethoscope"></i></div>
-        <h4>Pemeriksaan</h4><p>Datang ke klinik dan lakukan pemeriksaan</p>
+        <h4>Pemeriksaan</h4>
+        <p>Datang ke klinik dan lakukan pemeriksaan</p>
       </div>
       <div class="alur-item">
         <div class="alur-circle"><span class="alur-num">08</span><i class="fa-solid fa-folder-open"></i></div>
-        <h4>Rekam Medis</h4><p>Rekam medis Anda tersimpan otomatis</p>
+        <h4>Rekam Medis</h4>
+        <p>Rekam medis Anda tersimpan otomatis</p>
       </div>
     </div>
   </div>
@@ -317,23 +363,23 @@
 
     <div class="dokter-grid">
       @forelse($dokterUnggulan as $dokter)
-        <div class="dokter-card">
-          <img class="dokter-avatar"
-               src="https://ui-avatars.com/api/?name={{ urlencode($dokter->nama_lengkap) }}&background=DBEAFE&color=1D4ED8&size=128"
-               alt="{{ $dokter->nama_lengkap }}">
-          <h4>{{ Str::startsWith(strtolower($dokter->spesialisasi ?? ''), 'gigi') ? 'drg.' : 'dr.' }} {{ $dokter->nama_lengkap }}</h4>
-          <div class="dokter-spesialis">{{ $dokter->spesialisasi }}</div>
-          <div class="dokter-rating">
-            <i class="fa-solid fa-star"></i> 4,9 <span>({{ rand(80, 130) }})</span>
-          </div>
-          <div class="dokter-jadwal">{{ $dokter->jadwal_ringkas }}</div>
-          <a href="{{ route('login') }}" class="btn-jadwal">Lihat Jadwal</a>
+      <div class="dokter-card">
+        <img class="dokter-avatar"
+          src="https://ui-avatars.com/api/?name={{ urlencode($dokter->nama_lengkap) }}&background=DBEAFE&color=1D4ED8&size=128"
+          alt="{{ $dokter->nama_lengkap }}">
+        <h4>{{ Str::startsWith(strtolower($dokter->spesialisasi ?? ''), 'gigi') ? 'drg.' : 'dr.' }} {{ $dokter->nama_lengkap }}</h4>
+        <div class="dokter-spesialis">{{ $dokter->spesialisasi }}</div>
+        <div class="dokter-rating">
+          <i class="fa-solid fa-star"></i> 4,9 <span>({{ rand(80, 130) }})</span>
         </div>
+        <div class="dokter-jadwal">{{ $dokter->jadwal_ringkas }}</div>
+        <a href="{{ route('login') }}" class="btn-jadwal">Lihat Jadwal</a>
+      </div>
       @empty
-        <div class="dokter-empty">
-          <i class="fa-solid fa-user-doctor fa-2x" style="display:block; margin-bottom:10px; opacity:.4;"></i>
-          Data dokter belum tersedia.
-        </div>
+      <div class="dokter-empty">
+        <i class="fa-solid fa-user-doctor fa-2x" style="display:block; margin-bottom:10px; opacity:.4;"></i>
+        Data dokter belum tersedia.
+      </div>
       @endforelse
     </div>
   </div>

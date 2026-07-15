@@ -16,14 +16,14 @@ class LandingController extends Controller
         $urutanHari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
         $dokterUnggulan = Dokter::with(['jadwals' => function ($q) {
-                $q->where('status', 'aktif');
-            }])
+            $q->where('status', 'aktif');
+        }])
             ->latest()
             ->take(4)
             ->get()
             ->map(function ($dokter) use ($urutanHari) {
                 $jadwalAktif = $dokter->jadwals
-                    ->sortBy(fn ($j) => array_search($j->hari, $urutanHari));
+                    ->sortBy(fn($j) => array_search($j->hari, $urutanHari));
 
                 if ($jadwalAktif->isEmpty()) {
                     $dokter->jadwal_ringkas = 'Jadwal belum tersedia';
@@ -57,13 +57,13 @@ class LandingController extends Controller
         $urutanHari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
         $dokterUnggulan = Dokter::with(['jadwals' => function ($q) {
-                $q->where('status', 'aktif');
-            }])
+            $q->where('status', 'aktif');
+        }])
             ->latest()
             ->take(5)
             ->get()
             ->map(function ($dokter) use ($urutanHari) {
-                $jadwalAktif = $dokter->jadwals->sortBy(fn ($j) => array_search($j->hari, $urutanHari));
+                $jadwalAktif = $dokter->jadwals->sortBy(fn($j) => array_search($j->hari, $urutanHari));
 
                 if ($jadwalAktif->isEmpty()) {
                     $dokter->jadwal_ringkas = 'Jadwal belum tersedia';

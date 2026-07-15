@@ -9,8 +9,14 @@ class Pasien extends Model
     protected $table = 'pasiens';
 
     protected $fillable = [
-        'user_id', 'nik', 'nama_lengkap', 'tempat_lahir',
-        'tanggal_lahir', 'jenis_kelamin', 'no_hp', 'alamat',
+        'user_id',
+        'nik',
+        'nama_lengkap',
+        'tempat_lahir',
+        'tanggal_lahir',
+        'jenis_kelamin',
+        'no_hp',
+        'alamat',
     ];
 
     public function user()

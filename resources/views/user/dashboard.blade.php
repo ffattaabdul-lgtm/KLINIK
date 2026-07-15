@@ -13,20 +13,20 @@
 
 {{-- ===== STAT CARDS ===== --}}
 @php
-  $statusBayar   = $pembayaranTerakhir?->status_pembayaran;
-  $statusBayarLabel = match($statusBayar) {
-      'lunas'    => 'Lunas',
-      'ditolak'  => 'Ditolak',
-      'menunggu' => 'Menunggu',
-      default    => '-',
-  };
+$statusBayar = $pembayaranTerakhir?->status_pembayaran;
+$statusBayarLabel = match($statusBayar) {
+'lunas' => 'Lunas',
+'ditolak' => 'Ditolak',
+'menunggu' => 'Menunggu',
+default => '-',
+};
 
-  $statusAntrian = $antrianAktif?->status_pendaftaran;
-  $antrianPillLabel = match($statusAntrian) {
-      'diperiksa' => 'Sedang Diperiksa',
-      'menunggu'  => 'Menunggu Dipanggil',
-      default     => null,
-  };
+$statusAntrian = $antrianAktif?->status_pendaftaran;
+$antrianPillLabel = match($statusAntrian) {
+'diperiksa' => 'Sedang Diperiksa',
+'menunggu' => 'Menunggu Dipanggil',
+default => null,
+};
 @endphp
 
 <div class="stat-grid-user">
@@ -54,9 +54,9 @@
       <span class="stat-label-user">Nomor Antrian Hari Ini</span>
       <span class="stat-value-user purple">{{ $antrianAktif?->nomor_antrian ?? '-' }}</span>
       @if($antrianPillLabel)
-        <span class="stat-pill purple">{{ $antrianPillLabel }}</span>
+      <span class="stat-pill purple">{{ $antrianPillLabel }}</span>
       @else
-        <span class="stat-sub">Belum ada antrian aktif</span>
+      <span class="stat-sub">Belum ada antrian aktif</span>
       @endif
     </div>
   </div>
@@ -84,15 +84,15 @@
     <div class="antrian-body">
       <div class="antrian-illustration">
         <svg viewBox="0 0 150 130" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="150" height="130" fill="none"/>
-          <rect x="100" y="14" width="34" height="92" rx="4" fill="#DBEAFE"/>
-          <circle cx="123" cy="58" r="2.4" fill="#93C5FD"/>
-          <rect x="14" y="98" width="122" height="6" rx="3" fill="#C7D9F7"/>
-          <rect x="22" y="70" width="98" height="28" rx="6" fill="#BFDBFE"/>
-          <circle cx="58" cy="58" r="11" fill="#2563EB"/>
-          <rect x="46" y="68" width="24" height="26" rx="8" fill="#2563EB"/>
-          <circle cx="92" cy="56" r="11" fill="#1D4ED8"/>
-          <rect x="80" y="66" width="24" height="28" rx="8" fill="#1D4ED8"/>
+          <rect x="0" y="0" width="150" height="130" fill="none" />
+          <rect x="100" y="14" width="34" height="92" rx="4" fill="#DBEAFE" />
+          <circle cx="123" cy="58" r="2.4" fill="#93C5FD" />
+          <rect x="14" y="98" width="122" height="6" rx="3" fill="#C7D9F7" />
+          <rect x="22" y="70" width="98" height="28" rx="6" fill="#BFDBFE" />
+          <circle cx="58" cy="58" r="11" fill="#2563EB" />
+          <rect x="46" y="68" width="24" height="26" rx="8" fill="#2563EB" />
+          <circle cx="92" cy="56" r="11" fill="#1D4ED8" />
+          <rect x="80" y="66" width="24" height="28" rx="8" fill="#1D4ED8" />
         </svg>
       </div>
 
@@ -151,7 +151,7 @@
 
     @if($antrianAktif)
     @php
-      $statusLabelJm = $antrianAktif->status_pendaftaran === 'diperiksa' ? 'Diperiksa' : 'Terjadwal';
+    $statusLabelJm = $antrianAktif->status_pendaftaran === 'diperiksa' ? 'Diperiksa' : 'Terjadwal';
     @endphp
     <div class="jadwal-mendatang-item">
       <div class="jm-date">
@@ -206,13 +206,13 @@
       <div class="riwayat-list card-list-area">
         @forelse($pendaftaranTerbaru as $item)
         @php
-          $sp = $item->status_pendaftaran;
-          $badgeClass = match($sp) {
-              'selesai'     => 'selesai',
-              'dibatalkan'  => 'dibatalkan',
-              'diperiksa'   => 'diperiksa',
-              default       => 'menunggu',
-          };
+        $sp = $item->status_pendaftaran;
+        $badgeClass = match($sp) {
+        'selesai' => 'selesai',
+        'dibatalkan' => 'dibatalkan',
+        'diperiksa' => 'diperiksa',
+        default => 'menunggu',
+        };
         @endphp
         <div class="riwayat-item">
           <div class="rw-date">
@@ -227,7 +227,7 @@
           <div class="rw-right">
             <span class="badge-status {{ $badgeClass }}">{{ ucfirst($sp) }}</span>
             @if($item->nomor_antrian)
-              <span class="rw-antrian">{{ $item->nomor_antrian }}</span>
+            <span class="rw-antrian">{{ $item->nomor_antrian }}</span>
             @endif
           </div>
         </div>
@@ -251,15 +251,15 @@
       <div class="card-list-area">
         @if($pembayaranTerakhir)
         @php
-          $spb = $pembayaranTerakhir->status_pembayaran;
-          $hlClass = $spb === 'lunas' ? '' : ($spb === 'ditolak' ? 'red' : 'orange');
-          $hlIcon  = $spb === 'lunas' ? 'fa-check' : ($spb === 'ditolak' ? 'fa-xmark' : 'fa-clock');
-          $hlTitle = $spb === 'lunas' ? 'Pembayaran Lunas' : ($spb === 'ditolak' ? 'Pembayaran Ditolak' : 'Menunggu Verifikasi');
-          $hlSub   = $spb === 'lunas'
-              ? 'Terima kasih, pembayaran Anda telah diterima.'
-              : ($spb === 'ditolak'
-                  ? ($pembayaranTerakhir->catatan_admin ?: 'Pembayaran Anda ditolak, silakan unggah ulang bukti bayar.')
-                  : 'Pembayaran Anda sedang diverifikasi oleh admin.');
+        $spb = $pembayaranTerakhir->status_pembayaran;
+        $hlClass = $spb === 'lunas' ? '' : ($spb === 'ditolak' ? 'red' : 'orange');
+        $hlIcon = $spb === 'lunas' ? 'fa-check' : ($spb === 'ditolak' ? 'fa-xmark' : 'fa-clock');
+        $hlTitle = $spb === 'lunas' ? 'Pembayaran Lunas' : ($spb === 'ditolak' ? 'Pembayaran Ditolak' : 'Menunggu Verifikasi');
+        $hlSub = $spb === 'lunas'
+        ? 'Terima kasih, pembayaran Anda telah diterima.'
+        : ($spb === 'ditolak'
+        ? ($pembayaranTerakhir->catatan_admin ?: 'Pembayaran Anda ditolak, silakan unggah ulang bukti bayar.')
+        : 'Pembayaran Anda sedang diverifikasi oleh admin.');
         @endphp
         <div class="pembayaran-highlight {{ $hlClass }}">
           <div class="ph-icon"><i class="fa-solid {{ $hlIcon }}"></i></div>

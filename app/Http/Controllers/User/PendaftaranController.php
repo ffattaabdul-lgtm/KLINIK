@@ -9,6 +9,7 @@ use App\Models\Pasien;
 use App\Models\Dokter;
 use App\Models\Jadwal;
 use App\Models\PendaftaranOnline;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -74,7 +75,7 @@ class PendaftaranController extends Controller
             ->where('pasien_id', $pasien->id)
             ->orderByDesc('tanggal_daftar')
             ->paginate(10);
-    
+
         return view('user.pendaftaran.index', compact('pendaftarans'));
     }
 
@@ -116,11 +117,11 @@ class PendaftaranController extends Controller
 
         $dokters = Dokter::with('poli')
             ->where('poli_id', $poliId)
-            ->whereHas('poli', fn ($q) => $q->where('is_active', true))
+            ->whereHas('poli', fn($q) => $q->where('is_active', true))
             ->select('id', 'nama_lengkap', 'poli_id')
             ->orderBy('nama_lengkap')
             ->get()
-            ->map(fn ($d) => [
+            ->map(fn($d) => [
                 'id'               => $d->id,
                 'nama_lengkap'     => $d->nama_lengkap,
                 'spesialisasi'     => $d->spesialisasi,
@@ -136,16 +137,56 @@ class PendaftaranController extends Controller
     public function getJadwalByDokter(Request $request)
     {
         $dokter_id = $request->query('dokter_id');
-        
+
         if (!$dokter_id) {
             return response()->json([], 400);
         }
 
+        $tanggalDaftar = $request->query('tanggal_daftar')
+            ? Carbon::parse($request->query('tanggal_daftar'))->startOfDay()
+            : null;
+        $now = Carbon::now();
+        $hariIni = $this->namaHariIndonesia($now);
+        $hariTanggal = $tanggalDaftar ? $this->namaHariIndonesia($tanggalDaftar) : null;
+
         $jadwals = Jadwal::where('dokter_id', $dokter_id)
             ->select('id', 'hari', 'jam_mulai', 'jam_selesai', 'kuota')
             ->orderBy('hari')
-            ->get();
-        
+            ->get()
+            ->filter(function ($jadwal) use ($tanggalDaftar, $hariTanggal, $hariIni, $now) {
+                if ($tanggalDaftar && $jadwal->hari !== $hariTanggal) {
+                    return false;
+                }
+
+                $tanggalCekHariIni = $tanggalDaftar
+                    ? $tanggalDaftar->isSameDay($now)
+                    : $jadwal->hari === $hariIni;
+
+                if (! $tanggalCekHariIni) {
+                    return true;
+                }
+
+                return Carbon::parse($jadwal->jam_selesai)->greaterThan($now);
+            })
+            ->map(function ($jadwal) use ($tanggalDaftar) {
+                $tanggalKuota = $tanggalDaftar ?: $this->tanggalPraktikBerikutnya($jadwal->hari);
+                $terisi = PendaftaranOnline::where('jadwal_id', $jadwal->id)
+                    ->whereDate('tanggal_daftar', $tanggalKuota)
+                    ->where('status_pendaftaran', '!=', 'dibatalkan')
+                    ->count();
+
+                return [
+                    'id' => $jadwal->id,
+                    'hari' => $jadwal->hari,
+                    'jam_mulai' => Carbon::parse($jadwal->jam_mulai)->format('H:i'),
+                    'jam_selesai' => Carbon::parse($jadwal->jam_selesai)->format('H:i'),
+                    'kuota' => (int) $jadwal->kuota,
+                    'terisi' => $terisi,
+                    'status' => $terisi >= $jadwal->kuota ? 'penuh' : 'tersedia',
+                ];
+            })
+            ->values();
+
         return response()->json($jadwals);
     }
 
@@ -205,9 +246,21 @@ class PendaftaranController extends Controller
         }
 
         $jadwal = Jadwal::findOrFail($request->jadwal_id);
+        $tanggalDaftar = Carbon::parse($request->tanggal_daftar)->startOfDay();
+
+        if ($jadwal->hari !== $this->namaHariIndonesia($tanggalDaftar)) {
+            return back()->withInput()
+                ->with('error', 'Tanggal kunjungan tidak sesuai dengan hari praktik dokter.');
+        }
+
+        if ($tanggalDaftar->isToday() && Carbon::parse($jadwal->jam_selesai)->lessThanOrEqualTo(now())) {
+            return back()->withInput()
+                ->with('error', 'Jam praktik untuk jadwal ini sudah berakhir hari ini.');
+        }
 
         $total = PendaftaranOnline::where('jadwal_id', $jadwal->id)
             ->whereDate('tanggal_daftar', $request->tanggal_daftar)
+            ->where('status_pendaftaran', '!=', 'dibatalkan')
             ->count();
 
         if ($total >= $jadwal->kuota) {
@@ -226,7 +279,7 @@ class PendaftaranController extends Controller
             'metode_pembayaran' => $request->metode_pembayaran,
             'biaya'             => $dokter->tarif_konsultasi,
             'status_pembayaran' => 'menunggu',
-            'status_pendaftaran'=> 'menunggu',
+            'status_pendaftaran' => 'menunggu',
         ];
 
         // Upload bukti pembayaran jika ada
@@ -248,7 +301,7 @@ class PendaftaranController extends Controller
             return $this->missingPasienRedirect();
         }
 
-        $pendaftaran = PendaftaranOnline::with(['pasien','dokter','jadwal','rekamMedis'])
+        $pendaftaran = PendaftaranOnline::with(['pasien', 'dokter', 'jadwal', 'rekamMedis'])
             ->where('pasien_id', $pasien->id)
             ->findOrFail($id);
         return view('user.pendaftaran.show', compact('pendaftaran'));
@@ -288,7 +341,7 @@ class PendaftaranController extends Controller
             return $this->missingPasienRedirect();
         }
 
-        $pendaftarans = PendaftaranOnline::with(['dokter','jadwal'])
+        $pendaftarans = PendaftaranOnline::with(['dokter', 'jadwal'])
             ->where('pasien_id', $pasien->id)
             ->latest()->get();
         return view('user.pendaftaran.status', compact('pendaftarans'));
@@ -305,8 +358,39 @@ class PendaftaranController extends Controller
             ->where('pasien_id', $pasien->id)
             ->orderByDesc('tanggal_daftar')
             ->paginate(10);
-    
+
         return view('user.pendaftaran.pembayaran', compact('pendaftarans'));
     }
 
+    private function namaHariIndonesia(Carbon $date): string
+    {
+        return [
+            'Monday' => 'Senin',
+            'Tuesday' => 'Selasa',
+            'Wednesday' => 'Rabu',
+            'Thursday' => 'Kamis',
+            'Friday' => 'Jumat',
+            'Saturday' => 'Sabtu',
+            'Sunday' => 'Minggu',
+        ][$date->englishDayOfWeek];
+    }
+
+    private function tanggalPraktikBerikutnya(string $hari): Carbon
+    {
+        $hariMap = [
+            'Monday' => 'Senin',
+            'Tuesday' => 'Selasa',
+            'Wednesday' => 'Rabu',
+            'Thursday' => 'Kamis',
+            'Friday' => 'Jumat',
+            'Saturday' => 'Sabtu',
+            'Sunday' => 'Minggu',
+        ];
+
+        if ($hari === $this->namaHariIndonesia(now())) {
+            return now()->startOfDay();
+        }
+
+        return now()->next(array_search($hari, $hariMap, true))->startOfDay();
+    }
 }

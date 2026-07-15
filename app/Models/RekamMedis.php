@@ -9,9 +9,15 @@ class RekamMedis extends Model
     protected $table = 'rekam_medis';
 
     protected $fillable = [
-        'pasien_id', 'dokter_id', 'pendaftaran_id',
-        'tanggal_periksa', 'keluhan', 'diagnosa',
-        'tindakan', 'resep_obat', 'catatan_dokter',
+        'pasien_id',
+        'dokter_id',
+        'pendaftaran_id',
+        'tanggal_periksa',
+        'keluhan',
+        'diagnosa',
+        'tindakan',
+        'resep_obat',
+        'catatan_dokter',
     ];
 
     protected $casts = [

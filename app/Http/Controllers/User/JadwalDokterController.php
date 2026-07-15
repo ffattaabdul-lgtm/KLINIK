@@ -27,14 +27,14 @@ class JadwalDokterController extends Controller
         $query = Dokter::with(['jadwals' => function ($q) {
             $q->where('status', 'aktif')->orderBy('jam_mulai');
         }, 'poli'])
-            ->whereHas('poli', fn ($q) => $q->where('is_active', true));
+            ->whereHas('poli', fn($q) => $q->where('is_active', true));
 
         // ── Filter: cari nama dokter / poli (spesialisasi) ──
         if ($request->filled('search')) {
             $s = $request->search;
             $query->where(function ($q) use ($s) {
                 $q->where('nama_lengkap', 'like', "%{$s}%")
-                  ->orWhereHas('poli', fn ($p) => $p->where('nama_poli', 'like', "%{$s}%"));
+                    ->orWhereHas('poli', fn($p) => $p->where('nama_poli', 'like', "%{$s}%"));
             });
         }
 
@@ -68,7 +68,10 @@ class JadwalDokterController extends Controller
         $daftarPoli = \App\Models\Poli::aktif()->orderBy('nama_poli')->get(['id', 'nama_poli']);
 
         return view('user.jadwal-dokter.index', compact(
-            'dokters', 'daftarPoli', 'tanggal', 'hariIni'
+            'dokters',
+            'daftarPoli',
+            'tanggal',
+            'hariIni'
         ));
     }
 
@@ -103,7 +106,7 @@ class JadwalDokterController extends Controller
 
     private function namaHari(Carbon $tanggal): string
     {
-        $map = [0=>'Minggu',1=>'Senin',2=>'Selasa',3=>'Rabu',4=>'Kamis',5=>'Jumat',6=>'Sabtu'];
+        $map = [0 => 'Minggu', 1 => 'Senin', 2 => 'Selasa', 3 => 'Rabu', 4 => 'Kamis', 5 => 'Jumat', 6 => 'Sabtu'];
         return $map[$tanggal->dayOfWeek];
     }
 }

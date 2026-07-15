@@ -8,90 +8,280 @@
 
 @push('styles')
 <style>
-  .detail-page{ display:flex; flex-direction:column; gap:20px; }
-
-  .detail-page .back-link{
-    display:inline-flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600;
-    color:#2563EB; text-decoration:none; width:fit-content;
-  }
-  .detail-page .back-link:hover{ text-decoration:underline; }
-
-  .detail-page .profile-header{
-    display:flex; align-items:center; gap:16px; padding:20px; flex-wrap:wrap;
-  }
-  .detail-page .avatar-lg{
-    width:64px; height:64px; border-radius:16px; background:#DBEAFE; color:#2563EB;
-    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:22px; flex-shrink:0;
-  }
-  .detail-page .profile-name{ font-size:19px; font-weight:700; color:#0F172A; margin:0 0 2px; }
-  .detail-page .profile-sub{ font-size:13.5px; color:#64748B; margin:0; }
-  .detail-page .profile-meta{ margin-left:auto; display:flex; gap:10px; flex-wrap:wrap; }
-
-  .detail-page .badge{
-    display:inline-flex; align-items:center; gap:6px; padding:5px 12px;
-    border-radius:999px; font-size:12.5px; font-weight:600;
-  }
-  .detail-page .badge.gender-l{ background:#DBEAFE; color:#1D4ED8; }
-  .detail-page .badge.gender-p{ background:#FCE7F3; color:#DB2777; }
-  .detail-page .badge.status-menunggu{ background:#FEF3C7; color:#B45309; }
-  .detail-page .badge.status-diperiksa{ background:#DBEAFE; color:#1D4ED8; }
-  .detail-page .badge.status-selesai{ background:#DCFCE7; color:#15803D; }
-  .detail-page .badge.pay-lunas{ background:#DCFCE7; color:#15803D; }
-  .detail-page .badge.pay-menunggu{ background:#FEF3C7; color:#B45309; }
-  .detail-page .badge.pay-ditolak{ background:#FEE2E2; color:#B91C1C; }
-
-  .detail-page .card{
-    background:#fff; border:1px solid #E2E8F0; border-radius:14px;
-    box-shadow:0 1px 2px rgba(15,23,42,.04);
+  .detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
   }
 
-  .detail-page .card-title{
-    font-size:15px; font-weight:700; color:#0F172A; padding:16px 20px;
-    border-bottom:1px solid #F1F5F9; display:flex; align-items:center; gap:8px;
-  }
-  .detail-page .card-title i{ color:#2563EB; font-size:14px; }
-
-  .detail-page .detail-layout{ display:grid; grid-template-columns:1fr 300px; gap:20px; align-items:start; }
-  @media (max-width:1100px){ .detail-page .detail-layout{ grid-template-columns:1fr; } }
-
-  .detail-page .info-grid{
-    display:grid; grid-template-columns:repeat(2,1fr); gap:18px; padding:20px;
-  }
-  @media (max-width:600px){ .detail-page .info-grid{ grid-template-columns:1fr; } }
-  .detail-page .info-label{ font-size:12px; color:#94A3B8; text-transform:uppercase; letter-spacing:.03em; margin-bottom:4px; }
-  .detail-page .info-value{ font-size:14.5px; color:#0F172A; font-weight:600; }
-
-  .detail-page .keluhan-box{
-    margin:0 20px 20px; padding:14px 16px; background:#F8FAFC; border:1px solid #E2E8F0;
-    border-radius:10px; font-size:14px; color:#334155; line-height:1.6;
+  .detail-page .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2563EB;
+    text-decoration: none;
+    width: fit-content;
   }
 
-  .detail-page .aside-list{ padding:16px 20px; display:flex; flex-direction:column; gap:14px; }
-  .detail-page .aside-row{ display:flex; justify-content:space-between; align-items:center; font-size:13.5px; }
-  .detail-page .aside-row span:first-child{ color:#64748B; }
-  .detail-page .aside-row span:last-child{ color:#0F172A; font-weight:600; text-align:right; }
-
-  .detail-page .btn-primary{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    background:#2563EB; color:#fff; border:none; padding:11px 16px;
-    border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;
-    text-decoration:none; width:100%; box-sizing:border-box;
+  .detail-page .back-link:hover {
+    text-decoration: underline;
   }
-  .detail-page .btn-primary:hover{ background:#1D4ED8; }
 
-  .detail-page .btn-outline{
-    display:flex; align-items:center; justify-content:center; gap:8px;
-    background:#fff; color:#334155; border:1px solid #E2E8F0; padding:11px 16px;
-    border-radius:10px; font-size:14px; font-weight:600; cursor:pointer;
-    text-decoration:none; width:100%; box-sizing:border-box;
+  .detail-page .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    flex-wrap: wrap;
   }
-  .detail-page .btn-outline:hover{ background:#F8FAFC; }
 
-  .detail-page .rekam-empty{ padding:32px 20px; text-align:center; color:#94A3B8; }
-  .detail-page .rekam-empty i{ font-size:28px; margin-bottom:10px; display:block; color:#CBD5E1; }
+  .detail-page .avatar-lg {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: #DBEAFE;
+    color: #2563EB;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
 
-  .detail-page .bukti-img{
-    max-width:100%; border-radius:10px; border:1px solid #E2E8F0; margin-top:10px; display:block;
+  .detail-page .profile-name {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 0 0 2px;
+  }
+
+  .detail-page .profile-sub {
+    font-size: 13.5px;
+    color: #64748B;
+    margin: 0;
+  }
+
+  .detail-page .profile-meta {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .detail-page .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .detail-page .badge.gender-l {
+    background: #DBEAFE;
+    color: #1D4ED8;
+  }
+
+  .detail-page .badge.gender-p {
+    background: #FCE7F3;
+    color: #DB2777;
+  }
+
+  .detail-page .badge.status-menunggu {
+    background: #FEF3C7;
+    color: #B45309;
+  }
+
+  .detail-page .badge.status-diperiksa {
+    background: #DBEAFE;
+    color: #1D4ED8;
+  }
+
+  .detail-page .badge.status-selesai {
+    background: #DCFCE7;
+    color: #15803D;
+  }
+
+  .detail-page .badge.pay-lunas {
+    background: #DCFCE7;
+    color: #15803D;
+  }
+
+  .detail-page .badge.pay-menunggu {
+    background: #FEF3C7;
+    color: #B45309;
+  }
+
+  .detail-page .badge.pay-ditolak {
+    background: #FEE2E2;
+    color: #B91C1C;
+  }
+
+  .detail-page .card {
+    background: #fff;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+  }
+
+  .detail-page .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0F172A;
+    padding: 16px 20px;
+    border-bottom: 1px solid #F1F5F9;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .detail-page .card-title i {
+    color: #2563EB;
+    font-size: 14px;
+  }
+
+  .detail-page .detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width:1100px) {
+    .detail-page .detail-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .detail-page .info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    padding: 20px;
+  }
+
+  @media (max-width:600px) {
+    .detail-page .info-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .detail-page .info-label {
+    font-size: 12px;
+    color: #94A3B8;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    margin-bottom: 4px;
+  }
+
+  .detail-page .info-value {
+    font-size: 14.5px;
+    color: #0F172A;
+    font-weight: 600;
+  }
+
+  .detail-page .keluhan-box {
+    margin: 0 20px 20px;
+    padding: 14px 16px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.6;
+  }
+
+  .detail-page .aside-list {
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .detail-page .aside-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13.5px;
+  }
+
+  .detail-page .aside-row span:first-child {
+    color: #64748B;
+  }
+
+  .detail-page .aside-row span:last-child {
+    color: #0F172A;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .detail-page .btn-primary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #2563EB;
+    color: #fff;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .detail-page .btn-primary:hover {
+    background: #1D4ED8;
+  }
+
+  .detail-page .btn-outline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #fff;
+    color: #334155;
+    border: 1px solid #E2E8F0;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .detail-page .btn-outline:hover {
+    background: #F8FAFC;
+  }
+
+  .detail-page .rekam-empty {
+    padding: 32px 20px;
+    text-align: center;
+    color: #94A3B8;
+  }
+
+  .detail-page .rekam-empty i {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+    color: #CBD5E1;
+  }
+
+  .detail-page .bukti-img {
+    max-width: 100%;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+    margin-top: 10px;
+    display: block;
   }
 </style>
 @endpush
@@ -104,9 +294,9 @@
   </a>
 
   @php
-    $pasien = $pendaftaran->pasien;
-    $namaWords = preg_split('/\s+/', trim($pasien->nama_lengkap ?? 'P'));
-    $inisial = strtoupper(substr($namaWords[0] ?? 'P',0,1).substr($namaWords[1] ?? '',0,1));
+  $pasien = $pendaftaran->pasien;
+  $namaWords = preg_split('/\s+/', trim($pasien->nama_lengkap ?? 'P'));
+  $inisial = strtoupper(substr($namaWords[0] ?? 'P',0,1).substr($namaWords[1] ?? '',0,1));
   @endphp
 
   {{-- Header Profil --}}
@@ -118,9 +308,9 @@
     </div>
     <div class="profile-meta">
       @if($pasien->jenis_kelamin === 'L')
-        <span class="badge gender-l"><i class="fa-solid fa-mars"></i> Laki-laki</span>
+      <span class="badge gender-l"><i class="fa-solid fa-mars"></i> Laki-laki</span>
       @else
-        <span class="badge gender-p"><i class="fa-solid fa-venus"></i> Perempuan</span>
+      <span class="badge gender-p"><i class="fa-solid fa-venus"></i> Perempuan</span>
       @endif
       <span class="badge status-{{ $pendaftaran->status_pendaftaran }}">
         {{ $pendaftaran->status_label }}
@@ -171,7 +361,7 @@
             <div class="info-value">
               {{ optional($pendaftaran->jadwal)->hari ?? '-' }}
               @if(optional($pendaftaran->jadwal)->jam_mulai)
-                &middot; {{ $pendaftaran->jadwal->jam_mulai }} - {{ $pendaftaran->jadwal->jam_selesai ?? '' }}
+              &middot; {{ $pendaftaran->jadwal->jam_mulai }} - {{ $pendaftaran->jadwal->jam_selesai ?? '' }}
               @endif
             </div>
           </div>
@@ -186,29 +376,29 @@
       <div class="card">
         <div class="card-title"><i class="fa-solid fa-file-medical"></i> Rekam Medis</div>
         @if($pendaftaran->rekamMedis)
-          <div class="info-grid">
-            <div style="grid-column:1 / -1;">
-              <div class="info-label">Terakhir diperbarui</div>
-              <div class="info-value">
-                {{ \Carbon\Carbon::parse($pendaftaran->rekamMedis->updated_at)->translatedFormat('d M Y, H:i') }}
-              </div>
+        <div class="info-grid">
+          <div style="grid-column:1 / -1;">
+            <div class="info-label">Terakhir diperbarui</div>
+            <div class="info-value">
+              {{ \Carbon\Carbon::parse($pendaftaran->rekamMedis->updated_at)->translatedFormat('d M Y, H:i') }}
             </div>
           </div>
-          <div style="padding:0 20px 20px;">
-            <a href="{{ route('dokter.rekam-medis.edit', $pendaftaran->rekamMedis->id) }}" class="btn-outline">
-              <i class="fa-solid fa-pen"></i> Lihat / Edit Rekam Medis
-            </a>
-          </div>
+        </div>
+        <div style="padding:0 20px 20px;">
+          <a href="{{ route('dokter.rekam-medis.edit', $pendaftaran->rekamMedis->id) }}" class="btn-outline">
+            <i class="fa-solid fa-pen"></i> Lihat / Edit Rekam Medis
+          </a>
+        </div>
         @else
-          <div class="rekam-empty">
-            <i class="fa-regular fa-file-lines"></i>
-            Rekam medis untuk kunjungan ini belum dibuat.
-          </div>
-          <div style="padding:0 20px 20px;">
-            <a href="{{ route('dokter.rekam-medis.create', $pendaftaran->id) }}" class="btn-primary">
-              <i class="fa-solid fa-plus"></i> Buat Rekam Medis
-            </a>
-          </div>
+        <div class="rekam-empty">
+          <i class="fa-regular fa-file-lines"></i>
+          Rekam medis untuk kunjungan ini belum dibuat.
+        </div>
+        <div style="padding:0 20px 20px;">
+          <a href="{{ route('dokter.rekam-medis.create', $pendaftaran->id) }}" class="btn-primary">
+            <i class="fa-solid fa-plus"></i> Buat Rekam Medis
+          </a>
+        </div>
         @endif
       </div>
 
@@ -243,27 +433,27 @@
         </div>
 
         @if($pendaftaran->bukti_pembayaran)
-          <div style="padding:0 20px 20px;">
-            <div class="info-label">Bukti Pembayaran</div>
-            <img src="{{ asset('storage/'.$pendaftaran->bukti_pembayaran) }}" class="bukti-img" alt="Bukti Pembayaran">
-          </div>
+        <div style="padding:0 20px 20px;">
+          <div class="info-label">Bukti Pembayaran</div>
+          <img src="{{ asset('storage/'.$pendaftaran->bukti_pembayaran) }}" class="bukti-img" alt="Bukti Pembayaran">
+        </div>
         @endif
       </div>
 
       @if($pendaftaran->catatan_admin)
-        <div class="card">
-          <div class="card-title"><i class="fa-solid fa-note-sticky"></i> Catatan Admin</div>
-          <div class="keluhan-box" style="margin:16px 20px 20px;">
-            {{ $pendaftaran->catatan_admin }}
-          </div>
+      <div class="card">
+        <div class="card-title"><i class="fa-solid fa-note-sticky"></i> Catatan Admin</div>
+        <div class="keluhan-box" style="margin:16px 20px 20px;">
+          {{ $pendaftaran->catatan_admin }}
         </div>
+      </div>
       @endif
 
       <div class="card" style="padding:16px 20px; display:flex; flex-direction:column; gap:10px;">
         @if(!$pendaftaran->rekamMedis)
-          <a href="{{ route('dokter.rekam-medis.create', $pendaftaran->id) }}" class="btn-primary">
-            <i class="fa-solid fa-stethoscope"></i> Mulai Pemeriksaan
-          </a>
+        <a href="{{ route('dokter.rekam-medis.create', $pendaftaran->id) }}" class="btn-primary">
+          <i class="fa-solid fa-stethoscope"></i> Mulai Pemeriksaan
+        </a>
         @endif
         <a href="{{ route('dokter.pasien.index') }}" class="btn-outline">
           <i class="fa-solid fa-list"></i> Kembali ke Daftar

@@ -16,33 +16,33 @@ class PoliController extends Controller
      * Deskripsi singkat per nama poli untuk tampilan kartu.
      * Kalau nama poli tidak ada di daftar ini, dipakai teks generik.
      */
-  private const DESKRIPSI = [
-    'Poli Umum'                 => 'Pemeriksaan dan pengobatan penyakit umum.',
-    'Poli Gigi'                 => 'Pemeriksaan, perawatan, dan konsultasi kesehatan gigi dan mulut.',
-    'Poli Anak'                 => 'Layanan kesehatan khusus bayi, anak, dan remaja.',
-    'Poli Penyakit Dalam'       => 'Menangani penyakit pada organ dalam orang dewasa.',
-    'Poli Saraf'                => 'Menangani gangguan pada sistem saraf pusat dan tepi.',
-    'Poli Jantung'              => 'Pemeriksaan, konsultasi, dan pengobatan penyakit jantung.',
-    'Poli Paru'                 => 'Menangani penyakit pada sistem pernapasan dan paru-paru.',
-    'Poli Kandungan'            => 'Layanan kesehatan ibu hamil, persalinan, dan reproduksi wanita.',
-    'Poli Bedah'                => 'Konsultasi dan tindakan pembedahan sesuai indikasi medis.',
-    'Poli Mata'                 => 'Pemeriksaan dan pengobatan gangguan kesehatan mata.',
-    'Poli THT'                  => 'Menangani penyakit telinga, hidung, dan tenggorokan.',
-    'Poli Kulit dan Kelamin'    => 'Pemeriksaan dan pengobatan penyakit kulit serta kelamin.',
-    'Poli Ortopedi'             => 'Menangani gangguan tulang, sendi, dan otot.',
-    'Poli Urologi'              => 'Pemeriksaan dan pengobatan gangguan saluran kemih dan reproduksi pria.',
-    'Poli Psikiatri'            => 'Layanan konsultasi kesehatan jiwa dan gangguan mental.',
-    'Poli Gizi'                 => 'Konsultasi pola makan dan terapi gizi sesuai kondisi pasien.',
-    'Poli Rehabilitasi Medik'   => 'Pemulihan fungsi tubuh melalui terapi medis.',
-    'Poli Anestesi'             => 'Pelayanan anestesi dan manajemen nyeri pasien.',
-    'Poli Laboratorium'         => 'Pemeriksaan laboratorium sebagai penunjang diagnosis.',
-    'Poli Radiologi'            => 'Pemeriksaan pencitraan seperti rontgen, USG, CT Scan, dan MRI.',
-    'Poli Fisioterapi'          => 'Terapi fisik untuk memulihkan fungsi gerak tubuh.',
-    'Poli Hemodialisa'          => 'Pelayanan cuci darah bagi pasien dengan gangguan ginjal.',
-    'Poli Vaksinasi'            => 'Pelayanan imunisasi dan vaksinasi bagi masyarakat.',
-    'Poli MCU'                  => 'Pemeriksaan kesehatan menyeluruh untuk evaluasi kondisi tubuh.',
-    'Poli Telemedicine'         => 'Layanan konsultasi kesehatan secara daring dengan dokter.',
-];
+    private const DESKRIPSI = [
+        'Poli Umum'                 => 'Pemeriksaan dan pengobatan penyakit umum.',
+        'Poli Gigi'                 => 'Pemeriksaan, perawatan, dan konsultasi kesehatan gigi dan mulut.',
+        'Poli Anak'                 => 'Layanan kesehatan khusus bayi, anak, dan remaja.',
+        'Poli Penyakit Dalam'       => 'Menangani penyakit pada organ dalam orang dewasa.',
+        'Poli Saraf'                => 'Menangani gangguan pada sistem saraf pusat dan tepi.',
+        'Poli Jantung'              => 'Pemeriksaan, konsultasi, dan pengobatan penyakit jantung.',
+        'Poli Paru'                 => 'Menangani penyakit pada sistem pernapasan dan paru-paru.',
+        'Poli Kandungan'            => 'Layanan kesehatan ibu hamil, persalinan, dan reproduksi wanita.',
+        'Poli Bedah'                => 'Konsultasi dan tindakan pembedahan sesuai indikasi medis.',
+        'Poli Mata'                 => 'Pemeriksaan dan pengobatan gangguan kesehatan mata.',
+        'Poli THT'                  => 'Menangani penyakit telinga, hidung, dan tenggorokan.',
+        'Poli Kulit dan Kelamin'    => 'Pemeriksaan dan pengobatan penyakit kulit serta kelamin.',
+        'Poli Ortopedi'             => 'Menangani gangguan tulang, sendi, dan otot.',
+        'Poli Urologi'              => 'Pemeriksaan dan pengobatan gangguan saluran kemih dan reproduksi pria.',
+        'Poli Psikiatri'            => 'Layanan konsultasi kesehatan jiwa dan gangguan mental.',
+        'Poli Gizi'                 => 'Konsultasi pola makan dan terapi gizi sesuai kondisi pasien.',
+        'Poli Rehabilitasi Medik'   => 'Pemulihan fungsi tubuh melalui terapi medis.',
+        'Poli Anestesi'             => 'Pelayanan anestesi dan manajemen nyeri pasien.',
+        'Poli Laboratorium'         => 'Pemeriksaan laboratorium sebagai penunjang diagnosis.',
+        'Poli Radiologi'            => 'Pemeriksaan pencitraan seperti rontgen, USG, CT Scan, dan MRI.',
+        'Poli Fisioterapi'          => 'Terapi fisik untuk memulihkan fungsi gerak tubuh.',
+        'Poli Hemodialisa'          => 'Pelayanan cuci darah bagi pasien dengan gangguan ginjal.',
+        'Poli Vaksinasi'            => 'Pelayanan imunisasi dan vaksinasi bagi masyarakat.',
+        'Poli MCU'                  => 'Pemeriksaan kesehatan menyeluruh untuk evaluasi kondisi tubuh.',
+        'Poli Telemedicine'         => 'Layanan konsultasi kesehatan secara daring dengan dokter.',
+    ];
 
     private function deskripsiPoli(string $namaPoli): string
     {
@@ -52,8 +52,13 @@ class PoliController extends Controller
     private function hariIndonesia(Carbon $date): string
     {
         $map = [
-            'Monday' => 'Senin', 'Tuesday' => 'Selasa', 'Wednesday' => 'Rabu',
-            'Thursday' => 'Kamis', 'Friday' => 'Jumat', 'Saturday' => 'Sabtu', 'Sunday' => 'Minggu',
+            'Monday' => 'Senin',
+            'Tuesday' => 'Selasa',
+            'Wednesday' => 'Rabu',
+            'Thursday' => 'Kamis',
+            'Friday' => 'Jumat',
+            'Saturday' => 'Sabtu',
+            'Sunday' => 'Minggu',
         ];
 
         return $map[$date->format('l')];
