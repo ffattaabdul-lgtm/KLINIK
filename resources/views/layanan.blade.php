@@ -1,186 +1,268 @@
-@extends('layouts.public') {{-- Sesuaikan jika nama file layout indukmu bukan app.blade.php --}}
+@extends('layouts.public')
 
-@section('title', 'Layanan Kesehatan')
+@section('title', 'Layanan Kesehatan - Klinik Umum')
 
 @section('content')
-<main>
-    <section style="padding: 60px 0; background: linear-gradient(135deg, #EFF6FF 0%, #F8FAFC 100%); overflow: hidden;">
-        <div class="container" style="display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap;">
-            <div style="flex: 1; min-width: 320px;">
-                <span class="section-label" style="display: inline-block; background: #E0F2FE; padding: 4px 12px; border-radius: 20px; font-size: 11px; margin-bottom: 16px; text-align: left;"><i class="fa-solid fa-circle-info"></i> Layanan Kami</span>
-                <h1 style="font-size: 38px; font-weight: 800; color: #0F172A; line-height: 1.2; margin-bottom: 20px;">
-                    Layanan Kesehatan <br>Lengkap & <span style="color: #2563EB;">Terpercaya</span>
-                </h1>
-                <p style="color: #64748B; font-size: 15px; margin-bottom: 30px; max-width: 480px;">
-                    Klinik Sehat menyediakan berbagai layanan kesehatan berkualitas dengan dukungan dokter profesional dan fasilitas modern untuk kebutuhan Anda dan keluarga.
-                </p>
-                <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <div style="width: 36px; height: 36px; background: #DCFCE7; color: #16A34A; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-check"></i></div>
-                        <span style="font-size: 13.5px; font-weight: 600; color: #334155;">Pelayanan Berkualitas</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <div style="width: 36px; height: 36px; background: #E0F2FE; color: #2563EB; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-user-doctor"></i></div>
-                        <span style="font-size: 13.5px; font-weight: 600; color: #334155;">Dokter Profesional</span>
-                    </div>
-                    <div style="display: flex; align-items: center; gap: 10px;">
-                        <div style="width: 36px; height: 36px; background: #F3E8FF; color: #9333EA; border-radius: 50%; display: flex; align-items: center; justify-content: center;"><i class="fa-solid fa-microscope"></i></div>
-                        <span style="font-size: 13.5px; font-weight: 600; color: #334155;">Fasilitas Modern</span>
-                    </div>
-                </div>
-            </div>
-            <div style="flex: 1; min-width: 320px; display: flex; justify-content: center;">
-                <div class="ph" style="width: 100%; max-width: 500px; height: 320px; background: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=600') center/cover no-repeat; border: none;">
-                </div>
+<!-- ================= HERO SECTION DUA ================= -->
+<header class="relative bg-gradient-to-r from-[#eaf4f6] via-[#f7fbfb] to-white overflow-hidden min-h-[480px] flex items-center">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+
+        <!-- Left Content -->
+        <div class="lg:col-span-5 space-y-5">
+            <span class="inline-flex items-center gap-2 bg-teal-50 border border-teal-100 text-medical-teal text-xs font-bold px-3 py-1.5 rounded-full shadow-sm">
+                <i class="fa-solid fa-user-doctor"></i> LAYANAN KAMI
+            </span>
+            <h1 class="text-4xl sm:text-5xl font-black text-medical-navy tracking-tight leading-tight">
+                Layanan Kesehatan<br><span class="text-medical-teal">Terlengkap</span> untuk Anda
+            </h1>
+            <p class="text-slate-500 text-sm sm:text-base font-medium leading-relaxed max-w-xl">
+                Kami menyediakan berbagai layanan kesehatan berkualitas dengan tenaga medis profesional dan fasilitas modern untuk memenuhi kebutuhan kesehatan Anda dan keluarga.
+            </p>
+        </div>
+
+        <!-- Right Content Backdrop: Resepsionis / Lobi Klinik -->
+        <div class="lg:col-span-7 relative h-full min-h-[380px] hidden lg:block">
+            <div class="absolute inset-0 rounded-l-[60px] shadow-2xl overflow-hidden">
+                <!-- Menggunakan tag img biasa agar VS Code tidak mengiranya sebagai CSS -->
+                <img src="{{ asset('images/sakit.jpg') }}" alt="Gedung Rumah Sakit" class="w-full h-full object-cover">
+
+                <!-- Efek gradasi overlay di atas gambar -->
+                <div class="absolute inset-0 bg-gradient-to-r from-[#eaf4f6]/40 to-transparent"></div>
             </div>
         </div>
-    </section>
 
-    <section style="padding: 80px 0;">
-        <div class="container">
-            <div class="section-label">Layanan Unggulan Kami</div>
-            <h2 class="section-title">Kami berkomitmen memberikan layanan kesehatan terbaik untuk Anda.</h2>
-            <p class="section-sub">Pilih poliklinik atau layanan pemeriksaan yang sesuai dengan kebutuhan kesehatan Anda.</p>
 
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 40px;">
-                @php
-                $layanan = [
-                ['icon' => 'fa-stethoscope', 'title' => 'Poli Umum', 'desc' => 'Pemeriksaan dan pengobatan penyakit umum oleh dokter berpengalaman.', 'color' => '#10B981', 'bg' => '#E6F4EA'],
-                ['icon' => 'fa-baby', 'title' => 'Poli Anak', 'desc' => 'Layanan kesehatan khusus anak mulai dari bayi, balita hingga remaja.', 'color' => '#EC4899', 'bg' => '#FCE7F3'],
-                ['icon' => 'fa-brain', 'title' => 'Poli Saraf', 'desc' => 'Penanganan gangguan sistem saraf seperti sakit kepala, vertigo, dan kesemutan.', 'color' => '#8B5CF6', 'bg' => '#EDE9FE'],
-                ['icon' => 'fa-tooth', 'title' => 'Poli Gigi', 'desc' => 'Perawatan kesehatan gigi dan mulut untuk senyum yang sehat dan percaya diri.', 'color' => '#3B82F6', 'bg' => '#DBEAFE'],
-                ['icon' => 'fa-users', 'title' => 'Pelayanan KB', 'desc' => 'Konsultasi dan layanan program keluarga berencana dengan metode yang aman.', 'color' => '#059669', 'bg' => '#D1FAE5'],
-                ['icon' => 'fa-syringe', 'title' => 'Imunisasi', 'desc' => 'Pemberian vaksin untuk bayi, anak, dan dewasa sesuai kebutuhan.', 'color' => '#D97706', 'bg' => '#FEF3C7'],
-                ['icon' => 'fa-flask', 'title' => 'Pemeriksaan Laboratorium', 'desc' => 'Pemeriksaan penunjang dengan peralatan modern dan hasil yang akurat.', 'color' => '#06B6D4', 'bg' => '#ECFEFF'],
-                ['icon' => 'fa-heart-pulse', 'title' => 'Medical Check Up', 'desc' => 'Pemeriksaan kesehatan menyeluruh untuk mengetahui kondisi tubuh Anda.', 'color' => '#EF4444', 'bg' => '#FEE2E2']
-                ];
-                @endphp
+    </div>
+</header>
 
-                @foreach($layanan as $l)
-                <div style="background: #fff; padding: 32px 24px; border-radius: 16px; border: 1px solid #E2E8F0; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);">
-                    <div style="width: 56px; height: 56px; background: {{ $l['bg'] }}; color: {{ $l['color'] }}; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 22px;">
-                        <i class="fa-solid {{ $l['icon'] }}"></i>
-                    </div>
-                    <h3 style="font-size: 16px; font-weight: 700; color: #0F172A; margin-bottom: 12px;">{{ $l['title'] }}</h3>
-                    <p style="color: #64748B; font-size: 13px; line-height: 1.6; margin-bottom: 20px; height: 60px; overflow: hidden;">{{ $l['desc'] }}</p>
-                    <a href="#" style="font-size: 13px; font-weight: 700; color: #2563EB; display: inline-flex; align-items: center; gap: 6px;">Selengkapnya <i class="fa-solid fa-arrow-right" style="font-size: 11px;"></i></a>
-                </div>
-                @endforeach
-            </div>
+<!-- ================= 8 KARTU POLIKLINIK & LAYANAN ================= -->
+<section class="max-w-7xl mx-auto px-6 lg:px-8 pt-20 pb-12">
+    <div class="text-center space-y-2 mb-16">
+        <div class="flex items-center justify-center gap-2 text-medical-teal font-bold text-sm">
+            <span>—</span>
+            <h4>Layanan Kesehatan Kami</h4> <span>—</span>
         </div>
-    </section>
+        <p class="text-slate-400 text-xs sm:text-sm">Berbagai layanan kesehatan yang kami sediakan untuk Anda dan keluarga.</p>
+    </div>
 
-    <section style="padding: 80px 0; background: #F8FAFC;">
-        <div class="container" style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 24px; align-items: start;">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 1. Poli Umum -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
+            <div class="w-14 h-14 rounded-2xl bg-teal-50 text-medical-teal flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-stethoscope"></i>
+            </div>
+            <h3 class="font-extrabold text-medical-navy text-sm">Poli Umum</h3>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed flex-grow">Layanan konsultasi dan pemeriksaan kesehatan umum untuk berbagai keluhan kesehatan.</p>
+            <a href="#" class="text-[11px] font-bold text-medical-teal mt-5 flex items-center gap-1 hover:text-medical-tealHover">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+        </div>
 
+        <!-- 2. Poli Anak -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-child"></i>
+            </div>
+            <h3 class="font-extrabold text-medical-navy text-sm">Poli Anak</h3>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed flex-grow">Perawatan kesehatan khusus untuk anak-anak, mulai dari bayi hingga remaja.</p>
+            <a href="#" class="text-[11px] font-bold text-medical-teal mt-5 flex items-center gap-1 hover:text-medical-tealHover">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+        </div>
+
+        <!-- 3. Poli Gigi -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-tooth"></i>
+            </div>
+            <h3 class="font-extrabold text-medical-navy text-sm">Poli Gigi</h3>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed flex-grow">Perawatan kesehatan gigi dan mulut mulai dari pemeriksaan hingga tindakan medis.</p>
+            <a href="#" class="text-[11px] font-bold text-medical-teal mt-5 flex items-center gap-1 hover:text-medical-tealHover">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+        </div>
+
+        <!-- 4. Poli Kandungan -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
+            <div class="w-14 h-14 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-person-pregnant"></i>
+            </div>
+            <h3 class="font-extrabold text-medical-navy text-sm">Poli Kandungan</h3>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed flex-grow">Layanan kesehatan wanita, kehamilan, dan konsultasi reproduksi wanita.</p>
+            <a href="#" class="text-[11px] font-bold text-medical-teal mt-5 flex items-center gap-1 hover:text-medical-tealHover">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+        </div>
+
+        <!-- 5. Tindakan Medis -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
+            <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-syringe"></i>
+            </div>
+            <h3 class="font-extrabold text-medical-navy text-sm">Tindakan Medis</h3>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed flex-grow">Berbagai tindakan medis ringan yang ditangani oleh tenaga medis berpengalaman.</p>
+            <a href="#" class="text-[11px] font-bold text-medical-teal mt-5 flex items-center gap-1 hover:text-medical-tealHover">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+        </div>
+
+        <!-- 6. Laboratorium -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
+            <div class="w-14 h-14 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-flask"></i>
+            </div>
+            <h3 class="font-extrabold text-medical-navy text-sm">Laboratorium</h3>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed flex-grow">Pemeriksaan laboratorium lengkap untuk mengetahui kondisi kesehatan yang akurat.</p>
+            <a href="#" class="text-[11px] font-bold text-medical-teal mt-5 flex items-center gap-1 hover:text-medical-tealHover">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+        </div>
+
+        <!-- 7. Medical Check Up -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
+            <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+            <h3 class="font-extrabold text-medical-navy text-sm">Medical Check Up</h3>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed flex-grow">Paket pemeriksaan kesehatan lengkap untuk mengetahui kondisi kesehatan secara menyeluruh.</p>
+            <a href="#" class="text-[11px] font-bold text-medical-teal mt-5 flex items-center gap-1 hover:text-medical-tealHover">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+        </div>
+
+        <!-- 8. Layanan Darurat -->
+        <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
+            <div class="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl mb-5">
+                <i class="fa-solid fa-truck-medical"></i>
+            </div>
+            <h3 class="font-extrabold text-medical-navy text-sm">Layanan Darurat</h3>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed flex-grow">Penanganan kondisi darurat dengan cepat dan tepat oleh tim medis profesional.</p>
+            <a href="#" class="text-[11px] font-bold text-medical-teal mt-5 flex items-center gap-1 hover:text-medical-tealHover">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PILAR MENGAPA MEMILIH (SLIM BAR) ================= -->
+<section class="max-w-7xl mx-auto px-6 lg:px-8 py-8">
+    <div class="bg-slate-50 border border-slate-100 rounded-3xl p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-shield-halved"></i></div>
             <div>
-                <span class="section-label" style="text-align: left; margin: 0 0 12px 0; display: inline-block; background: #E6F4EA; color: #14532D; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;"><i class="fa-solid fa-arrow-right-to-bracket"></i> Mengapa Memilih Kami?</span>
-                <h2 style="font-size: 28px; font-weight: 800; color: #0F172A; line-height: 1.3; margin-bottom: 32px; text-align: left;">
-                    Pelayanan Kesehatan <br>Yang Membuat Anda <span style="color: #2563EB;">Nyaman</span>
-                </h2>
-
-                <div style="display: flex; flex-direction: column; gap: 24px;">
-                    <div style="display: flex; align-items: flex-start; gap: 16px;">
-                        <div style="width: 44px; height: 44px; background: #E6F4EA; color: #16A34A; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;"><i class="fa-solid fa-user-user"></i></div>
-                        <div>
-                            <h4 style="font-size: 15px; font-weight: 700; color: #0F172A; margin-bottom: 4px;">Dokter Profesional</h4>
-                            <p style="font-size: 13px; color: #64748B; line-height: 1.4;">Dokter berpengalaman dan bersertifikasi di bidangnya.</p>
-                        </div>
-                    </div>
-                    <div style="display: flex; align-items: flex-start; gap: 16px;">
-                        <div style="width: 44px; height: 44px; background: #EFF6FF; color: #2563EB; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;"><i class="fa-solid fa-shield-halved"></i></div>
-                        <div>
-                            <h4 style="font-size: 15px; font-weight: 700; color: #0F172A; margin-bottom: 4px;">Fasilitas Modern</h4>
-                            <p style="font-size: 13px; color: #64748B; line-height: 1.4;">Didukung peralatan medis modern dan ruang yang nyaman.</p>
-                        </div>
-                    </div>
-                    <div style="display: flex; align-items: flex-start; gap: 16px;">
-                        <div style="width: 44px; height: 44px; background: #FEF3C7; color: #D97706; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;"><i class="fa-solid fa-hand-holding-heart"></i></div>
-                        <div>
-                            <h4 style="font-size: 15px; font-weight: 700; color: #0F172A; margin-bottom: 4px;">Pelayanan Ramah</h4>
-                            <p style="font-size: 13px; color: #64748B; line-height: 1.4;">Tim kami siap melayani dengan ramah dan penuh empati.</p>
-                        </div>
-                    </div>
-                    <div style="display: flex; align-items: flex-start; gap: 16px;">
-                        <div style="width: 44px; height: 44px; background: #F3E8FF; color: #9333EA; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;"><i class="fa-solid fa-tags"></i></div>
-                        <div>
-                            <h4 style="font-size: 15px; font-weight: 700; color: #0F172A; margin-bottom: 4px;">Harga Terjangkau</h4>
-                            <p style="font-size: 13px; color: #64748B; line-height: 1.4;">Layanan berkualitas dengan biaya yang terjangkau.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div style="background: #fff; padding: 32px; border-radius: 16px; border: 1px solid #EEF2F7; box-shadow: 0 4px 20px rgba(0,0,0,0.01); height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;">
-                <div>
-                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
-                        <div style="width: 36px; height: 36px; background: #EFF6FF; color: #2563EB; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px;"><i class="fa-regular fa-clock"></i></div>
-                        <h3 style="font-size: 16px; font-weight: 700; color: #0F172A;">Jam Operasional</h3>
-                    </div>
-
-                    <div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #F1F5F9; font-size: 13.5px;">
-                        <span style="color: #475569; font-weight: 500;">Senin - Jumat</span>
-                        <span style="color: #0F172A; font-weight: 700;">08.00 - 20.00</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #F1F5F9; font-size: 13.5px;">
-                        <span style="color: #475569; font-weight: 500;">Sabtu</span>
-                        <span style="color: #0F172A; font-weight: 700;">08.00 - 15.00</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; padding: 14px 0; font-size: 13.5px;">
-                        <span style="color: #475569; font-weight: 500;">Minggu & Hari Libur</span>
-                        <span style="color: #EF4444; font-weight: 700;"><i class="fa-solid fa-circle" style="font-size: 6px; vertical-align: middle; margin-right: 6px;"></i>Tutup</span>
-                    </div>
-                </div>
-
-                <div style="background: #EFF6FF; padding: 20px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-                    <div>
-                        <div style="font-size: 12px; font-weight: 700; color: #2563EB; margin-bottom: 6px; display: flex; align-items: center; gap: 6px;"><i class="fa-solid fa-truck-medical"></i> Layanan Gawat Darurat</div>
-                        <div style="font-size: 16px; font-weight: 800; color: #1E3A8A;">(022) 1234 5678</div>
-                    </div>
-                    <span style="font-size: 10.5px; background: #2563EB; color: #fff; padding: 5px 10px; border-radius: 6px; font-weight: 600; white-space: nowrap;">Tersedia 24 Jam</span>
-                </div>
-            </div>
-
-            <div style="background: #fff; border-radius: 16px; border: 1px solid #EEF2F7; box-shadow: 0 4px 20px rgba(0,0,0,0.01); height: 100%; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;">
-                <div style="padding: 32px 32px 10px 32px;">
-                    <h3 style="font-size: 16px; font-weight: 700; color: #0F172A; margin-bottom: 20px;">Keunggulan Kami</h3>
-                    <ul style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
-                        <li style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #475569;">
-                            <i class="fa-solid fa-circle-check" style="color: #16A34A;"></i> Waktu tunggu minimal
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #475569;">
-                            <i class="fa-solid fa-circle-check" style="color: #16A34A;"></i> Sistem antrean online
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #475569;">
-                            <i class="fa-solid fa-circle-check" style="color: #16A34A;"></i> Rekam medis terintegrasi
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #475569;">
-                            <i class="fa-solid fa-circle-check" style="color: #16A34A;"></i> Privasi pasien terjamin
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: #475569;">
-                            <i class="fa-solid fa-circle-check" style="color: #16A34A;"></i> Konsultasi mudah & cepat
-                        </li>
-                    </ul>
-                </div>
-                <div style="width: 100%; height: 135px; background: url('https://images.unsplash.com/photo-1581579186913-45ac3e6efe93?auto=format&fit=crop&q=80&w=500') center/top no-repeat; background-size: cover;"></div>
-            </div>
-
-        </div>
-    </section>
-
-    <section style="padding: 40px 0;">
-        <div class="container">
-            <div style="background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%); padding: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; color: #fff;">
-                <div>
-                    <span style="font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 12px;">Butuh Layanan Kesehatan?</span>
-                    <h2 style="font-size: 24px; font-weight: 800; margin-bottom: 8px;">Daftar Sekarang Secara Online</h2>
-                    <p style="font-size: 13.5px; color: #BFDBFE; max-width: 500px; line-height: 1.5;">Pilih layanan yang Anda butuhkan dan booking jadwal dengan mudah kapan saja, di mana saja melalui sistem kami.</p>
-                </div>
-                <a href="{{ route('register') }}" class="btn" style="background: #fff; color: #2563EB; padding: 14px 28px; border-radius: 9px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;">
-                    Daftar Sekarang <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                <h5 class="text-xs font-bold text-medical-navy">Pelayanan Berkualitas</h5>
+                <p class="text-[10px] text-slate-400">Standar kesehatan tinggi</p>
             </div>
         </div>
-    </section>
-</main>
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-user-tie"></i></div>
+            <div>
+                <h5 class="text-xs font-bold text-medical-navy">Tenaga Profesional</h5>
+                <p class="text-[10px] text-slate-400">Tenaga medis kompeten</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-bolt"></i></div>
+            <div>
+                <h5 class="text-xs font-bold text-medical-navy">Cepat & Efisien</h5>
+                <p class="text-[10px] text-slate-400">Sistem yang terintegrasi</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-teal-600 text-white flex items-center justify-center text-sm"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <div>
+                <h5 class="text-xs font-bold text-medical-navy">Kepedulian</h5>
+                <p class="text-[10px] text-slate-400">Kami peduli kesehatan Anda</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CARA MENDAPATKAN LAYANAN ================= -->
+<section class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+    <div class="text-center space-y-2 mb-16">
+        <div class="flex items-center justify-center gap-2 text-medical-teal font-bold text-sm">
+            <span>—</span>
+            <h4>Cara Mendapatkan Layanan</h4> <span>—</span>
+        </div>
+        <p class="text-slate-400 text-xs sm:text-sm">Mudah dan cepat untuk mendapatkan layanan kesehatan di Klinik Kami</p>
+    </div>
+
+    <!-- 4 Langkah Alur Medis -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+
+        <!-- Step 1 -->
+        <div class="text-center flex flex-col items-center relative group">
+            <div class="w-16 h-16 rounded-full bg-teal-50 border border-teal-100 text-medical-teal flex items-center justify-center text-2xl shadow-sm relative">
+                <span class="absolute -top-1 -left-1 bg-medical-teal text-white w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center">1</span>
+                <i class="fa-regular fa-calendar-check"></i>
+            </div>
+            <h4 class="font-bold text-medical-navy text-xs mt-4">Pilih Layanan</h4>
+            <p class="text-[10px] text-slate-400 mt-1 max-w-[180px]">Pilih layanan kesehatan yang Anda butuhkan</p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="text-center flex flex-col items-center relative group">
+            <div class="w-16 h-16 rounded-full bg-teal-50 border border-teal-100 text-medical-teal flex items-center justify-center text-2xl shadow-sm relative">
+                <span class="absolute -top-1 -left-1 bg-medical-teal text-white w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center">2</span>
+                <i class="fa-regular fa-clipboard"></i>
+            </div>
+            <h4 class="font-bold text-medical-navy text-xs mt-4">Daftar / Booking</h4>
+            <p class="text-[10px] text-slate-400 mt-1 max-w-[180px]">Daftar atau buat janji temu melalui sistem online</p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="text-center flex flex-col items-center relative group">
+            <div class="w-16 h-16 rounded-full bg-teal-50 border border-teal-100 text-medical-teal flex items-center justify-center text-2xl shadow-sm relative">
+                <span class="absolute -top-1 -left-1 bg-medical-teal text-white w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center">3</span>
+                <i class="fa-solid fa-user-doctor"></i>
+            </div>
+            <h4 class="font-bold text-medical-navy text-xs mt-4">Konsultasi</h4>
+            <p class="text-[10px] text-slate-400 mt-1 max-w-[180px]">Datang ke klinik dan lakukan konsultasi dengan dokter</p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="text-center flex flex-col items-center relative group">
+            <div class="w-16 h-16 rounded-full bg-teal-50 border border-teal-100 text-medical-teal flex items-center justify-center text-2xl shadow-sm relative">
+                <span class="absolute -top-1 -left-1 bg-medical-teal text-white w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center">4</span>
+                <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <h4 class="font-bold text-medical-navy text-xs mt-4">Tindak Lanjut</h4>
+            <p class="text-[10px] text-slate-400 mt-1 max-w-[180px]">Dapatkan penanganan dan tindak lanjut terbaik</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ================= BANNER RESERVASI BAWAH ================= -->
+<section class="max-w-7xl mx-auto px-6 lg:px-8 py-8 mb-12">
+    <div class="relative bg-[#e8f2ff] rounded-[24px] p-8 flex flex-col lg:flex-row items-center justify-between gap-8 border border-[#d2e4f7] overflow-hidden">
+
+        <!-- Dokter Kiri -->
+        <div class="flex items-center gap-6 z-10 w-full lg:w-auto justify-center lg:justify-start">
+            <img src="images/foto.jpg"
+                alt="Dokter Klinik"
+                class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md">
+            <div class="text-center lg:text-left">
+                <h3 class="text-xl font-black text-[#0c2e56]">Siap Melayani Kesehatan Anda</h3>
+                <p class="text-xs text-slate-400 mt-1 font-medium">Jangan tunda kesehatan Anda dan keluarga. Konsultasikan keluhan Anda sekarang juga!</p>
+                <div class="mt-4">
+                    <a href="#" class="inline-flex items-center bg-[#008b9c] hover:bg-[#007280] text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition-all gap-2">
+                        Buat Janji Sekarang <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kontak Kanan -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 w-full lg:w-auto z-10 bg-white/60 p-5 rounded-2xl backdrop-blur-sm border border-white/40">
+            <div class="flex items-center gap-3">
+                <div class="text-medical-teal text-lg"><i class="fa-solid fa-phone"></i></div>
+                <div>
+                    <h5 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Telepon / WhatsApp</h5>
+                    <p class="text-xs font-bold text-slate-800">(021) 1234 5678</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 border-t sm:border-t-0 sm:border-x border-slate-200/60 py-2 sm:py-0 sm:px-4">
+                <div class="text-medical-teal text-lg"><i class="fa-regular fa-envelope"></i></div>
+                <div>
+                    <h5 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Email</h5>
+                    <p class="text-xs font-bold text-slate-800">info@klinikumum.id</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="text-medical-teal text-lg"><i class="fa-regular fa-clock"></i></div>
+                <div>
+                    <h5 class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Jam Operasional</h5>
+                    <p class="text-xs font-bold text-slate-800">Senin - Sabtu: 08.00 - 17.00</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
 @endsection
