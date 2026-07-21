@@ -96,7 +96,7 @@ class PoliController extends Controller
         $poli = Poli::withCount('dokters')->findOrFail($id);
         $poli->deskripsi = $this->deskripsiPoli($poli->nama_poli);
 
-        $dokters = Dokter::with('jadwals')->where('poli_id', $poli->id)->orderBy('nama_lengkap')->get();
+        $dokters = Dokter::with(['jadwals', 'user'])->where('poli_id', $poli->id)->orderBy('nama_lengkap')->get();
 
         return view('admin.poli.show', compact('poli', 'dokters'));
     }

@@ -677,7 +677,11 @@
             </td>
             <td>
               <div class="lp-person">
-                <div class="lp-avatar">{{ strtoupper(substr($p->dokter->nama_lengkap ?? 'DK', 0, 2)) }}</div>
+                @if($p->dokter?->punya_foto)
+                  <img src="{{ $p->dokter->foto_profil_url }}" alt="dr. {{ $p->dokter->nama_lengkap }}" class="lp-avatar" style="object-fit:cover;">
+                @else
+                  <div class="lp-avatar">{{ strtoupper(substr($p->dokter->nama_lengkap ?? 'DK', 0, 2)) }}</div>
+                @endif
                 <div>
                   <div class="lp-person-name">dr. {{ $p->dokter->nama_lengkap ?? '-' }}</div>
                   <div class="lp-person-sub">{{ $p->dokter->spesialisasi ?? '-' }}</div>
@@ -816,6 +820,3 @@
   });
 </script>
 @endpush
-
-
-

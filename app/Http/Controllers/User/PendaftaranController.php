@@ -71,7 +71,7 @@ class PendaftaranController extends Controller
             return $this->missingPasienRedirect();
         }
 
-        $pendaftarans = PendaftaranOnline::with(['dokter', 'jadwal'])
+        $pendaftarans = PendaftaranOnline::with(['dokter.user', 'jadwal'])
             ->where('pasien_id', $pasien->id)
             ->orderByDesc('tanggal_daftar')
             ->paginate(10);
@@ -341,7 +341,7 @@ class PendaftaranController extends Controller
             return $this->missingPasienRedirect();
         }
 
-        $pendaftarans = PendaftaranOnline::with(['dokter', 'jadwal'])
+        $pendaftarans = PendaftaranOnline::with(['dokter.user', 'jadwal'])
             ->where('pasien_id', $pasien->id)
             ->latest()->get();
         return view('user.pendaftaran.status', compact('pendaftarans'));
@@ -354,7 +354,7 @@ class PendaftaranController extends Controller
             return $this->missingPasienRedirect();
         }
 
-        $pendaftarans = PendaftaranOnline::with(['dokter', 'jadwal'])
+        $pendaftarans = PendaftaranOnline::with(['dokter.user', 'jadwal'])
             ->where('pasien_id', $pasien->id)
             ->orderByDesc('tanggal_daftar')
             ->paginate(10);

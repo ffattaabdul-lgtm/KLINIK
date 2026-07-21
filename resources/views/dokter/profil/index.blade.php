@@ -115,8 +115,17 @@
         <div class="pf-card-title">Informasi Pribadi</div>
 
         <div class="pf-profile-top">
-            <img src="https://ui-avatars.com/api/?name={{ urlencode($dokter->nama_lengkap) }}&background=DBEAFE&color=1D4ED8&size=128"
-                 class="pf-foto" alt="Foto profil">
+            <div style="position:relative; flex-shrink:0;">
+                <img src="{{ $dokter->foto_profil_url }}" class="pf-foto" alt="Foto profil">
+                <label for="pfUploadFoto" title="Ganti foto profil"
+                       style="position:absolute; bottom:0; right:0; width:26px; height:26px; border-radius:50%; background:#2563EB; color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; cursor:pointer; border:2px solid #fff;">
+                    <i class="fa-solid fa-camera"></i>
+                </label>
+            </div>
+            <form id="pfFormFoto" action="{{ route('dokter.profil.foto') }}" method="POST" enctype="multipart/form-data" style="display:none;">
+                @csrf
+                <input type="file" name="foto" id="pfUploadFoto" accept="image/*" onchange="document.getElementById('pfFormFoto').submit()">
+            </form>
             <div class="pf-info-list">
                 <div class="pf-info-row"><div class="pf-info-label">Nama Lengkap</div><div class="pf-info-value">{{ $dokter->nama_lengkap }}</div></div>
                 <div class="pf-info-row"><div class="pf-info-label">NIP / ID Dokter</div><div class="pf-info-value">DOK-{{ now()->year }}-{{ str_pad($dokter->id, 3, '0', STR_PAD_LEFT) }} <span style="color:#CBD5E1;">(contoh)</span></div></div>
@@ -230,10 +239,8 @@
             @method('PUT')
             <div class="pf-modal-body">
                 <div class="pf-foto-edit">
-                    <img src="https://ui-avatars.com/api/?name={{ urlencode($dokter->nama_lengkap) }}&background=DBEAFE&color=1D4ED8&size=128" alt="Foto">
-                    <button type="button" class="pf-btn-ganti-foto" title="Fitur upload foto belum tersedia" disabled>
-                        <i class="fa-solid fa-camera"></i> Ganti Foto
-                    </button>
+                    <img src="{{ $dokter->foto_profil_url }}" alt="Foto">
+                    <span style="font-size:11px; color:#94A3B8;">Ganti foto lewat ikon kamera di foto profil (di luar form ini).</span>
                 </div>
                 <div class="pf-field">
                     <label>Nama Lengkap</label>
@@ -244,8 +251,12 @@
                     <input type="email" name="email" value="{{ old('email', $dokter->user->email) }}" required>
                 </div>
                 <div class="pf-field">
-                    <label>Spesialisasi</label>
-                    <input type="text" name="spesialisasi" value="{{ old('spesialisasi', $dokter->spesialisasi) }}" required>
+                    <label>Spesialisasi / Poli</label>
+                    <input type="text" value="{{ $dokter->spesialisasi }}" disabled
+                           style="background:#F8FAFC; color:#64748B; cursor:not-allowed;">
+                    <p style="font-size:11px; color:#94A3B8; margin-top:4px;">
+                        Spesialisasi ditentukan oleh Poli yang ditetapkan admin, tidak bisa diubah dari halaman ini.
+                    </p>
                 </div>
                 <div class="pf-field">
                     <label>No. Telepon</label>

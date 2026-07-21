@@ -85,8 +85,14 @@
     ->where('dokter_id', $dokter->id)
     ->whereDate('tanggal_daftar', today())
     ->where('status_pendaftaran', '!=', 'dibatalkan')
-    ->orderBy('created_at')
+    ->orderBy('nomor_antrian')
     ->get();
+
+    // Pasien dengan nomor_antrian terkecil yang statusnya 'diperiksa' dan
+    // belum punya rekam medis = itulah satu-satunya yang BENAR-BENAR sedang
+    // dilayani sekarang. Yang lain (walau status_pendaftaran-nya juga
+    // 'diperiksa', karena sudah lunas/terverifikasi) masih menunggu giliran.
+    $idSedangDilayani = \App\Models\PendaftaranOnline::sedangDilayani($dokter->id, today())->first()?->id;
     @endphp
 
     <div class="card-dokter">
@@ -129,9 +135,23 @@
             </td>
             <td class="td-keluhan">{{ Str::limit($jp->keluhan_awal, 30) }}</td>
             <td>
-              @php $sp = $jp->status_pendaftaran; @endphp
-              <span class="badge-dokter {{ $sp === 'selesai' ? 'selesai' : ($sp === 'diperiksa' ? 'diperiksa' : 'menunggu') }}">
-                {{ $sp === 'selesai' ? 'Selesai' : ($sp === 'diperiksa' ? 'Sedang Diperiksa' : 'Menunggu') }}
+              @php
+              $sp = $jp->status_pendaftaran;
+              $label = match(true) {
+                  $sp === 'selesai' => 'Selesai',
+                  $sp === 'diperiksa' && $jp->id === $idSedangDilayani => 'Sedang Diperiksa',
+                  $sp === 'diperiksa' => 'Menunggu Giliran',
+                  default => 'Menunggu',
+              };
+              $badgeClass = match(true) {
+                  $sp === 'selesai' => 'selesai',
+                  $sp === 'diperiksa' && $jp->id === $idSedangDilayani => 'diperiksa',
+                  $sp === 'diperiksa' => 'menunggu',
+                  default => 'menunggu',
+              };
+              @endphp
+              <span class="badge-dokter {{ $badgeClass }}">
+                {{ $label }}
               </span>
             </td>
           </tr>

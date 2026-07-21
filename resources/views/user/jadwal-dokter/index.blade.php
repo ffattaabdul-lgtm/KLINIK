@@ -378,7 +378,11 @@
   @endphp
   <div class="card dokter-card">
 
-    <div class="avatar-dokter">{{ $inisial }}</div>
+    @if($dokter->punya_foto)
+      <img src="{{ $dokter->foto_profil_url }}" alt="dr. {{ $dokter->nama_lengkap }}" class="avatar-dokter" style="object-fit:cover;">
+    @else
+      <div class="avatar-dokter">{{ $inisial }}</div>
+    @endif
 
     <div>
       <p class="dokter-nama">{{ $dokter->nama_lengkap }}</p>

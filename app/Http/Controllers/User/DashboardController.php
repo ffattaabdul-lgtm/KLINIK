@@ -38,6 +38,46 @@ class DashboardController extends Controller
             ->first()
             : null;
 
+        // ===== Status antrian real-time (bukan sekadar status_pendaftaran) =====
+        // status_pendaftaran = 'diperiksa' cuma berarti "pembayaran sudah
+        // diverifikasi admin" — itu terjadi begitu admin klik verifikasi,
+        // TIDAK berarti dokter sudah benar-benar mulai memeriksa pasien
+        // ini. Supaya akurat, kita bandingkan nomor_antrian pasien ini
+        // dengan nomor_antrian terkecil (dokter+tanggal sama) yang masih
+        // 'diperiksa' dan belum punya rekam medis — itulah pasien yang
+        // SECARA FISIK sedang di ruang periksa sekarang.
+        $statusAntrianRealtime = null;
+        $sisaAntrianDidepan = 0;
+
+        if ($antrianAktif) {
+            $statusAntrianRealtime = match ($antrianAktif->status_pendaftaran) {
+                'menunggu'   => 'menunggu_konfirmasi',
+                'selesai'    => 'selesai',
+                'dibatalkan' => 'dibatalkan',
+                'diperiksa'  => null, // dihitung lebih lanjut di bawah
+                default      => null,
+            };
+
+            if ($antrianAktif->status_pendaftaran === 'diperiksa') {
+                $sedangDilayani = PendaftaranOnline::sedangDilayani(
+                    $antrianAktif->dokter_id,
+                    $antrianAktif->tanggal_daftar
+                )->first();
+
+                if ($sedangDilayani && $sedangDilayani->id === $antrianAktif->id) {
+                    $statusAntrianRealtime = 'sedang_diperiksa';
+                } else {
+                    $statusAntrianRealtime = 'menunggu_giliran';
+                    $sisaAntrianDidepan = PendaftaranOnline::where('dokter_id', $antrianAktif->dokter_id)
+                        ->whereDate('tanggal_daftar', $antrianAktif->tanggal_daftar)
+                        ->where('status_pendaftaran', 'diperiksa')
+                        ->whereDoesntHave('rekamMedis')
+                        ->where('nomor_antrian', '<', $antrianAktif->nomor_antrian)
+                        ->count();
+                }
+            }
+        }
+
         // ===== Status pembayaran terakhir (untuk stat card + card detail) =====
         $pembayaranTerakhir = $pasien
             ? PendaftaranOnline::where('pasien_id', $pasien->id)
@@ -69,6 +109,8 @@ class DashboardController extends Controller
             'pendaftaranAktifCount',
             'totalRekamMedis',
             'antrianAktif',
+            'statusAntrianRealtime',
+            'sisaAntrianDidepan',
             'pembayaranTerakhir',
             'pendaftaranTerbaru',
             'rekamMedisTerbaru'

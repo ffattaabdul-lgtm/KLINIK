@@ -145,6 +145,26 @@ class UserController extends Controller
             return back()->with('error', 'Anda tidak dapat menghapus akun sendiri.');
         }
 
+        // Ini jalur "Kelola User" yang generik — bisa menghapus user dengan
+        // role apa pun langsung, termasuk dokter/pasien, dan akan memicu
+        // cascade yang sama seperti di DokterController/PasienController
+        // (User -> Dokter/Pasien -> Jadwal/PendaftaranOnline -> RekamMedis).
+        // Pasang proteksi yang sama di sini supaya tidak ada jalan pintas
+        // yang melewati pengecekan riwayat rekam medis.
+        if ($user->role === 'dokter') {
+            $dokter = \App\Models\Dokter::where('user_id', $user->id)->first();
+            if ($dokter && ($dokter->pendaftaranOnline()->exists() || $dokter->rekamMedis()->exists())) {
+                return back()->with('error', 'User ini (dokter) sudah punya riwayat pendaftaran/rekam medis pasien, sehingga tidak bisa dihapus (akan ikut menghapus rekam medis pasien secara permanen). Nonaktifkan saja akunnya lewat toggle status.');
+            }
+        }
+
+        if ($user->role === 'pasien') {
+            $pasien = \App\Models\Pasien::where('user_id', $user->id)->first();
+            if ($pasien && ($pasien->pendaftaranOnline()->exists() || $pasien->rekamMedis()->exists())) {
+                return back()->with('error', 'User ini (pasien) sudah punya riwayat pendaftaran/rekam medis, sehingga tidak bisa dihapus (akan ikut menghapus riwayat rekam medisnya secara permanen). Nonaktifkan saja akunnya lewat toggle status.');
+            }
+        }
+
         $user->delete();
 
         return redirect()->route('admin.user.index')->with('success', 'User berhasil dihapus.');

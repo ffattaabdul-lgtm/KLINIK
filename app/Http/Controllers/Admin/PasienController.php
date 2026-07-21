@@ -147,7 +147,22 @@ class PasienController extends Controller
     public function destroy($id)
     {
         $pasien = Pasien::findOrFail($id);
-        $pasien->user->delete(); // cascade hapus pasien juga
+
+        // Sama seperti pada Dokter — menghapus User pasien ini cascade
+        // menghapus baris `pasiens`, yang cascade lagi ke `pendaftaran_online`
+        // dan `rekam_medis`. Kalau pasien ini sudah punya riwayat pendaftaran/
+        // rekam medis, hard-delete akan menghapusnya secara permanen.
+        // Arahkan admin menonaktifkan akun (lewat menu Kelola User) kalau
+        // tujuannya cuma supaya pasien tidak bisa login lagi, bukan benar-
+        // benar menghapus riwayat medisnya.
+        $punyaRiwayat = $pasien->pendaftaranOnline()->exists() || $pasien->rekamMedis()->exists();
+
+        if ($punyaRiwayat) {
+            return redirect()->route('admin.pasien.index')
+                ->with('error', 'Pasien ini sudah punya riwayat pendaftaran/rekam medis, sehingga tidak bisa dihapus (akan ikut menghapus riwayat rekam medisnya secara permanen). Nonaktifkan saja akunnya lewat menu Kelola User.');
+        }
+
+        $pasien->user->delete(); // cascade hapus pasien juga (aman, belum ada riwayat)
         return redirect()->route('admin.pasien.index')
             ->with('success', 'Pasien berhasil dihapus.');
     }

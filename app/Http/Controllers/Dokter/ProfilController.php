@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Dokter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ProfilController extends Controller
@@ -45,5 +46,23 @@ class ProfilController extends Controller
         $user->update(['email' => $request->email, 'name' => $request->nama_lengkap]);
 
         return redirect()->route('dokter.profil.index')->with('success', 'Profil berhasil diperbarui.');
+    }
+
+    public function updateFoto(Request $request)
+    {
+        $request->validate([
+            'foto' => ['required', 'image', 'max:2048'],
+        ]);
+
+        $user = Auth::user();
+
+        if ($user->foto_profil) {
+            Storage::disk('public')->delete('profil/' . $user->foto_profil);
+        }
+
+        $path = $request->file('foto')->store('profil', 'public');
+        $user->update(['foto_profil' => basename($path)]);
+
+        return redirect()->route('dokter.profil.index')->with('success', 'Foto profil berhasil diperbarui.');
     }
 }

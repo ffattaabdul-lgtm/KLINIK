@@ -30,7 +30,7 @@ class LaporanController extends Controller
             [$mulai, $akhir] = [$akhir->copy()->startOfDay(), $mulai->copy()->endOfDay()];
         }
 
-        $query = PendaftaranOnline::with(['pasien', 'dokter', 'jadwal'])
+        $query = PendaftaranOnline::with(['pasien', 'dokter.user', 'jadwal'])
             ->whereDate('tanggal_daftar', '>=', $mulai->toDateString())
             ->whereDate('tanggal_daftar', '<=', $akhir->toDateString());
 
@@ -403,6 +403,3 @@ class LaporanController extends Controller
         ));
     }
 }
-
-
-

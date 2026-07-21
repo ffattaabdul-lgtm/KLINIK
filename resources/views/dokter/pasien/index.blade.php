@@ -463,8 +463,22 @@
                   </span>
                 </td>
                 <td>
-                  <span class="badge status-{{ $item->status_pendaftaran }}">
-                    {{ $item->status_label }}
+                  @php
+                  $labelKlinis = match($item->status_pendaftaran) {
+                      'menunggu'  => 'Menunggu Konfirmasi',
+                      'diperiksa' => $item->sedang_dilayani_sekarang ? 'Sedang Diperiksa' : 'Menunggu Giliran',
+                      'selesai'   => 'Selesai Diperiksa',
+                      default     => $item->status_label,
+                  };
+                  $kelasKlinis = match($item->status_pendaftaran) {
+                      'menunggu'  => 'menunggu',
+                      'diperiksa' => $item->sedang_dilayani_sekarang ? 'diperiksa' : 'menunggu',
+                      'selesai'   => 'selesai',
+                      default     => $item->status_pendaftaran,
+                  };
+                  @endphp
+                  <span class="badge status-{{ $kelasKlinis }}">
+                    {{ $labelKlinis }}
                   </span>
                 </td>
                 <td>{{ \Carbon\Carbon::parse($item->created_at)->translatedFormat('d M Y') }}</td>
@@ -511,10 +525,17 @@
           </div>
         </div>
         <div class="ringkasan-item">
+          <div class="ringkasan-icon green"><i class="fa-solid fa-stethoscope"></i></div>
+          <div>
+            <div class="ringkasan-label">Sedang Diperiksa</div>
+            <div class="ringkasan-value">{{ $sedangDiperiksa }}</div>
+          </div>
+        </div>
+        <div class="ringkasan-item">
           <div class="ringkasan-icon amber"><i class="fa-solid fa-hourglass-half"></i></div>
           <div>
-            <div class="ringkasan-label">Menunggu Diperiksa</div>
-            <div class="ringkasan-value">{{ $menunggu }}</div>
+            <div class="ringkasan-label">Menunggu Giliran</div>
+            <div class="ringkasan-value">{{ $menungguGiliran }}</div>
           </div>
         </div>
         <div class="ringkasan-item">

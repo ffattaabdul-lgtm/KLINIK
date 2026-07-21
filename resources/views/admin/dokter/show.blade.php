@@ -12,9 +12,13 @@
 
 @section('content')
 <div class="page-header">
-  <div>
-    <h2 class="page-title">{{ $dokter->nama_lengkap }}</h2>
-    <p class="page-sub">{{ $dokter->spesialisasi }} - SIP {{ $dokter->sip }}</p>
+  <div style="display:flex; align-items:center; gap:14px;">
+    <img src="{{ $dokter->foto_profil_url }}" alt="Foto {{ $dokter->nama_lengkap }}"
+         style="width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid #BFDBFE; flex-shrink:0;">
+    <div>
+      <h2 class="page-title">{{ $dokter->nama_lengkap }}</h2>
+      <p class="page-sub">{{ $dokter->spesialisasi }} - SIP {{ $dokter->sip }}</p>
+    </div>
   </div>
   <div style="display:flex; gap:8px;">
     <a href="{{ route('admin.dokter.edit', $dokter->id) }}" class="btn-tambah"><i class="fa-solid fa-pen"></i> Edit</a>

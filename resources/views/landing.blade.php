@@ -87,13 +87,12 @@
 </header>
 
 <!-- ================= LAYANAN KAMI ================= -->
-<section class="max-w-7xl mx-auto px-6 lg:px-8 pt-24 pb-12">
+<section class="max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-10">
     <div class="text-center space-y-2 mb-12">
         <div class="flex items-center justify-center gap-2 text-medical-teal font-bold text-sm">
-            <span>—</span>
-            <h4>Layanan Kami</h4> <span>—</span>
+            <span>—</span> <h2 class="text-xl font-bold">Layanan Kami</h2> <span>—</span>
         </div>
-        <p class="text-slate-400 text-xs sm:text-sm">Akses berbagai layanan kesehatan dengan mudah dan praktis</p>
+        <p class="text-slate-900 text-xs sm:text-sm">Akses berbagai layanan kesehatan dengan mudah dan praktis</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -103,8 +102,8 @@
                 <i class="fa-solid fa-user-doctor"></i>
             </div>
             <h3 class="font-extrabold text-medical-navy text-sm">Informasi Dokter</h3>
-            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">Lihat profil dokter, spesialisasi, dan jadwal praktik dengan mudah.</p>
-            <a href="#" class="text-[11px] font-bold text-medical-teal mt-4 flex items-center gap-1">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">Temukan informasi lengkap mengenai dokter yang bertugas, mulai dari profil, spesialisasi, jadwal praktik, hingga pengalaman medis. Pilih dokter yang sesuai dengan kebutuhan kesehatan Anda dengan lebih mudah.</p>
+            <div class="mt-4 h-5"></div>
         </div>
         <!-- Card 2 -->
         <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
@@ -112,8 +111,8 @@
                 <i class="fa-solid fa-folder-open"></i>
             </div>
             <h3 class="font-extrabold text-medical-navy text-sm">Riwayat Pemeriksaan</h3>
-            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">Akses riwayat pemeriksaan dan data kesehatan Anda kapan saja.</p>
-            <a href="#" class="text-[11px] font-bold text-medical-teal mt-4 flex items-center gap-1">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">Akses riwayat pemeriksaan kesehatan Anda secara praktis kapan saja. Lihat hasil konsultasi, diagnosis, resep obat, tindakan medis, serta perkembangan kondisi kesehatan yang telah tercatat di sistem.</p>
+            <div class="mt-4 h-5"></div>
         </div>
         <!-- Card 3 -->
         <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
@@ -121,8 +120,8 @@
                 <i class="fa-regular fa-calendar-check"></i>
             </div>
             <h3 class="font-extrabold text-medical-navy text-sm">Pendaftaran Online</h3>
-            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">Isi formulir pendaftaran secara online sebelum datang ke klinik.</p>
-            <a href="#" class="text-[11px] font-bold text-medical-teal mt-4 flex items-center gap-1">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">Daftarkan diri Anda secara online tanpa perlu datang langsung ke klinik. Pilih dokter, jadwal pemeriksaan, dan lengkapi data pendaftaran dengan cepat untuk menghemat waktu dan mengurangi antrean.</p>
+            <div class="mt-4 h-5"></div>
         </div>
         <!-- Card 4 -->
         <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm text-center flex flex-col items-center group hover:shadow-md transition-all">
@@ -130,8 +129,8 @@
                 <i class="fa-solid fa-lock"></i>
             </div>
             <h3 class="font-extrabold text-medical-navy text-sm">Data Aman & Terlindung</h3>
-            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">Keamanan data Anda adalah prioritas utama kami dengan sistem terstandar.</p>
-            <a href="#" class="text-[11px] font-bold text-medical-teal mt-4 flex items-center gap-1">Selengkapnya <i class="fa-solid fa-arrow-right text-[9px]"></i></a>
+            <p class="text-[11px] text-slate-400 mt-2 leading-relaxed">Kami menjaga keamanan dan kerahasiaan seluruh data pasien dengan sistem yang terpercaya. Informasi kesehatan Anda disimpan secara aman dan hanya dapat diakses oleh pihak yang berwenang sesuai standar keamanan.</p>
+            <div class="mt-4 h-5"></div>
         </div>
     </div>
 </section>

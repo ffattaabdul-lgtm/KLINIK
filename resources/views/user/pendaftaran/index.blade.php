@@ -444,9 +444,13 @@
 
                     <td>
                         <div class="dokter-cell">
-                            <div class="dokter-avatar-placeholder">
-                                {{ strtoupper(substr($p->dokter->nama_lengkap ?? 'DK', 0, 2)) }}
-                            </div>
+                            @if($p->dokter?->punya_foto)
+                                <img src="{{ $p->dokter->foto_profil_url }}" alt="dr. {{ $p->dokter->nama_lengkap }}" class="dokter-avatar-placeholder" style="object-fit:cover;">
+                            @else
+                                <div class="dokter-avatar-placeholder">
+                                    {{ strtoupper(substr($p->dokter->nama_lengkap ?? 'DK', 0, 2)) }}
+                                </div>
+                            @endif
                             <div>
                                 <div class="dokter-nama">dr. {{ $p->dokter->nama_lengkap ?? '-' }}</div>
                                 <div class="dokter-spes">{{ $p->dokter->spesialisasi ?? '-' }}</div>

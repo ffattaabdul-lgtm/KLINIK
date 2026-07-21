@@ -200,6 +200,8 @@ body {
   padding: 3px 10px; border-radius: 999px;
 }
 .stat-pill.purple { background: #F5F3FF; color: #7C3AED; }
+.stat-pill.green  { background: #DCFCE7; color: #16A34A; }
+.stat-pill.orange { background: #FFEDD5; color: #EA580C; }
 
 /* ================================================
    ROW 2 GRID: Antrian (kiri, lebar) + Jadwal Mendatang (kanan)
