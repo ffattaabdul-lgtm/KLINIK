@@ -123,7 +123,22 @@ class DokterController extends Controller
     public function destroy($id)
     {
         $dokter = Dokter::findOrFail($id);
-        $dokter->user->delete(); // cascade hapus dokter juga
+
+        // Menghapus User dokter ini akan cascade menghapus baris `dokters`,
+        // yang cascade lagi ke `jadwals` -> `pendaftaran_online` -> `rekam_medis`.
+        // Kalau dokter ini sudah pernah menangani pasien, hard-delete akan
+        // menghapus SELURUH rekam medis semua pasien yang pernah ditangani
+        // dokter ini secara permanen. Untuk kasus itu, arahkan admin
+        // menonaktifkan akun dokter (bukan menghapus) lewat menu Kelola User,
+        // supaya riwayat medis pasien tetap tersimpan.
+        $punyaRiwayat = $dokter->pendaftaranOnline()->exists() || $dokter->rekamMedis()->exists();
+
+        if ($punyaRiwayat) {
+            return redirect()->route('admin.dokter.index')
+                ->with('error', 'Dokter ini sudah punya riwayat pendaftaran/rekam medis pasien, sehingga tidak bisa dihapus (akan ikut menghapus seluruh rekam medis pasien terkait secara permanen). Nonaktifkan saja akunnya lewat menu Kelola User.');
+        }
+
+        $dokter->user->delete(); // cascade hapus dokter juga (aman, belum ada riwayat)
         return redirect()->route('admin.dokter.index')
             ->with('success', 'Dokter dihapus.');
     }

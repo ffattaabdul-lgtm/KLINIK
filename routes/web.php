@@ -135,6 +135,7 @@ Route::middleware(['auth'])->group(function () {
 
         Route::get('/profil',  [DokterProfil::class, 'index'])->name('profil.index');
         Route::put('/profil',  [DokterProfil::class, 'update'])->name('profil.update');
+        Route::post('/profil/foto', [DokterProfil::class, 'updateFoto'])->name('profil.foto');
 
         Route::get('/pengaturan', fn() => redirect()->route('profile.edit'))->name('pengaturan');
     });

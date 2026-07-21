@@ -283,9 +283,13 @@
         @endphp
         <div class="status-item">
             <div class="status-item-left">
-                <div class="dokter-avatar-placeholder">
-                    {{ strtoupper(substr($p->dokter->nama_lengkap ?? 'DK', 0, 2)) }}
-                </div>
+                @if($p->dokter?->punya_foto)
+                    <img src="{{ $p->dokter->foto_profil_url }}" alt="dr. {{ $p->dokter->nama_lengkap }}" class="dokter-avatar-placeholder" style="object-fit:cover;">
+                @else
+                    <div class="dokter-avatar-placeholder">
+                        {{ strtoupper(substr($p->dokter->nama_lengkap ?? 'DK', 0, 2)) }}
+                    </div>
+                @endif
                 <div>
                     <div class="status-no">{{ $p->no_pendaftaran }}</div>
                     <div class="status-sub">

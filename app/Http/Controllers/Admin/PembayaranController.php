@@ -17,8 +17,15 @@ class PembayaranController extends Controller
         if ($request->filled('search')) {
             $s = $request->search;
             $query->where(function ($q) use ($s) {
-                $q->whereHas('pasien', fn($p) => $p->where('nama_lengkap', 'like', "%$s%"))
-                    ->orWhere('id', 'like', "%$s%");
+                $q->whereHas('pasien', fn($p) => $p->where('nama_lengkap', 'like', "%$s%"));
+
+                // Cocokkan ID hanya kalau pencarian berupa angka murni, dan
+                // pakai exact match (bukan LIKE) — LIKE pada kolom integer
+                // bisa memberi hasil tak terduga, mis. cari "1" ikut
+                // menampilkan id 10, 21, 100, dst.
+                if (ctype_digit($s)) {
+                    $q->orWhere('id', (int) $s);
+                }
             });
         }
 
@@ -91,14 +98,21 @@ class PembayaranController extends Controller
         // Nomor antrian otomatis di-generate oleh model event PendaftaranOnline::boot()
         // saat status_pembayaran di-set 'lunas' — tidak perlu ditulis manual di sini lagi.
 
-        // Jika pembayaran diverifikasi lunas, otomatis set status pendaftaran ke diperiksa
-        if ($request->status_pembayaran === 'lunas') {
-            $data['status_pendaftaran'] = 'diperiksa';
-        }
+        // Jangan timpa status_pendaftaran kalau pemeriksaan sudah "selesai"
+        // (rekam medis sudah dibuat dokter). Tanpa pengecekan ini, verifikasi
+        // ulang yang tidak sengaja (klik ganda / refresh / tombol back
+        // browser) bisa memundurkan status pasien yang sudah selesai
+        // diperiksa kembali ke "diperiksa" atau bahkan "menunggu".
+        if ($pendaftaran->status_pendaftaran !== 'selesai') {
+            // Jika pembayaran diverifikasi lunas, otomatis set status pendaftaran ke diperiksa
+            if ($request->status_pembayaran === 'lunas') {
+                $data['status_pendaftaran'] = 'diperiksa';
+            }
 
-        // Jika ditolak, kembalikan status pendaftaran ke menunggu
-        if ($request->status_pembayaran === 'ditolak') {
-            $data['status_pendaftaran'] = 'menunggu';
+            // Jika ditolak, kembalikan status pendaftaran ke menunggu
+            if ($request->status_pembayaran === 'ditolak') {
+                $data['status_pendaftaran'] = 'menunggu';
+            }
         }
 
         $pendaftaran->update($data);

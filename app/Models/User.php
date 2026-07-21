@@ -42,9 +42,12 @@ class User extends Authenticatable
 
     public function getFotoProfilUrlAttribute()
     {
+        // 'images/default-avatar.png' tidak pernah ada di public/images, jadi
+        // pakai avatar berbasis inisial nama sebagai fallback yang selalu
+        // valid (tidak bergantung pada file statis yang mungkin belum ada).
         return $this->foto_profil
             ? asset('storage/profil/' . $this->foto_profil)
-            : asset('images/default-avatar.png'); // sediakan gambar default ini
+            : 'https://ui-avatars.com/api/?name=' . urlencode($this->name) . '&background=DBEAFE&color=1D4ED8&size=128';
     }
 
     /**

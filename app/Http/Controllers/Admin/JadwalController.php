@@ -122,7 +122,19 @@ class JadwalController extends Controller
 
     public function destroy($id)
     {
-        Jadwal::findOrFail($id)->delete();
+        $jadwal = Jadwal::findOrFail($id);
+
+        // Sama seperti di Dokter\JadwalController::destroy() — jadwal_id di
+        // pendaftaran_online pakai onDelete('cascade'), dan rekam_medis
+        // cascade ke pendaftaran_online juga. Menghapus jadwal yang sudah
+        // pernah dipakai untuk pendaftaran akan ikut menghapus riwayat
+        // pendaftaran dan rekam medis pasien secara permanen.
+        if ($jadwal->pendaftaranOnline()->exists()) {
+            return redirect()->route('admin.jadwal.index')
+                ->with('error', 'Jadwal ini sudah pernah dipakai untuk pendaftaran pasien, sehingga tidak bisa dihapus (menghapusnya akan ikut menghapus riwayat pendaftaran dan rekam medis pasien secara permanen). Ubah status jadwal ini jadi "Nonaktif" saja kalau sudah tidak dipakai lagi.');
+        }
+
+        $jadwal->delete();
         return redirect()->route('admin.jadwal.index')->with('success', 'Jadwal dihapus.');
     }
 

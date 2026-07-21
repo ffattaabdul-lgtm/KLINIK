@@ -68,7 +68,14 @@ class RiwayatPemeriksaanController extends Controller
         $diagnosisBerbeda = (clone $baseOwn)->distinct('diagnosa')->count('diagnosa');
         $tindakanDilakukan = (clone $baseOwn)->whereNotNull('tindakan')->where('tindakan', '!=', '')->count();
 
-        $bulanBerbeda = (clone $baseOwn)->selectRaw("DATE_FORMAT(tanggal_periksa, '%Y-%m') as ym")->distinct()->pluck('ym')->count();
+        // Dihitung di sisi PHP (bukan DATE_FORMAT() raw SQL) supaya tetap jalan
+        // di driver database manapun (MySQL, SQLite, Postgres) — DATE_FORMAT()
+        // adalah fungsi khusus MySQL dan akan error di SQLite (misalnya saat testing).
+        $bulanBerbeda = (clone $baseOwn)
+            ->pluck('tanggal_periksa')
+            ->map(fn($tanggal) => \Carbon\Carbon::parse($tanggal)->format('Y-m'))
+            ->unique()
+            ->count();
         $rataRataPerBulan = $bulanBerbeda > 0 ? (int) round($totalPemeriksaan / $bulanBerbeda) : $totalPemeriksaan;
 
         // ── 5 Diagnosis terbanyak (sepanjang riwayat) ──

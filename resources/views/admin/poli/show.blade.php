@@ -126,7 +126,11 @@ $icons = [
       <tr>
         <td>
           <div class="pd-dokter-cell">
-            <div class="pd-avatar">{{ strtoupper(substr($dokter->nama_lengkap, 0, 1)) }}</div>
+            @if($dokter->punya_foto)
+              <img src="{{ $dokter->foto_profil_url }}" alt="Foto {{ $dokter->nama_lengkap }}" class="pd-avatar" style="object-fit:cover;">
+            @else
+              <div class="pd-avatar">{{ strtoupper(substr($dokter->nama_lengkap, 0, 1)) }}</div>
+            @endif
             <span>dr. {{ $dokter->nama_lengkap }}</span>
           </div>
         </td>

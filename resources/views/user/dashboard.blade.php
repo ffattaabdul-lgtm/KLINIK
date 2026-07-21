@@ -21,12 +21,19 @@ $statusBayarLabel = match($statusBayar) {
 default => '-',
 };
 
-$statusAntrian = $antrianAktif?->status_pendaftaran;
-$antrianPillLabel = match($statusAntrian) {
-'diperiksa' => 'Sedang Diperiksa',
-'menunggu' => 'Menunggu Dipanggil',
-default => null,
+$antrianPillLabel = match($statusAntrianRealtime) {
+'sedang_diperiksa'    => 'Sedang Diperiksa',
+'menunggu_giliran'    => $sisaAntrianDidepan > 0
+    ? 'Menunggu Giliran (' . $sisaAntrianDidepan . ' pasien di depan)'
+    : 'Menunggu Giliran',
+'menunggu_konfirmasi' => 'Menunggu Konfirmasi Pembayaran',
+'selesai'             => 'Selesai Diperiksa',
+'dibatalkan'          => 'Dibatalkan',
+default               => null,
 };
+// Warna pill: hijau kalau benar-benar sedang diperiksa sekarang,
+// oranye kalau masih menunggu giliran / konfirmasi.
+$antrianPillColor = $statusAntrianRealtime === 'sedang_diperiksa' ? 'green' : 'orange';
 @endphp
 
 <div class="stat-grid-user">
@@ -54,7 +61,7 @@ default => null,
       <span class="stat-label-user">Nomor Antrian Hari Ini</span>
       <span class="stat-value-user purple">{{ $antrianAktif?->nomor_antrian ?? '-' }}</span>
       @if($antrianPillLabel)
-      <span class="stat-pill purple">{{ $antrianPillLabel }}</span>
+      <span class="stat-pill {{ $antrianPillColor }}">{{ $antrianPillLabel }}</span>
       @else
       <span class="stat-sub">Belum ada antrian aktif</span>
       @endif
@@ -131,7 +138,13 @@ default => null,
 
     <div class="antrian-note">
       <i class="fa-solid fa-circle-info"></i>
+      @if($statusAntrianRealtime === 'sedang_diperiksa')
+      <p>Nomor antrian Anda sedang diperiksa sekarang. Silakan menuju ruang periksa dokter.</p>
+      @elseif($statusAntrianRealtime === 'menunggu_giliran' && $sisaAntrianDidepan > 0)
+      <p>Masih ada {{ $sisaAntrianDidepan }} pasien sebelum giliran Anda. Harap tetap berada di ruang tunggu.</p>
+      @else
       <p>Harap menunggu hingga nomor antrian Anda dipanggil. Terima kasih telah mempercayakan kesehatan Anda kepada kami.</p>
+      @endif
     </div>
     @else
     <div class="antrian-empty">
@@ -151,7 +164,22 @@ default => null,
 
     @if($antrianAktif)
     @php
-    $statusLabelJm = $antrianAktif->status_pendaftaran === 'diperiksa' ? 'Diperiksa' : 'Terjadwal';
+    $statusLabelJm = match($statusAntrianRealtime) {
+        'sedang_diperiksa' => 'Sedang Diperiksa',
+        'menunggu_giliran' => 'Menunggu Giliran',
+        'selesai'          => 'Selesai',
+        'dibatalkan'       => 'Dibatalkan',
+        default            => 'Terjadwal',
+    };
+    // Kelas CSS badge tetap satu kata supaya cocok dengan style yang ada
+    // (badge-status.diperiksa / .terjadwal / .dibatalkan / .selesai).
+    $statusBadgeClassJm = match($statusAntrianRealtime) {
+        'sedang_diperiksa' => 'diperiksa',
+        'menunggu_giliran' => 'menunggu',
+        'selesai'          => 'selesai',
+        'dibatalkan'       => 'dibatalkan',
+        default            => 'terjadwal',
+    };
     @endphp
     <div class="jadwal-mendatang-item">
       <div class="jm-date">
@@ -176,7 +204,7 @@ default => null,
       </div>
       <div class="jm-row">
         <span class="jm-row-label">Status</span>
-        <span class="badge-status {{ strtolower($statusLabelJm) }}">{{ $statusLabelJm }}</span>
+        <span class="badge-status {{ $statusBadgeClassJm }}">{{ $statusLabelJm }}</span>
       </div>
     </div>
 

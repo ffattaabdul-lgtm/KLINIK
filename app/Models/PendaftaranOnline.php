@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class PendaftaranOnline extends Model
 {
@@ -22,31 +23,23 @@ class PendaftaranOnline extends Model
         'catatan_admin',
     ];
 
-    // ENUM status_pembayaran  : menunggu | lunas | ditolak
-    // ENUM status_pendaftaran : menunggu | diperiksa | selesai | dibatalkan
-
-    /**
-     * Auto-generate nomor_antrian setiap kali status_pembayaran berubah/di-set
-     * jadi 'lunas' dan nomor_antrian masih kosong — dari JALUR MANAPUN
-     * (bukan cuma dari PembayaranController::verifikasi()). Ini mencegah
-     * data "lunas tapi nomor antrian kosong" kalau suatu saat ada fitur lain
-     * (import data, tinker, seeder, dsb) yang mengubah status_pembayaran
-     * tanpa lewat controller itu.
-     */
     protected static function boot()
     {
         parent::boot();
 
         static::saving(function (PendaftaranOnline $item) {
             if ($item->status_pembayaran === 'lunas' && empty($item->nomor_antrian)) {
-                $last = static::whereDate('tanggal_daftar', $item->tanggal_daftar)
-                    ->whereNotNull('nomor_antrian')
-                    ->when($item->exists, fn($q) => $q->where('id', '!=', $item->id))
-                    ->orderByDesc('id')
-                    ->first();
+                DB::transaction(function () use ($item) {
+                    $last = static::whereDate('tanggal_daftar', $item->tanggal_daftar)
+                        ->whereNotNull('nomor_antrian')
+                        ->when($item->exists, fn($q) => $q->where('id', '!=', $item->id))
+                        ->orderByDesc('id')
+                        ->lockForUpdate()
+                        ->first();
 
-                $angka = $last ? ((int) substr($last->nomor_antrian, 2)) + 1 : 1;
-                $item->nomor_antrian = 'A-' . str_pad($angka, 3, '0', STR_PAD_LEFT);
+                    $angka = $last ? ((int) substr($last->nomor_antrian, 2)) + 1 : 1;
+                    $item->nomor_antrian = 'A-' . str_pad($angka, 3, '0', STR_PAD_LEFT);
+                });
             }
         });
     }
@@ -81,6 +74,20 @@ class PendaftaranOnline extends Model
     public function scopeMenungguPendaftaran($query)
     {
         return $query->where('status_pendaftaran', 'menunggu');
+    }
+
+    // Pasien dengan nomor_antrian terkecil, milik dokter+tanggal yang sama,
+    // sudah dikonfirmasi ('diperiksa') tapi rekam medisnya belum dibuat.
+    // Itulah pasien yang secara fisik sedang berada di ruang periksa
+    // saat ini — dipakai untuk menghitung antrian berjalan yang akurat,
+    // bukan sekadar status verifikasi pembayaran.
+    public function scopeSedangDilayani($query, $dokterId, $tanggal)
+    {
+        return $query->where('dokter_id', $dokterId)
+            ->whereDate('tanggal_daftar', $tanggal)
+            ->where('status_pendaftaran', 'diperiksa')
+            ->whereDoesntHave('rekamMedis')
+            ->orderBy('nomor_antrian');
     }
 
     // ── Accessors ─────────────────────────────────────────

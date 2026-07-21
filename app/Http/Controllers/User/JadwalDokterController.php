@@ -26,7 +26,7 @@ class JadwalDokterController extends Controller
 
         $query = Dokter::with(['jadwals' => function ($q) {
             $q->where('status', 'aktif')->orderBy('jam_mulai');
-        }, 'poli'])
+        }, 'poli', 'user'])
             ->whereHas('poli', fn($q) => $q->where('is_active', true));
 
         // ── Filter: cari nama dokter / poli (spesialisasi) ──

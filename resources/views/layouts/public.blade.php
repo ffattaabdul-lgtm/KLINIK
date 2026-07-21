@@ -78,7 +78,7 @@
 
         <!-- 3. Tombol Aksi (Kanan) -->
         <div class="hidden sm:flex items-center gap-3">
-            <a href="#" class="inline-flex items-center gap-2 border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-sm">
+            <a href="{{ route('login') }}" class="inline-flex items-center gap-2 border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-sm">
                 <i class="fa-regular fa-user text-[13px]"></i> Masuk
             </a>
             <a href="{{ route('register') }}" class="inline-flex items-center gap-2 bg-[#008b9c] hover:bg-[#007280] text-white font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-md">

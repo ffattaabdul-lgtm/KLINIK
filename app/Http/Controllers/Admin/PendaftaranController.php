@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\PendaftaranOnline;
 use App\Models\Jadwal;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class PendaftaranController extends Controller
@@ -82,11 +83,38 @@ class PendaftaranController extends Controller
             'catatan_admin'      => 'nullable|string',
         ]);
 
-        $pendaftaran = PendaftaranOnline::findOrFail($id);
-        $pendaftaran->update([
+        $pendaftaran = PendaftaranOnline::with('rekamMedis')->findOrFail($id);
+
+        // Kalau pemeriksaan sudah "selesai" dan rekam medisnya sudah ada,
+        // jangan biarkan status dimundurkan lewat sini — supaya tetap
+        // konsisten dengan data rekam medis yang sudah tersimpan dokter.
+        // Untuk membuka kembali kasus ini, rekam medisnya harus dihapus
+        // dulu lewat menu Rekam Medis (yang otomatis mengembalikan
+        // status ke "diperiksa").
+        if ($pendaftaran->status_pendaftaran === 'selesai'
+            && $pendaftaran->rekamMedis
+            && $request->status_pendaftaran !== 'selesai') {
+            return redirect()->back()
+                ->with('error', 'Pendaftaran ini sudah punya rekam medis. Hapus rekam medisnya dulu lewat menu Rekam Medis sebelum mengubah status ke tahap sebelumnya.');
+        }
+
+        $data = [
             'status_pendaftaran' => $request->status_pendaftaran,
             'catatan_admin'      => $request->catatan_admin ?? $pendaftaran->catatan_admin,
-        ]);
+        ];
+
+        // Kalau admin menandai "diperiksa"/"selesai" secara manual padahal
+        // status_pembayaran belum "lunas" (mis. pasien bayar tunai langsung
+        // ke admin tanpa lewat alur upload bukti), ikut set status_pembayaran
+        // jadi "lunas" supaya nomor antrian tetap terbit (lihat event model
+        // PendaftaranOnline::boot()) dan laporan tidak menampilkan data
+        // "sudah diperiksa tapi belum bayar".
+        if (in_array($request->status_pendaftaran, ['diperiksa', 'selesai'])
+            && $pendaftaran->status_pembayaran !== 'lunas') {
+            $data['status_pembayaran'] = 'lunas';
+        }
+
+        $pendaftaran->update($data);
 
         return redirect()->back()->with('success', 'Status pendaftaran berhasil diperbarui.');
     }
@@ -102,9 +130,44 @@ class PendaftaranController extends Controller
         ]);
 
         $pendaftaran = PendaftaranOnline::findOrFail($id);
+
+        // Jadwal tujuan harus benar-benar milik dokter yang sama dengan
+        // pendaftaran ini — mencegah data ganjil (pendaftaran tercatat ke
+        // dokter A tapi jadwal_id menunjuk ke jadwal dokter B, sehingga
+        // dokter B tidak akan pernah melihat pasien ini di antriannya).
+        $jadwal = Jadwal::where('id', $request->jadwal_id)
+            ->where('dokter_id', $pendaftaran->dokter_id)
+            ->first();
+
+        if (! $jadwal) {
+            return redirect()->back()
+                ->with('error', 'Jadwal yang dipilih bukan milik dokter yang sama dengan pendaftaran ini.');
+        }
+
+        $tanggalDaftar = Carbon::parse($request->tanggal_daftar)->startOfDay();
+
+        // Hari pada jadwal harus cocok dengan tanggal baru yang dipilih.
+        if ($jadwal->hari !== $this->namaHariIndonesia($tanggalDaftar)) {
+            return redirect()->back()
+                ->with('error', 'Tanggal baru tidak sesuai dengan hari praktik pada jadwal yang dipilih.');
+        }
+
+        // Kuota jadwal tujuan tidak boleh sudah penuh (pendaftaran ini
+        // sendiri dikecualikan dari hitungan karena akan dipindah ke sana).
+        $total = PendaftaranOnline::where('jadwal_id', $jadwal->id)
+            ->whereDate('tanggal_daftar', $tanggalDaftar)
+            ->where('status_pendaftaran', '!=', 'dibatalkan')
+            ->where('id', '!=', $pendaftaran->id)
+            ->count();
+
+        if ($total >= $jadwal->kuota) {
+            return redirect()->back()
+                ->with('error', 'Kuota jadwal tujuan sudah penuh. Pilih jadwal lain.');
+        }
+
         $pendaftaran->update([
-            'jadwal_id'      => $request->jadwal_id,
-            'tanggal_daftar' => $request->tanggal_daftar,
+            'jadwal_id'          => $jadwal->id,
+            'tanggal_daftar'     => $tanggalDaftar,
             'status_pendaftaran' => 'menunggu', // perlu konfirmasi ulang
         ]);
 
@@ -114,7 +177,33 @@ class PendaftaranController extends Controller
 
     public function destroy($id)
     {
-        PendaftaranOnline::findOrFail($id)->delete();
+        $pendaftaran = PendaftaranOnline::with('rekamMedis')->findOrFail($id);
+
+        // Tabel rekam_medis punya onDelete('cascade') ke pendaftaran_online —
+        // kalau pendaftaran ini dihapus dan sudah punya rekam medis, rekam
+        // medis pasien akan IKUT TERHAPUS PERMANEN. Cegah ini; arahkan admin
+        // untuk menghapus rekam medisnya dulu secara sadar lewat menu Rekam
+        // Medis kalau memang itu yang diinginkan.
+        if ($pendaftaran->rekamMedis) {
+            return redirect()->route('admin.pendaftaran.index')
+                ->with('error', 'Pendaftaran ini sudah memiliki rekam medis dan tidak bisa dihapus dari sini (rekam medis pasien akan ikut terhapus permanen). Hapus rekam medisnya terlebih dahulu lewat menu Rekam Medis jika memang diperlukan.');
+        }
+
+        $pendaftaran->delete();
+
         return redirect()->route('admin.pendaftaran.index')->with('success', 'Pendaftaran dihapus.');
+    }
+
+    private function namaHariIndonesia(Carbon $date): string
+    {
+        return [
+            'Monday'    => 'Senin',
+            'Tuesday'   => 'Selasa',
+            'Wednesday' => 'Rabu',
+            'Thursday'  => 'Kamis',
+            'Friday'    => 'Jumat',
+            'Saturday'  => 'Sabtu',
+            'Sunday'    => 'Minggu',
+        ][$date->englishDayOfWeek];
     }
 }

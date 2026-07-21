@@ -44,6 +44,22 @@ class Dokter extends Model
         return $this->poli?->tarif_konsultasi ?? 0;
     }
 
+    /**
+     * Foto profil dokter sebenarnya disimpan di tabel users (kolom
+     * foto_profil), karena Dokter hasOne relasi ke User. Accessor ini
+     * cuma jembatan supaya view bisa langsung pakai $dokter->foto_profil_url
+     * tanpa perlu selalu load relasi user secara eksplisit di view.
+     */
+    public function getFotoProfilUrlAttribute()
+    {
+        return $this->user?->foto_profil_url;
+    }
+
+    public function getPunyaFotoAttribute(): bool
+    {
+        return (bool) $this->user?->foto_profil;
+    }
+
     // Relasi ke jadwals (1–banyak)
     public function jadwals()
     {

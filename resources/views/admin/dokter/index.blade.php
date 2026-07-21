@@ -510,9 +510,14 @@
                 <tr>
                     <td>{{ ($dokters->currentPage() - 1) * $dokters->perPage() + $i + 1 }}</td>
                     <td>
-                        <div class="foto-placeholder">
-                            {{ strtoupper(substr($dokter->nama_lengkap, 0, 2)) }}
-                        </div>
+                        @if($dokter->punya_foto)
+                            <img src="{{ $dokter->foto_profil_url }}" alt="Foto {{ $dokter->nama_lengkap }}"
+                                 style="width:38px; height:38px; border-radius:50%; object-fit:cover; border:2px solid #BFDBFE;">
+                        @else
+                            <div class="foto-placeholder">
+                                {{ strtoupper(substr($dokter->nama_lengkap, 0, 2)) }}
+                            </div>
+                        @endif
                     </td>
                     <td class="nama-dokter">dr. {{ $dokter->nama_lengkap }}</td>
                     <td>{{ $dokter->spesialisasi }}</td>

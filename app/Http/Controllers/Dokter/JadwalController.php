@@ -161,6 +161,19 @@ class JadwalController extends Controller
     {
         abort_if($jadwal->dokter_id !== $this->getDokter()->id, 403);
 
+        // Migrasi pendaftaran_online.jadwal_id pakai onDelete('cascade'), dan
+        // rekam_medis juga cascade ke pendaftaran_online. Artinya menghapus
+        // jadwal yang sudah pernah dipakai untuk pendaftaran akan IKUT
+        // MENGHAPUS SECARA PERMANEN semua pendaftaran (dan rekam medis
+        // pasien yang terkait) yang memakai jadwal ini — termasuk riwayat
+        // lama, bukan cuma yang masih aktif. Untuk jadwal yang sudah pernah
+        // dipakai, arahkan dokter untuk menonaktifkan saja supaya riwayat
+        // pendaftaran & rekam medis pasien tetap aman.
+        if ($jadwal->pendaftaranOnline()->exists()) {
+            return redirect()->route('dokter.jadwal.index')
+                ->with('error', 'Jadwal ini sudah pernah dipakai untuk pendaftaran pasien, sehingga tidak bisa dihapus (menghapusnya akan ikut menghapus riwayat pendaftaran dan rekam medis pasien secara permanen). Ubah status jadwal ini jadi "Nonaktif" saja kalau sudah tidak dipakai lagi.');
+        }
+
         $jadwal->delete();
 
         return redirect()->route('dokter.jadwal.index')->with('success', 'Jadwal berhasil dihapus.');

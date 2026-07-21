@@ -312,8 +312,22 @@
       @else
       <span class="badge gender-p"><i class="fa-solid fa-venus"></i> Perempuan</span>
       @endif
-      <span class="badge status-{{ $pendaftaran->status_pendaftaran }}">
-        {{ $pendaftaran->status_label }}
+      @php
+      $labelKlinisDetail = match($pendaftaran->status_pendaftaran) {
+          'menunggu'  => 'Menunggu Konfirmasi',
+          'diperiksa' => $sedangDilayaniSekarang ? 'Sedang Diperiksa' : 'Menunggu Giliran',
+          'selesai'   => 'Selesai Diperiksa',
+          default     => $pendaftaran->status_label,
+      };
+      $kelasKlinisDetail = match($pendaftaran->status_pendaftaran) {
+          'menunggu'  => 'menunggu',
+          'diperiksa' => $sedangDilayaniSekarang ? 'diperiksa' : 'menunggu',
+          'selesai'   => 'selesai',
+          default     => $pendaftaran->status_pendaftaran,
+      };
+      @endphp
+      <span class="badge status-{{ $kelasKlinisDetail }}">
+        {{ $labelKlinisDetail }}
       </span>
     </div>
   </div>
