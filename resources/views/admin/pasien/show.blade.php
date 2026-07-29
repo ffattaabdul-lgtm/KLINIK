@@ -36,8 +36,10 @@
     <div class="card-detail">
       <div class="profil-header">
         <div class="profil-avatar">
-          {{ strtoupper(substr($pasien->nama_lengkap, 0, 2)) }}
-        </div>
+    <img
+        src="{{ $pasien->user->foto_profil_url }}"
+        alt="{{ $pasien->nama_lengkap }}">
+</div>
         <div class="profil-info">
           <h3 class="profil-nama">{{ $pasien->nama_lengkap }}</h3>
           <p class="profil-nik">NIK: {{ $pasien->nik }}</p>
@@ -232,4 +234,24 @@
     document.getElementById(tabId).style.display = 'block';
   }
 </script>
+@endpush
+
+@push('styles')
+<style>
+.profil-avatar{
+    width:80px;
+    height:80px;
+    border-radius:50%;
+    overflow:hidden;
+    background:#DBEAFE;
+    flex-shrink:0;
+}
+
+.profil-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+</style>
 @endpush

@@ -10,11 +10,6 @@ use Illuminate\Http\Request;
 
 class RekamMedisController extends Controller
 {
-    /**
-     * Halaman utama Rekam Medis.
-     * Kiri: daftar pasien (dengan kunjungan terakhir)
-     * Kanan: detail rekam medis pasien yang dipilih + riwayat kunjungan
-     */
     public function index(Request $request)
     {
         // ── Daftar pasien (panel kiri) ─────────────────────────

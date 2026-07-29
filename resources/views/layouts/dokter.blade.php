@@ -27,40 +27,40 @@
     <nav class="sidebar-nav">
       <a href="{{ route('dokter.dashboard') }}"
         class="nav-item {{ request()->routeIs('dokter.dashboard') ? 'active' : '' }}">
-        <i class="fa-solid fa-house"></i> Dashboard
+        <i class="fa-solid fa-house"></i> <span class="nav-label">Dashboard</span>
       </a>
 
       <div class="nav-section">MENU UTAMA</div>
       <a href="{{ route('dokter.jadwal.index') }}"
         class="nav-item {{ request()->routeIs('dokter.jadwal.*') ? 'active' : '' }}">
-        <i class="fa-solid fa-calendar-days"></i> Jadwal Praktik
+        <i class="fa-solid fa-calendar-days"></i> <span class="nav-label">Jadwal Praktik</span>
       </a>
       <a href="{{ route('dokter.pasien.index') }}"
         class="nav-item {{ request()->routeIs('dokter.pasien.*') ? 'active' : '' }}">
-        <i class="fa-solid fa-users"></i> Pasien
+        <i class="fa-solid fa-users"></i> <span class="nav-label">Pasien</span>
       </a>
       <a href="{{ route('dokter.rekam-medis.index') }}"
         class="nav-item {{ request()->routeIs('dokter.rekam-medis.*') ? 'active' : '' }}">
-        <i class="fa-solid fa-file-medical"></i> Rekam Medis
+        <i class="fa-solid fa-file-medical"></i> <span class="nav-label">Rekam Medis</span>
       </a>
       <a href="{{ route('dokter.riwayat-pemeriksaan.index') }}"
         class="nav-item {{ request()->routeIs('dokter.riwayat-pemeriksaan.*') ? 'active' : '' }}">
-        <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Pemeriksaan
+        <i class="fa-solid fa-clock-rotate-left"></i> <span class="nav-label">Riwayat Pemeriksaan</span>
       </a>
 
       <div class="nav-section">PENGATURAN</div>
       <a href="{{ route('dokter.profil.index') }}"
         class="nav-item {{ request()->routeIs('dokter.profil.*') ? 'active' : '' }}">
-        <i class="fa-solid fa-circle-user"></i> Profil Saya
+        <i class="fa-solid fa-circle-user"></i> <span class="nav-label">Profil Saya</span>
       </a>
       <a href="{{ route('password.edit') }}" class="nav-item">
-        <i class="fa-solid fa-lock"></i> Ubah Password
+        <i class="fa-solid fa-lock"></i> <span class="nav-label">Ubah Password</span>
       </a>
 
       <form method="POST" action="{{ route('logout') }}" style="margin-top:auto;">
         @csrf
         <button type="submit" class="nav-item nav-logout">
-          <i class="fa-solid fa-right-from-bracket"></i> Logout
+          <i class="fa-solid fa-right-from-bracket"></i> <span class="nav-label">Logout</span>
         </button>
       </form>
     </nav>

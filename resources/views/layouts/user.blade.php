@@ -100,12 +100,12 @@
         </div>
         <div class="topbar-user">
           <div class="user-avatar">
-            @if(Auth::user()->avatar ?? false)
-            <img src="{{ asset('storage/'.Auth::user()->avatar) }}" alt="{{ Auth::user()->name }}">
-            @else
-            <i class="fa-solid fa-user"></i>
-            @endif
+              <img src="{{ Auth::user()->foto_profil_url }}"
+                  alt="{{ Auth::user()->name }}">
           </div>
+
+          
+
           <div class="user-info">
             <span class="user-name">{{ Auth::user()->name }}</span>
             <span class="user-role">Pasien</span>

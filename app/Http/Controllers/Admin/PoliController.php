@@ -12,10 +12,7 @@ use Illuminate\Validation\Rule;
 
 class PoliController extends Controller
 {
-    /**
-     * Deskripsi singkat per nama poli untuk tampilan kartu.
-     * Kalau nama poli tidak ada di daftar ini, dipakai teks generik.
-     */
+    
     private const DESKRIPSI = [
         'Poli Umum'                 => 'Pemeriksaan dan pengobatan penyakit umum.',
         'Poli Gigi'                 => 'Pemeriksaan, perawatan, dan konsultasi kesehatan gigi dan mulut.',

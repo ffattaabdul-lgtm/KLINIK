@@ -12,9 +12,7 @@ use Illuminate\Http\Request;
 
 class JadwalController extends Controller
 {
-    /**
-     * Daftar hari dalam urutan Senin-Minggu, dipakai dropdown filter & form.
-     */
+    
     private const HARI_LIST = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
     public function index(Request $request)
@@ -124,11 +122,6 @@ class JadwalController extends Controller
     {
         $jadwal = Jadwal::findOrFail($id);
 
-        // Sama seperti di Dokter\JadwalController::destroy() — jadwal_id di
-        // pendaftaran_online pakai onDelete('cascade'), dan rekam_medis
-        // cascade ke pendaftaran_online juga. Menghapus jadwal yang sudah
-        // pernah dipakai untuk pendaftaran akan ikut menghapus riwayat
-        // pendaftaran dan rekam medis pasien secara permanen.
         if ($jadwal->pendaftaranOnline()->exists()) {
             return redirect()->route('admin.jadwal.index')
                 ->with('error', 'Jadwal ini sudah pernah dipakai untuk pendaftaran pasien, sehingga tidak bisa dihapus (menghapusnya akan ikut menghapus riwayat pendaftaran dan rekam medis pasien secara permanen). Ubah status jadwal ini jadi "Nonaktif" saja kalau sudah tidak dipakai lagi.');
@@ -137,11 +130,6 @@ class JadwalController extends Controller
         $jadwal->delete();
         return redirect()->route('admin.jadwal.index')->with('success', 'Jadwal dihapus.');
     }
-
-    // ---------------------------------------------------------------
-    // Helper khusus kalender (jadwal bersifat recurring per-hari,
-    // bukan per-tanggal, jadi perlu konversi tanggal -> nama hari)
-    // ---------------------------------------------------------------
 
     private function hariIndonesia(Carbon $date): string
     {
@@ -158,10 +146,6 @@ class JadwalController extends Controller
         return $map[$date->format('l')];
     }
 
-    /**
-     * Daftar tanggal (Y-m-d) dalam satu bulan yang punya jadwal aktif,
-     * dipakai untuk menandai titik pada kalender.
-     */
     private function tanggalDenganJadwal(Carbon $bulan): array
     {
         $hariAktif = Jadwal::where('status', 'aktif')->distinct()->pluck('hari');

@@ -136,6 +136,7 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/profil',  [DokterProfil::class, 'index'])->name('profil.index');
         Route::put('/profil',  [DokterProfil::class, 'update'])->name('profil.update');
         Route::post('/profil/foto', [DokterProfil::class, 'updateFoto'])->name('profil.foto');
+        Route::post('/profil/dokumen', [DokterProfil::class, 'updateDokumen'])->name('profil.dokumen');
 
         Route::get('/pengaturan', fn() => redirect()->route('profile.edit'))->name('pengaturan');
     });
@@ -172,6 +173,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/rekam-medis/{rekamMedis}/pdf',[UserRekamMedis::class, 'downloadPdf'])->name('rekam-medis.pdf');
 
         Route::get('/profil', [UserProfil::class, 'index'])->name('profil.index');
+        Route::put('/profil', [UserProfil::class, 'update'])->name('profil.update');
+        Route::post('/profil/foto', [UserProfil::class, 'updateFoto'])->name('profil.foto');
 
         Route::get('/pengaturan', fn() => redirect()->route('profile.edit'))->name('pengaturan');
     });

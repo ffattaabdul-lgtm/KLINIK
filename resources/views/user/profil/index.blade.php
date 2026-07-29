@@ -5,666 +5,262 @@
 
 @push('styles')
 <style>
-  .breadcrumb-profil {
-    font-size: 12.5px;
-    color: #94A3B8;
-    margin: -10px 0 18px;
-  }
+.pf-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.pf-header h2 { font-size: 22px; font-weight: 700; color: #0F172A; margin-bottom: 4px; }
+.pf-header p  { font-size: 13px; color: #64748B; }
+.btn-edit-profil { display: flex; align-items: center; gap: 6px; padding: 10px 18px; background: #2563EB; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.btn-edit-profil:hover { background: #1D4ED8; }
 
-  .breadcrumb-profil a {
-    color: #94A3B8;
-    text-decoration: none;
-  }
+.pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.pf-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 22px 24px; }
+.pf-card-title { font-size: 15px; font-weight: 700; color: #0F172A; margin-bottom: 18px; }
 
-  .breadcrumb-profil a:hover {
-    text-decoration: underline;
-  }
+.pf-info-row { display: flex; padding: 9px 0; font-size: 13px; }
+.pf-info-label { width: 170px; flex-shrink: 0; color: #64748B; }
+.pf-info-value { color: #0F172A; font-weight: 500; }
+.pf-info-empty { color: #CBD5E1; font-style: italic; }
 
-  /* ===== Header Card ===== */
-  .profil-header-card {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(120deg, #EFF6FF 0%, #F8FAFF 55%, #ffffff 100%);
-    border-radius: 16px;
-    padding: 28px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 24px;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-    margin-bottom: 20px;
-  }
+.pf-profile-top { display: flex; gap: 20px; margin-bottom: 6px; }
+.pf-foto { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: #DBEAFE; }
+.pf-info-list { flex: 1; }
+.pf-badge-aktif { display: inline-block; background: #DCFCE7; color: #15803D; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 20px; }
+.pf-badge-nonaktif { display: inline-block; background: #FEE2E2; color: #B91C1C; font-size: 11px; font-weight: 700; padding: 3px 12px; border-radius: 20px; }
 
-  .profil-header-left {
-    display: flex;
-    align-items: flex-start;
-    gap: 20px;
-  }
+.pf-divider { height: 1px; background: #F1F5F9; margin: 16px 0; }
 
-  .profil-avatar-wrap {
-    position: relative;
-    flex-shrink: 0;
-  }
+.pf-contact-row { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-size: 13px; color: #1E293B; }
+.pf-contact-row i { color: #2563EB; width: 18px; text-align: center; }
 
-  .profil-avatar {
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    background: #E2E8F0;
-    color: #94A3B8;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 34px;
-    overflow: hidden;
-    border: 4px solid #fff;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
-  }
+.pf-jadwal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.pf-link { font-size: 12px; font-weight: 600; color: #2563EB; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+.pf-link:hover { text-decoration: underline; }
 
-  .profil-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+.pf-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.pf-table thead tr { background: #F8FAFC; }
+.pf-table th { padding: 10px 12px; text-align: left; font-size: 11px; font-weight: 700; color: #64748B; text-transform: uppercase; }
+.pf-table td { padding: 10px 12px; border-top: 1px solid #F1F5F9; color: #1E293B; }
+.pf-status-chip { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 6px; }
 
-  .profil-avatar-cam {
-    position: absolute;
-    right: 2px;
-    bottom: 2px;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: #2563EB;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 11px;
-    border: 3px solid #fff;
-    cursor: pointer;
-  }
+.pf-footer-copy { text-align: center; font-size: 12px; color: #94A3B8; padding: 20px 0 4px; }
 
-  .profil-name-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 2px;
-  }
+/* Modal edit */
+.pf-modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 500; align-items: center; justify-content: center; padding: 20px; }
+.pf-modal-overlay.open { display: flex; }
+.pf-modal { background: #fff; border-radius: 14px; width: 100%; max-width: 460px; max-height: 88vh; overflow-y: auto; }
+.pf-modal-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px; border-bottom: 1px solid #F1F5F9; position: sticky; top: 0; background: #fff; }
+.pf-modal-header h3 { font-size: 16px; font-weight: 700; color: #0F172A; }
+.pf-modal-close { background: none; border: none; font-size: 18px; color: #94A3B8; cursor: pointer; }
+.pf-modal-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.pf-foto-edit { display: flex; align-items: center; gap: 14px; }
+.pf-foto-edit img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #DBEAFE; }
+.pf-field label { display: block; font-size: 12px; font-weight: 600; color: #374151; margin-bottom: 6px; }
+.pf-field input, .pf-field select, .pf-field textarea { width: 100%; padding: 10px 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 13px; color: #0F172A; outline: none; font-family: inherit; }
+.pf-field input:focus, .pf-field select:focus, .pf-field textarea:focus { border-color: #3B82F6; }
+.pf-modal-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 22px; border-top: 1px solid #F1F5F9; position: sticky; bottom: 0; background: #fff; }
+.pf-btn-cancel { padding: 9px 18px; border-radius: 8px; border: 1px solid #E2E8F0; background: #fff; color: #374151; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pf-btn-save { padding: 9px 18px; border-radius: 8px; border: none; background: #2563EB; color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.pf-btn-save:hover { background: #1D4ED8; }
 
-  .profil-name {
-    font-size: 21px;
-    font-weight: 800;
-    color: #0F172A;
-  }
-
-  .badge-role-pasien {
-    font-size: 11px;
-    font-weight: 700;
-    color: #2563EB;
-    background: #EFF6FF;
-    border: 1px solid #BFDBFE;
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-
-  .profil-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 12px;
-  }
-
-  .profil-meta-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    color: #475569;
-  }
-
-  .profil-meta-item i {
-    width: 16px;
-    color: #94A3B8;
-    text-align: center;
-  }
-
-  .btn-edit-profil {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #fff;
-    color: #2563EB;
-    border: 1px solid #BFDBFE;
-    padding: 9px 16px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    flex-shrink: 0;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-  }
-
-  .btn-edit-profil:hover {
-    background: #EFF6FF;
-  }
-
-  /* ===== Content Grid ===== */
-  .profil-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 18px;
-    align-items: start;
-  }
-
-  .info-icon-badge {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-  }
-
-  .info-icon-badge.blue {
-    background: #EFF6FF;
-    color: #2563EB;
-  }
-
-  .info-icon-badge.green {
-    background: #F0FDF4;
-    color: #16A34A;
-  }
-
-  .info-icon-badge.orange {
-    background: #FFF7ED;
-    color: #EA580C;
-  }
-
-  .card-title-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-
-  .card-title-row h3 {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #0F172A;
-  }
-
-  /* Key-value rows (Informasi Pribadi) */
-  .kv-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .kv-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 12px 0;
-    border-bottom: 1px solid #F1F5F9;
-  }
-
-  .kv-row:last-child {
-    border-bottom: none;
-  }
-
-  .kv-icon {
-    width: 15px;
-    color: #94A3B8;
-    font-size: 13px;
-    margin-top: 2px;
-  }
-
-  .kv-label {
-    width: 130px;
-    flex-shrink: 0;
-    font-size: 12.5px;
-    color: #64748B;
-  }
-
-  .kv-sep {
-    width: 8px;
-    flex-shrink: 0;
-    color: #CBD5E1;
-  }
-
-  .kv-value {
-    font-size: 13px;
-    font-weight: 600;
-    color: #1E293B;
-    line-height: 1.5;
-  }
-
-  /* Informasi Kesehatan mini cards */
-  .kesehatan-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-  }
-
-  .kesehatan-box {
-    background: #F8FAFC;
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .kesehatan-box .ico {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-  }
-
-  .kesehatan-box .ico.blue {
-    background: #EFF6FF;
-    color: #2563EB;
-  }
-
-  .kesehatan-box .ico.orange {
-    background: #FFF7ED;
-    color: #EA580C;
-  }
-
-  .kesehatan-box .ico.yellow {
-    background: #FEFCE8;
-    color: #CA8A04;
-  }
-
-  .kesehatan-box .ico.purple {
-    background: #F5F3FF;
-    color: #7C3AED;
-  }
-
-  .kesehatan-box .ico.red {
-    background: #FEF2F2;
-    color: #DC2626;
-  }
-
-  .kesehatan-box .ico.teal {
-    background: #F0FDFA;
-    color: #0D9488;
-  }
-
-  .kesehatan-box .lbl {
-    font-size: 11.5px;
-    color: #64748B;
-    margin-bottom: 3px;
-  }
-
-  .kesehatan-box .val {
-    font-size: 15px;
-    font-weight: 800;
-    color: #0F172A;
-    line-height: 1.2;
-  }
-
-  .kesehatan-box .val.muted {
-    color: #94A3B8;
-    font-weight: 700;
-    font-size: 14px;
-  }
-
-  .kesehatan-box .sub-note {
-    font-size: 10.5px;
-    color: #94A3B8;
-    margin-top: 2px;
-    font-weight: 600;
-  }
-
-  .card-user.mt-gap {
-    margin-top: 18px;
-  }
-
-  /* Kontak darurat */
-  .darurat-list {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .darurat-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 0;
-    border-bottom: 1px solid #F1F5F9;
-    font-size: 13px;
-  }
-
-  .darurat-row:last-child {
-    border-bottom: none;
-  }
-
-  .darurat-row .dl {
-    color: #64748B;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .darurat-row .dl i {
-    width: 15px;
-    text-align: center;
-    color: #94A3B8;
-  }
-
-  .darurat-row .dv {
-    font-weight: 600;
-    color: #1E293B;
-  }
-
-  /* Banner keamanan data */
-  .keamanan-banner {
-    margin-top: 18px;
-    background: #EFF6FF;
-    border: 1px solid #DBEAFE;
-    border-radius: 14px;
-    padding: 18px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-
-  .keamanan-left {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .keamanan-left .ic {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    background: #DBEAFE;
-    color: #2563EB;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    flex-shrink: 0;
-  }
-
-  .keamanan-left h4 {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #0F172A;
-    margin-bottom: 3px;
-  }
-
-  .keamanan-left p {
-    font-size: 12px;
-    color: #475569;
-    line-height: 1.5;
-    max-width: 560px;
-  }
-
-  .keamanan-link {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #2563EB;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .keamanan-link:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 1000px) {
-    .profil-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .kesehatan-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .profil-header-card {
-      flex-direction: column;
-    }
-
-    .kesehatan-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .keamanan-banner {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
+@media (max-width: 1100px) {
+    .pf-grid { grid-template-columns: 1fr; }
+}
 </style>
 @endpush
 
 @section('content')
 
-<div class="breadcrumb-profil">
-  <a href="{{ route('user.dashboard') }}">Dashboard</a> &nbsp;•&nbsp; Profil Saya
-</div>
-
-@php
-// Umur tidak dipakai langsung, tapi tanggal lahir diformat rapi kalau ada.
-$tanggalLahirFormatted = $pasien?->tanggal_lahir
-? \Carbon\Carbon::parse($pasien->tanggal_lahir)->translatedFormat('d F Y')
-: null;
-
-$jenisKelaminLabel = match($pasien?->jenis_kelamin) {
-'L' => 'Laki-laki',
-'P' => 'Perempuan',
-default => null,
-};
-@endphp
-
-{{-- ===== HEADER CARD ===== --}}
-<div class="profil-header-card">
-  <div class="profil-header-left">
-    <div class="profil-avatar-wrap">
-      <div class="profil-avatar">
-        @if($user->avatar ?? false)
-        <img src="{{ asset('storage/'.$user->avatar) }}" alt="{{ $user->name }}">
-        @else
-        <i class="fa-solid fa-user"></i>
-        @endif
-      </div>
-      <div class="profil-avatar-cam" title="Ubah foto profil belum tersedia">
-        <i class="fa-solid fa-camera"></i>
-      </div>
-    </div>
-
+<div class="pf-header">
     <div>
-      <div class="profil-name-row">
-        <span class="profil-name">{{ $user->name }}</span>
-        <span class="badge-role-pasien">Pasien</span>
-      </div>
-
-      <div class="profil-meta">
-        <div class="profil-meta-item"><i class="fa-solid fa-envelope"></i> {{ $user->email }}</div>
-        <div class="profil-meta-item">
-          <i class="fa-solid fa-phone"></i> {{ $pasien->no_hp ?? $user->no_hp ?? '-' }}
-        </div>
-        <div class="profil-meta-item">
-          <i class="fa-solid fa-location-dot"></i> {{ $pasien->alamat ?? '-' }}
-        </div>
-      </div>
+        <p>Kelola informasi profil dan data pribadi Anda.</p>
     </div>
-  </div>
-
-  <a href="{{ route('profile.edit') }}" class="btn-edit-profil">
-    <i class="fa-solid fa-pen"></i> Edit Profil
-  </a>
+    <button type="button" class="btn-edit-profil" onclick="openEditProfil()">
+        <i class="fa-solid fa-pen"></i> Edit Profil
+    </button>
 </div>
 
-<div class="profil-grid">
+<div class="pf-grid">
+    {{-- ===================== INFORMASI AKUN (dari tabel users) ===================== --}}
+    <div class="pf-card">
+        <div class="pf-card-title">Informasi Akun</div>
 
-  {{-- ===== KOLOM KIRI: INFORMASI PRIBADI ===== --}}
-  <div class="card-user">
-    <div class="card-title-row">
-      <div class="info-icon-badge blue"><i class="fa-solid fa-user"></i></div>
-      <h3>Informasi Pribadi</h3>
+        <div class="pf-profile-top">
+            <div style="position:relative; flex-shrink:0;">
+                <img src="{{ $user->foto_profil_url }}" class="pf-foto" alt="Foto profil">
+                <label for="pfUploadFoto" title="Ganti foto profil"
+                       style="position:absolute; bottom:0; right:0; width:26px; height:26px; border-radius:50%; background:#2563EB; color:#fff; display:flex; align-items:center; justify-content:center; font-size:11px; cursor:pointer; border:2px solid #fff;">
+                    <i class="fa-solid fa-camera"></i>
+                </label>
+            </div>
+            <form id="pfFormFoto" action="{{ route('user.profil.foto') }}" method="POST" enctype="multipart/form-data" style="display:none;">
+                @csrf
+                <input type="file" name="foto" id="pfUploadFoto" accept="image/*" onchange="document.getElementById('pfFormFoto').submit()">
+            </form>
+            <div class="pf-info-list">
+                <div class="pf-info-row">
+                    <div class="pf-info-label">Nama Lengkap</div>
+                    <div class="pf-info-value">{{ $user->name }}</div>
+                </div>
+                <div class="pf-info-row">
+                    <div class="pf-info-label">ID Pasien</div>
+                    <div class="pf-info-value">
+                        @if($pasien)
+                            PSN-{{ str_pad($pasien->id, 3, '0', STR_PAD_LEFT) }}
+                        @else
+                            <span class="pf-info-empty">Belum ada data pasien</span>
+                        @endif
+                    </div>
+                </div>
+                <div class="pf-info-row">
+                    <div class="pf-info-label">Tanggal Lahir</div>
+                    <div class="pf-info-value">
+                        @if($user->tanggal_lahir)
+                            {{ \Carbon\Carbon::parse($user->tanggal_lahir)->translatedFormat('d F Y') }}
+                        @else
+                            <span class="pf-info-empty">Belum diisi</span>
+                        @endif
+                    </div>
+                </div>
+                <div class="pf-info-row">
+                    <div class="pf-info-label">Jenis Kelamin</div>
+                    <div class="pf-info-value">
+                        {{ $user->jenis_kelamin ?? '' }}
+                        @unless($user->jenis_kelamin)
+                            <span class="pf-info-empty">Belum diisi</span>
+                        @endunless
+                    </div>
+                </div>
+                <div class="pf-info-row">
+                    <div class="pf-info-label">Status</div>
+                    <div class="pf-info-value">
+                        @if($user->is_active)
+                            <span class="pf-badge-aktif">Aktif</span>
+                        @else
+                            <span class="pf-badge-nonaktif">Nonaktif</span>
+                        @endif
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pf-divider"></div>
+
+        <div class="pf-contact-row"><i class="fa-solid fa-envelope"></i> {{ $user->email }}</div>
+        <div class="pf-contact-row"><i class="fa-solid fa-phone"></i> {{ $user->no_hp ?: 'Belum diisi' }}</div>
+        <div class="pf-contact-row" style="align-items:flex-start;"><i class="fa-solid fa-location-dot" style="margin-top:3px;"></i> <span>{{ $user->alamat ?: 'Belum diisi' }}</span></div>
     </div>
 
-    <div class="kv-list">
-      <div class="kv-row">
-        <i class="kv-icon fa-solid fa-id-card"></i>
-        <span class="kv-label">Nama Lengkap</span><span class="kv-sep">:</span>
-        <span class="kv-value">{{ $pasien->nama_lengkap ?? $user->name }}</span>
-      </div>
-      <div class="kv-row">
-        <i class="kv-icon fa-regular fa-calendar"></i>
-        <span class="kv-label">Tanggal Lahir</span><span class="kv-sep">:</span>
-        <span class="kv-value">{{ $tanggalLahirFormatted ?? '-' }}</span>
-      </div>
-      <div class="kv-row">
-        <i class="kv-icon fa-solid fa-venus-mars"></i>
-        <span class="kv-label">Jenis Kelamin</span><span class="kv-sep">:</span>
-        <span class="kv-value">{{ $jenisKelaminLabel ?? '-' }}</span>
-      </div>
-      <div class="kv-row">
-        <i class="kv-icon fa-solid fa-droplet"></i>
-        <span class="kv-label">Golongan Darah</span><span class="kv-sep">:</span>
-        <span class="kv-value">-</span>
-      </div>
-      <div class="kv-row">
-        <i class="kv-icon fa-solid fa-address-card"></i>
-        <span class="kv-label">No. KTP</span><span class="kv-sep">:</span>
-        <span class="kv-value">{{ $pasien->nik ?? '-' }}</span>
-      </div>
-      <div class="kv-row">
-        <i class="kv-icon fa-solid fa-phone"></i>
-        <span class="kv-label">No. Telepon</span><span class="kv-sep">:</span>
-        <span class="kv-value">{{ $pasien->no_hp ?? $user->no_hp ?? '-' }}</span>
-      </div>
-      <div class="kv-row">
-        <i class="kv-icon fa-solid fa-envelope"></i>
-        <span class="kv-label">Email</span><span class="kv-sep">:</span>
-        <span class="kv-value">{{ $user->email }}</span>
-      </div>
-      <div class="kv-row">
-        <i class="kv-icon fa-solid fa-location-dot"></i>
-        <span class="kv-label">Alamat</span><span class="kv-sep">:</span>
-        <span class="kv-value">{{ $pasien->alamat ?? '-' }}</span>
-      </div>
-      <div class="kv-row">
-        <i class="kv-icon fa-solid fa-briefcase"></i>
-        <span class="kv-label">Pekerjaan</span><span class="kv-sep">:</span>
-        <span class="kv-value">-</span>
-      </div>
-      <div class="kv-row">
-        <i class="kv-icon fa-solid fa-heart"></i>
-        <span class="kv-label">Status Pernikahan</span><span class="kv-sep">:</span>
-        <span class="kv-value">-</span>
-      </div>
+    {{-- ===================== DATA MEDIS SINGKAT (dari tabel pasiens) ===================== --}}
+    <div class="pf-card">
+        <div class="pf-card-title">Data Pasien</div>
+        <div class="pf-info-row">
+            <div class="pf-info-label">NIK</div>
+            <div class="pf-info-value">{{ $pasien->nik ?? '-' }}</div>
+        </div>
+        <div class="pf-info-row">
+            <div class="pf-info-label">Tempat Lahir</div>
+            <div class="pf-info-value">{{ $pasien->tempat_lahir ?? '-' }}</div>
+        </div>
+        <div class="pf-info-row">
+            <div class="pf-info-label">Golongan Darah</div>
+            <div class="pf-info-value"><span class="pf-info-empty">Belum diisi</span></div>
+        </div>
+        <div class="pf-info-row">
+            <div class="pf-info-label">Tinggi / Berat Badan</div>
+            <div class="pf-info-value"><span class="pf-info-empty">Belum diisi</span></div>
+        </div>
+        <div class="pf-info-row">
+            <div class="pf-info-label">Alergi</div>
+            <div class="pf-info-value">Tidak ada</div>
+        </div>
+        <div class="pf-info-row">
+            <div class="pf-info-label">Riwayat Rekam Medis</div>
+            <div class="pf-info-value">{{ $pasien ? $pasien->rekamMedis()->count() : 0 }} catatan</div>
+        </div>
     </div>
-  </div>
-
-  {{-- ===== KOLOM KANAN: INFORMASI KESEHATAN + KONTAK DARURAT ===== --}}
-  <div>
-    <div class="card-user">
-      <div class="card-title-row">
-        <div class="info-icon-badge green"><i class="fa-solid fa-heart-pulse"></i></div>
-        <h3>Informasi Kesehatan</h3>
-      </div>
-
-      <div class="kesehatan-grid">
-        <div class="kesehatan-box">
-          <div class="ico blue"><i class="fa-solid fa-ruler-vertical"></i></div>
-          <div>
-            <div class="lbl">Tinggi Badan</div>
-            <div class="val muted">-</div>
-          </div>
-        </div>
-        <div class="kesehatan-box">
-          <div class="ico orange"><i class="fa-solid fa-weight-scale"></i></div>
-          <div>
-            <div class="lbl">Berat Badan</div>
-            <div class="val muted">-</div>
-          </div>
-        </div>
-        <div class="kesehatan-box">
-          <div class="ico yellow"><i class="fa-solid fa-chart-simple"></i></div>
-          <div>
-            <div class="lbl">IMT (BMI)</div>
-            <div class="val muted">-</div>
-          </div>
-        </div>
-        <div class="kesehatan-box">
-          <div class="ico purple"><i class="fa-solid fa-hand-dots"></i></div>
-          <div>
-            <div class="lbl">Alergi</div>
-            <div class="val muted">Tidak ada</div>
-          </div>
-        </div>
-        <div class="kesehatan-box">
-          <div class="ico red"><i class="fa-solid fa-notes-medical"></i></div>
-          <div>
-            <div class="lbl">Penyakit yang Diderita</div>
-            <div class="val muted">Tidak ada</div>
-          </div>
-        </div>
-        <div class="kesehatan-box">
-          <div class="ico teal"><i class="fa-solid fa-pills"></i></div>
-          <div>
-            <div class="lbl">Obat yang Dikonsumsi</div>
-            <div class="val muted">Tidak ada</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="card-user mt-gap">
-      <div class="card-title-row">
-        <div class="info-icon-badge orange"><i class="fa-solid fa-phone-volume"></i></div>
-        <h3>Kontak Darurat</h3>
-      </div>
-
-      <div class="darurat-list">
-        <div class="darurat-row">
-          <span class="dl"><i class="fa-solid fa-user"></i> Nama</span>
-          <span class="dv">-</span>
-        </div>
-        <div class="darurat-row">
-          <span class="dl"><i class="fa-solid fa-phone"></i> No. Telepon</span>
-          <span class="dv">-</span>
-        </div>
-        <div class="darurat-row">
-          <span class="dl"><i class="fa-solid fa-people-arrows"></i> Hubungan</span>
-          <span class="dv">-</span>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 
-{{-- ===== BANNER KEAMANAN DATA ===== --}}
-<div class="keamanan-banner">
-  <div class="keamanan-left">
-    <div class="ic"><i class="fa-solid fa-shield-halved"></i></div>
-    <div>
-      <h4>Keamanan Data</h4>
-      <p>Data pribadi Anda dilindungi dan hanya digunakan untuk keperluan pelayanan kesehatan di Klinik Sehat.</p>
+<div class="pf-footer-copy">&copy; {{ now()->year }} Klinik Sehat. Semua hak dilindungi.</div>
+
+{{-- ===================== MODAL EDIT PROFIL ===================== --}}
+<div class="pf-modal-overlay" id="pfModalOverlay">
+    <div class="pf-modal">
+        <div class="pf-modal-header">
+            <h3>Edit Profil</h3>
+            <button type="button" class="pf-modal-close" onclick="closePfModal()">&times;</button>
+        </div>
+        <form method="POST" action="{{ route('user.profil.update') }}">
+            @csrf
+            @method('PUT')
+            <div class="pf-modal-body">
+                <div class="pf-foto-edit">
+                    <img src="{{ $user->foto_profil_url }}" alt="Foto">
+                    <span style="font-size:11px; color:#94A3B8;">Ganti foto lewat ikon kamera di foto profil (di luar form ini).</span>
+                </div>
+                <div class="pf-field">
+                    <label>Nama Lengkap</label>
+                    <input type="text" name="name" value="{{ old('name', $user->name) }}" required>
+                </div>
+                <div class="pf-field">
+                    <label>Email</label>
+                    <input type="email" name="email" value="{{ old('email', $user->email) }}" required>
+                </div>
+                <div class="pf-field">
+                    <label>No. Telepon</label>
+                    <input type="text" name="no_hp" value="{{ old('no_hp', $user->no_hp) }}" required>
+                </div>
+                <div class="pf-field">
+                    <label>Jenis Kelamin</label>
+                    <select name="jenis_kelamin">
+                        <option value="">-- Pilih --</option>
+                        <option value="Laki-laki" {{ old('jenis_kelamin', $user->jenis_kelamin) == 'Laki-laki' ? 'selected' : '' }}>Laki-laki</option>
+                        <option value="Perempuan" {{ old('jenis_kelamin', $user->jenis_kelamin) == 'Perempuan' ? 'selected' : '' }}>Perempuan</option>
+                    </select>
+                </div>
+                <div class="pf-field">
+                    <label>Tanggal Lahir</label>
+                    <input type="date" name="tanggal_lahir" value="{{ old('tanggal_lahir', optional($user->tanggal_lahir)->format('Y-m-d')) }}">
+                </div>
+                <div class="pf-field">
+                    <label>NIK</label>
+                    <input type="text" name="nik" value="{{ old('nik', $pasien->nik ?? '') }}" maxlength="20">
+                </div>
+                <div class="pf-field">
+                    <label>Tempat Lahir</label>
+                    <input type="text" name="tempat_lahir" value="{{ old('tempat_lahir', $pasien->tempat_lahir ?? '') }}">
+                </div>
+                <div class="pf-field">
+                    <label>Alamat</label>
+                    <textarea name="alamat" rows="3" required>{{ old('alamat', $user->alamat) }}</textarea>
+                </div>
+                @if($errors->any())
+                    <div style="background:#FEF2F2; border:1px solid #FECACA; color:#DC2626; padding:10px 14px; border-radius:8px; font-size:12px;">
+                        <ul style="margin:0; padding-left:16px;">
+                            @foreach($errors->all() as $err)
+                                <li>{{ $err }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+            </div>
+            <div class="pf-modal-footer">
+                <button type="button" class="pf-btn-cancel" onclick="closePfModal()">Batal</button>
+                <button type="submit" class="pf-btn-save">Simpan Perubahan</button>
+            </div>
+        </form>
     </div>
-  </div>
-  <a href="#" class="keamanan-link">Pelajari Kebijakan Privasi <i class="fa-solid fa-arrow-right"></i></a>
 </div>
 
-@if(!$pasien)
-<div class="alert alert-error" style="margin-top:18px;">
-  <i class="fa-solid fa-circle-exclamation"></i>
-  Data pasien Anda belum lengkap. Silakan lengkapi lewat menu Pendaftaran Online terlebih dahulu.
-</div>
+@push('scripts')
+<script>
+function openEditProfil() { document.getElementById('pfModalOverlay').classList.add('open'); }
+function closePfModal() { document.getElementById('pfModalOverlay').classList.remove('open'); }
+document.getElementById('pfModalOverlay').addEventListener('click', function (e) {
+    if (e.target === this) closePfModal();
+});
+@if($errors->any())
+    openEditProfil();
 @endif
+</script>
+@endpush
 
 @endsection

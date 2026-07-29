@@ -72,10 +72,7 @@ class PendaftaranController extends Controller
         return redirect()->route('admin.pendaftaran.index', ['detail' => $id]);
     }
 
-    /**
-     * Ubah status pendaftaran (Konfirmasi / Batalkan / dsb)
-     * Dipakai oleh tombol "Ubah Status" dan "Batalkan Pendaftaran"
-     */
+
     public function updateStatus(Request $request, $id)
     {
         $request->validate([
@@ -85,12 +82,6 @@ class PendaftaranController extends Controller
 
         $pendaftaran = PendaftaranOnline::with('rekamMedis')->findOrFail($id);
 
-        // Kalau pemeriksaan sudah "selesai" dan rekam medisnya sudah ada,
-        // jangan biarkan status dimundurkan lewat sini — supaya tetap
-        // konsisten dengan data rekam medis yang sudah tersimpan dokter.
-        // Untuk membuka kembali kasus ini, rekam medisnya harus dihapus
-        // dulu lewat menu Rekam Medis (yang otomatis mengembalikan
-        // status ke "diperiksa").
         if ($pendaftaran->status_pendaftaran === 'selesai'
             && $pendaftaran->rekamMedis
             && $request->status_pendaftaran !== 'selesai') {
@@ -103,15 +94,17 @@ class PendaftaranController extends Controller
             'catatan_admin'      => $request->catatan_admin ?? $pendaftaran->catatan_admin,
         ];
 
-        // Kalau admin menandai "diperiksa"/"selesai" secara manual padahal
-        // status_pembayaran belum "lunas" (mis. pasien bayar tunai langsung
-        // ke admin tanpa lewat alur upload bukti), ikut set status_pembayaran
-        // jadi "lunas" supaya nomor antrian tetap terbit (lihat event model
-        // PendaftaranOnline::boot()) dan laporan tidak menampilkan data
-        // "sudah diperiksa tapi belum bayar".
         if (in_array($request->status_pendaftaran, ['diperiksa', 'selesai'])
             && $pendaftaran->status_pembayaran !== 'lunas') {
             $data['status_pembayaran'] = 'lunas';
+        }
+
+        // Jika pendaftaran dibatalkan dan pembayarannya sudah lunas,
+        // kembalikan status pembayaran menjadi 'ditolak' supaya nominal
+        // yang sudah masuk tidak lagi ikut dihitung sebagai pendapatan.
+        if ($request->status_pendaftaran === 'dibatalkan'
+            && $pendaftaran->status_pembayaran === 'lunas') {
+            $data['status_pembayaran'] = 'ditolak';
         }
 
         $pendaftaran->update($data);
@@ -131,10 +124,6 @@ class PendaftaranController extends Controller
 
         $pendaftaran = PendaftaranOnline::findOrFail($id);
 
-        // Jadwal tujuan harus benar-benar milik dokter yang sama dengan
-        // pendaftaran ini — mencegah data ganjil (pendaftaran tercatat ke
-        // dokter A tapi jadwal_id menunjuk ke jadwal dokter B, sehingga
-        // dokter B tidak akan pernah melihat pasien ini di antriannya).
         $jadwal = Jadwal::where('id', $request->jadwal_id)
             ->where('dokter_id', $pendaftaran->dokter_id)
             ->first();
@@ -152,8 +141,6 @@ class PendaftaranController extends Controller
                 ->with('error', 'Tanggal baru tidak sesuai dengan hari praktik pada jadwal yang dipilih.');
         }
 
-        // Kuota jadwal tujuan tidak boleh sudah penuh (pendaftaran ini
-        // sendiri dikecualikan dari hitungan karena akan dipindah ke sana).
         $total = PendaftaranOnline::where('jadwal_id', $jadwal->id)
             ->whereDate('tanggal_daftar', $tanggalDaftar)
             ->where('status_pendaftaran', '!=', 'dibatalkan')
@@ -179,11 +166,6 @@ class PendaftaranController extends Controller
     {
         $pendaftaran = PendaftaranOnline::with('rekamMedis')->findOrFail($id);
 
-        // Tabel rekam_medis punya onDelete('cascade') ke pendaftaran_online —
-        // kalau pendaftaran ini dihapus dan sudah punya rekam medis, rekam
-        // medis pasien akan IKUT TERHAPUS PERMANEN. Cegah ini; arahkan admin
-        // untuk menghapus rekam medisnya dulu secara sadar lewat menu Rekam
-        // Medis kalau memang itu yang diinginkan.
         if ($pendaftaran->rekamMedis) {
             return redirect()->route('admin.pendaftaran.index')
                 ->with('error', 'Pendaftaran ini sudah memiliki rekam medis dan tidak bisa dihapus dari sini (rekam medis pasien akan ikut terhapus permanen). Hapus rekam medisnya terlebih dahulu lewat menu Rekam Medis jika memang diperlukan.');

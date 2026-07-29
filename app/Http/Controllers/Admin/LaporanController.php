@@ -12,10 +12,7 @@ use Carbon\Carbon;
 
 class LaporanController extends Controller
 {
-    /**
-     * Helper bersama: bangun query pendaftaran sesuai filter yang dipakai
-     * baik oleh halaman index maupun export PDF (biar datanya selalu sinkron).
-     */
+    
     private function pendaftaranQuery(Request $request)
     {
         $mulai = $request->filled('tanggal_mulai')

@@ -40,7 +40,7 @@
     <div class="lg:col-span-7 relative h-full min-h-[380px] hidden lg:block">
       <div class="absolute inset-0 rounded-l-[60px] shadow-2xl overflow-hidden">
         <!-- Menggunakan tag img biasa agar VS Code tidak mengiranya sebagai CSS -->
-        <img src="{{ asset('images/sakit.jpg') }}" alt="Gedung Rumah Sakit" class="w-full h-full object-cover">
+        <img src="{{ asset('images/13.jpg') }}" alt="Gedung Rumah Sakit" class="w-full h-full object-cover">
 
         <!-- Efek gradasi overlay di atas gambar -->
         <div class="absolute inset-0 bg-gradient-to-r from-[#eaf4f6]/40 to-transparent"></div>

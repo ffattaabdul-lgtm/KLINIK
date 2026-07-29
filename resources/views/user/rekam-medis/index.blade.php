@@ -35,20 +35,26 @@
     background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFF 100%);
   }
 
-  .rm-page .avatar-lg {
-    width: 66px;
-    height: 66px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #DBEAFE, #EDE9FE);
-    color: #2563EB;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 23px;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(37, 99, 235, .15);
-  }
+  .rm-page .avatar-lg{
+    width:66px;
+    height:66px;
+    border-radius:50%;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(135deg,#DBEAFE,#EDE9FE);
+    color:#2563EB;
+    font-size:23px;
+    font-weight:700;
+    flex-shrink:0;
+}
+
+.rm-page .avatar-lg img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
 
   .rm-page .profile-name {
     font-size: 17.5px;
@@ -501,7 +507,14 @@
 
   {{-- ══════════ HEADER PROFIL ══════════ --}}
   <div class="card profile-card">
-    <div class="avatar-lg">{{ $inisial }}</div>
+    <div class="avatar-lg">
+    @if($pasien->user)
+        <img src="{{ $pasien->user->foto_profil_url }}"
+            alt="{{ $pasien->nama_lengkap }}">
+    @else
+        {{ $inisial }}
+    @endif
+</div>
     <div>
       <p class="profile-name">
         {{ $pasien->nama_lengkap }}

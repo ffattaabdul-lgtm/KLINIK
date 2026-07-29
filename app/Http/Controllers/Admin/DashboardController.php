@@ -158,21 +158,6 @@ class DashboardController extends Controller
         ));
     }
 
-    /**
-     * Verifikasi pendaftaran (PATCH) — sesuai use case Admin: Verifikasi Pendaftaran Online
-     *
-     * Dipakai oleh widget "Pendaftaran Menunggu Verifikasi" di dashboard.
-     * Ini jalur ke-3 (selain PembayaranController::verifikasi() dan
-     * PendaftaranController::updateStatus()) yang bisa mengubah
-     * status_pendaftaran, jadi harus punya proteksi yang sama supaya
-     * konsisten:
-     *  1) Jangan timpa status "selesai" yang sudah punya rekam medis.
-     *  2) Kalau di-set "diperiksa", ikut samakan status_pembayaran jadi
-     *     "lunas" — dokter hanya melihat pasien dengan status_pembayaran
-     *     'lunas' (lihat Dokter\PasienController::index()), jadi tanpa ini
-     *     pasien yang "diverifikasi" lewat widget dashboard tidak akan
-     *     pernah muncul di daftar pasien dokter.
-     */
     public function verifikasiPendaftaran(Request $request, $id)
     {
         $pendaftaran = PendaftaranOnline::with('rekamMedis')->findOrFail($id);
@@ -193,6 +178,13 @@ class DashboardController extends Controller
 
         if ($request->aksi === 'diperiksa' && $pendaftaran->status_pembayaran !== 'lunas') {
             $data['status_pembayaran'] = 'lunas';
+        }
+
+        // Jika pendaftaran dibatalkan dan pembayarannya sudah lunas,
+        // kembalikan status pembayaran menjadi 'ditolak' supaya nominal
+        // yang sudah masuk tidak lagi ikut dihitung sebagai pendapatan.
+        if ($request->aksi === 'dibatalkan' && $pendaftaran->status_pembayaran === 'lunas') {
+            $data['status_pembayaran'] = 'ditolak';
         }
 
         $pendaftaran->update($data);
