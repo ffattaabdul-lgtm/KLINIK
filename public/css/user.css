@@ -30,8 +30,14 @@ body {
   top: 0; left: 0;
   z-index: 200;
   overflow-y: auto;
+  overflow-x: hidden;
   transition: width 0.25s ease;
 }
+.sidebar.collapsed { width: 60px; }
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .nav-section,
+.sidebar.collapsed .nav-item span { display: none; }
+.sidebar.collapsed .nav-item { justify-content: center; padding: 12px 0; }
 .sidebar-logo {
   display: flex; align-items: center; gap: 10px;
   padding: 20px 18px 16px;
@@ -78,6 +84,7 @@ body {
   min-height: 100vh; min-width: 0;
   transition: margin-left 0.25s;
 }
+.main-wrapper.expanded { margin-left: 60px; }
 
 /* ================================================
    TOPBAR (menyatu dengan background, tanpa kartu)
@@ -132,6 +139,7 @@ body {
 .user-name  { font-size: 13px; font-weight: 700; color: #1E293B; }
 .user-role  { font-size: 11px; color: #94A3B8; }
 .topbar-user > i.fa-chevron-down { font-size: 11px; color: #94A3B8; margin-right: 4px; }
+
 
 /* ================================================
    ALERTS
@@ -437,7 +445,7 @@ body {
   .antrian-body { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 860px) {
-  .sidebar { width: 60px; }
+  .sidebar { width: 60px; overflow-x: hidden; }
   .sidebar .logo-text, .sidebar .nav-section { display: none; }
   .sidebar .nav-item { justify-content: center; padding: 12px 0; }
   .sidebar .nav-item span { display:none; }

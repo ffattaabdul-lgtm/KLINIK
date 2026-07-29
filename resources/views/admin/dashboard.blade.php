@@ -152,12 +152,15 @@
           <tr>
             <td>{{ $i + 1 }}</td>
             <td>
-              <div class="patient-cell">
-                <div class="avatar-sm">
-                  {{ strtoupper(substr($namaPendaftar !== '-' ? $namaPendaftar : 'P', 0, 2)) }}
+                <div class="patient-cell">
+                    <div class="avatar-sm">
+                        <img
+                            src="{{ optional(optional($item->pasien)->user)->foto_profil_url ?? 'https://ui-avatars.com/api/?name=' . urlencode($namaPendaftar) }}"
+                            alt="{{ $namaPendaftar }}">
+                    </div>
+
+                    <span>{{ $namaPendaftar }}</span>
                 </div>
-                {{ $namaPendaftar }}
-              </div>
             </td>
             <td>dr. {{ $item->dokter->nama_lengkap ?? '-' }}</td>
             <td>

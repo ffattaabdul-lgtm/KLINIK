@@ -24,12 +24,13 @@ body {
   background: #1a2e4a;
   display: flex; flex-direction: column;
   position: fixed; top: 0; left: 0;
-  z-index: 200; overflow-y: auto;
+  z-index: 200; overflow-y: auto; overflow-x: hidden;
   transition: width 0.25s ease;
 }
 .sidebar.collapsed { width: 60px; }
 .sidebar.collapsed .logo-text,
-.sidebar.collapsed .nav-section { display: none; }
+.sidebar.collapsed .nav-section,
+.sidebar.collapsed .nav-item .nav-label { display: none; }
 .sidebar.collapsed .nav-item { justify-content: center; padding: 12px 0; }
 
 .sidebar-logo {
@@ -388,8 +389,8 @@ body {
   .welcome-dokter   { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 900px) {
-  .sidebar { width: 60px; }
-  .sidebar .logo-text, .sidebar .nav-section { display: none; }
+  .sidebar { width: 60px; overflow-x: hidden; }
+  .sidebar .logo-text, .sidebar .nav-section, .sidebar .nav-item .nav-label { display: none; }
   .sidebar .nav-item { justify-content: center; padding: 12px 0; }
   .main-wrapper { margin-left: 60px; }
   .dokter-col-right { grid-template-columns: 1fr; }

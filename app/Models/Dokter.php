@@ -15,6 +15,23 @@ class Dokter extends Model
         'nama_lengkap',
         'no_hp',
         'alamat',
+        'tempat_lahir',
+        'agama',
+        'str',
+        'tanggal_str_berlaku',
+        'tanggal_str_berakhir',
+        'pengalaman_kerja',
+        'status_kepegawaian',
+        'tentang_saya',
+        'str_file',
+        'sip_file',
+        'ktp_file',
+        'ijazah_file',
+    ];
+
+    protected $casts = [
+        'tanggal_str_berlaku'  => 'date',
+        'tanggal_str_berakhir' => 'date',
     ];
 
     // Relasi ke users (1–1)

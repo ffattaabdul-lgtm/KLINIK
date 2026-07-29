@@ -18,7 +18,9 @@ class RekamMedisController extends Controller
      */
     public function index(Request $request)
     {
-        $pasien = Pasien::where('user_id', Auth::id())->firstOrFail();
+        $pasien = Pasien::with('user')
+        ->where('user_id', Auth::id())
+        ->firstOrFail();
 
         $rekamMedisList = RekamMedis::with(['dokter', 'pendaftaran'])
             ->where('pasien_id', $pasien->id)
@@ -51,7 +53,9 @@ class RekamMedisController extends Controller
 
     public function show(RekamMedis $rekamMedis)
     {
-        $pasien = Pasien::where('user_id', Auth::id())->firstOrFail();
+        $pasien = Pasien::with('user')
+        ->where('user_id', Auth::id())
+        ->firstOrFail();
         abort_if($rekamMedis->pasien_id !== $pasien->id, 403);
 
         $rekamMedis->load(['dokter', 'pendaftaran', 'pasien']);
@@ -65,7 +69,9 @@ class RekamMedisController extends Controller
      */
     public function downloadPdf(RekamMedis $rekamMedis)
     {
-        $pasien = Pasien::where('user_id', Auth::id())->firstOrFail();
+        $pasien = Pasien::with('user')
+        ->where('user_id', Auth::id())
+        ->firstOrFail();
         abort_if($rekamMedis->pasien_id !== $pasien->id, 403);
 
         $rekamMedis->load(['dokter', 'pendaftaran', 'pasien']);

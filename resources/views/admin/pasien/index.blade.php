@@ -163,9 +163,11 @@ $pasienNonAktif = $totalPasien - $pasienAktif;
         <tr>
           <td class="td-no">{{ $pasiens->firstItem() + $i }}</td>
           <td>
-            <div class="foto-pasien">
-              {{ strtoupper(substr($pasien->nama_lengkap, 0, 2)) }}
-            </div>
+              <div class="foto-pasien">
+                  <img
+                      src="{{ $pasien->user->foto_profil_url }}"
+                      alt="{{ $pasien->nama_lengkap }}">
+              </div>
           </td>
           <td>
             <p class="td-nama">{{ $pasien->nama_lengkap }}</p>
@@ -341,5 +343,24 @@ $pasienNonAktif = $totalPasien - $pasienAktif;
       min-width: 1400px;
     }
   }
+
+  .foto-pasien{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    overflow:hidden;
+    background:#DBEAFE;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+}
+
+.foto-pasien img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
 </style>
 @endpush

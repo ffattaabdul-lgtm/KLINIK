@@ -30,12 +30,13 @@ class PendaftaranOnline extends Model
         static::saving(function (PendaftaranOnline $item) {
             if ($item->status_pembayaran === 'lunas' && empty($item->nomor_antrian)) {
                 DB::transaction(function () use ($item) {
-                    $last = static::whereDate('tanggal_daftar', $item->tanggal_daftar)
-                        ->whereNotNull('nomor_antrian')
-                        ->when($item->exists, fn($q) => $q->where('id', '!=', $item->id))
-                        ->orderByDesc('id')
-                        ->lockForUpdate()
-                        ->first();
+                    $last = static::where('dokter_id', $item->dokter_id)
+                    ->whereDate('tanggal_daftar', $item->tanggal_daftar)
+                    ->whereNotNull('nomor_antrian')
+                    ->when($item->exists, fn($q) => $q->where('id', '!=', $item->id))
+                    ->orderByDesc('id')
+                    ->lockForUpdate()
+                    ->first();
 
                     $angka = $last ? ((int) substr($last->nomor_antrian, 2)) + 1 : 1;
                     $item->nomor_antrian = 'A-' . str_pad($angka, 3, '0', STR_PAD_LEFT);

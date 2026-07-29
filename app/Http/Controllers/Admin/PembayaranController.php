@@ -95,14 +95,6 @@ class PembayaranController extends Controller
             'catatan_admin'     => $request->catatan_admin,
         ];
 
-        // Nomor antrian otomatis di-generate oleh model event PendaftaranOnline::boot()
-        // saat status_pembayaran di-set 'lunas' — tidak perlu ditulis manual di sini lagi.
-
-        // Jangan timpa status_pendaftaran kalau pemeriksaan sudah "selesai"
-        // (rekam medis sudah dibuat dokter). Tanpa pengecekan ini, verifikasi
-        // ulang yang tidak sengaja (klik ganda / refresh / tombol back
-        // browser) bisa memundurkan status pasien yang sudah selesai
-        // diperiksa kembali ke "diperiksa" atau bahkan "menunggu".
         if ($pendaftaran->status_pendaftaran !== 'selesai') {
             // Jika pembayaran diverifikasi lunas, otomatis set status pendaftaran ke diperiksa
             if ($request->status_pembayaran === 'lunas') {

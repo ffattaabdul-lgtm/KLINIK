@@ -192,19 +192,23 @@
         padding-left: 13px;
     }
 
-    .pasien-avatar {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: #DBEAFE;
-        color: #1D4ED8;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 13px;
-        font-weight: 700;
-        flex-shrink: 0;
-    }
+    .pasien-avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    overflow:hidden;
+    flex-shrink:0;
+    background:#DBEAFE;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.pasien-avatar img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
 
     .pasien-info {
         flex: 1;
@@ -715,7 +719,11 @@
             @forelse($pasiens as $p)
             <a href="{{ route('admin.rekam-medis.index', array_merge(request()->except('pasien_id', 'page'), ['pasien_id' => $p->id])) }}"
                 class="pasien-item {{ $pasienAktif && $pasienAktif->id == $p->id ? 'active' : '' }}">
-                <div class="pasien-avatar">{{ strtoupper(substr($p->nama_lengkap, 0, 2)) }}</div>
+                <div class="pasien-avatar">
+                    <img
+                        src="{{ optional($p->user)->foto_profil_url ?? 'https://ui-avatars.com/api/?name='.urlencode($p->nama_lengkap) }}"
+                        alt="{{ $p->nama_lengkap }}">
+                </div>
                 <div class="pasien-info">
                     <div class="pasien-nama">{{ $p->nama_lengkap }}</div>
                     <div class="pasien-rm">RM.{{ str_pad($p->id, 4, '0', STR_PAD_LEFT) }}</div>

@@ -140,66 +140,37 @@
     <div class="flex justify-between items-end mb-8">
         <div>
             <h2 class="text-xl font-extrabold text-medical-navy">Dokter Kami</h2>
-            <p class="text-xs text-slate-400 mt-1">Dokter yang terdaftar di database klinik kami</p>
         </div>
-        <a href="#" class="border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-2 transition-all">
-            Lihat Semua Dokter <i class="fa-solid fa-arrow-right text-[10px]"></i>
-        </a>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Dokter 1 -->
-        <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-4 flex flex-col items-center">
-            <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=300&q=80" alt="dr. Andi Pratama" class="w-full h-44 object-cover rounded-2xl bg-slate-100">
-            <div class="w-full mt-4 space-y-2">
-                <h4 class="font-extrabold text-medical-navy text-sm">dr. Andi Pratama</h4>
-                <p class="text-[11px] text-slate-400 font-medium">Dokter Umum</p>
-                <div class="text-[10px] text-slate-500 space-y-1 bg-slate-50 p-2 rounded-xl">
-                    <p class="flex items-center gap-1.5"><i class="fa-regular fa-calendar text-medical-teal"></i> Senin - Sabtu</p>
-                    <p class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-medical-teal"></i> 08.00 - 16.00</p>
+        @forelse ($dokterUnggulan as $dokter)
+            @php
+                // jadwal_ringkas dari controller berbentuk "Hari, Jam" atau "HariAwal - HariAkhir, Jam"
+                $bagianJadwal = str_contains($dokter->jadwal_ringkas, ',')
+                    ? array_map('trim', explode(',', $dokter->jadwal_ringkas, 2))
+                    : [$dokter->jadwal_ringkas, null];
+                [$ringkasHari, $ringkasJam] = $bagianJadwal;
+            @endphp
+            <!-- {{ $dokter->nama_lengkap }} -->
+            <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-4 flex flex-col items-center">
+                <img src="{{ $dokter->foto_profil_url }}" alt="dr. {{ $dokter->nama_lengkap }}" class="w-full h-44 object-cover rounded-2xl bg-slate-100">
+                <div class="w-full mt-4 space-y-2">
+                    <h4 class="font-extrabold text-medical-navy text-sm">dr. {{ $dokter->nama_lengkap }}</h4>
+                    <p class="text-[11px] text-slate-400 font-medium">{{ $dokter->spesialisasi ?? 'Dokter Umum' }}</p>
+                    <div class="text-[10px] text-slate-500 space-y-1 bg-slate-50 p-2 rounded-xl">
+                        <p class="flex items-center gap-1.5"><i class="fa-regular fa-calendar text-medical-teal"></i> {{ $ringkasHari }}</p>
+                        @if ($ringkasJam)
+                            <p class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-medical-teal"></i> {{ $ringkasJam }}</p>
+                        @endif
+                    </div>
                 </div>
-                <a href="#" class="block text-center border border-slate-200 hover:border-medical-teal hover:text-medical-teal text-[11px] font-bold py-2 rounded-xl transition-all">Lihat Profil</a>
             </div>
-        </div>
-        <!-- Dokter 2 -->
-        <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-4 flex flex-col items-center">
-            <img src="https://images.unsplash.com/photo-1594824813573-246434e33963?auto=format&fit=crop&w=300&q=80" alt="dr. Siti Aisyah" class="w-full h-44 object-cover rounded-2xl bg-slate-100">
-            <div class="w-full mt-4 space-y-2">
-                <h4 class="font-extrabold text-medical-navy text-sm">dr. Siti Aisyah</h4>
-                <p class="text-[11px] text-slate-400 font-medium">Dokter Umum</p>
-                <div class="text-[10px] text-slate-500 space-y-1 bg-slate-50 p-2 rounded-xl">
-                    <p class="flex items-center gap-1.5"><i class="fa-regular fa-calendar text-medical-teal"></i> Senin - Sabtu</p>
-                    <p class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-medical-teal"></i> 08.00 - 16.00</p>
-                </div>
-                <a href="#" class="block text-center border border-slate-200 hover:border-medical-teal hover:text-medical-teal text-[11px] font-bold py-2 rounded-xl transition-all">Lihat Profil</a>
+        @empty
+            <div class="col-span-full text-center py-10 text-slate-400 text-sm">
+                Belum ada data dokter yang terdaftar.
             </div>
-        </div>
-        <!-- Dokter 3 -->
-        <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-4 flex flex-col items-center">
-            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=300&q=80" alt="dr. Budi Santoso" class="w-full h-44 object-cover rounded-2xl bg-slate-100">
-            <div class="w-full mt-4 space-y-2">
-                <h4 class="font-extrabold text-medical-navy text-sm">dr. Budi Santoso</h4>
-                <p class="text-[11px] text-slate-400 font-medium">Dokter Gigi</p>
-                <div class="text-[10px] text-slate-500 space-y-1 bg-slate-50 p-2 rounded-xl">
-                    <p class="flex items-center gap-1.5"><i class="fa-regular fa-calendar text-medical-teal"></i> Selasa - Sabtu</p>
-                    <p class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-medical-teal"></i> 09.00 - 17.00</p>
-                </div>
-                <a href="#" class="block text-center border border-slate-200 hover:border-medical-teal hover:text-medical-teal text-[11px] font-bold py-2 rounded-xl transition-all">Lihat Profil</a>
-            </div>
-        </div>
-        <!-- Dokter 4 -->
-        <div class="bg-white rounded-3xl border border-slate-100 shadow-sm p-4 flex flex-col items-center">
-            <img src="https://images.unsplash.com/photo-1651008376811-b90baee60c1f?auto=format&fit=crop&w=300&q=80" alt="dr. Rina Marlina" class="w-full h-44 object-cover rounded-2xl bg-slate-100">
-            <div class="w-full mt-4 space-y-2">
-                <h4 class="font-extrabold text-medical-navy text-sm">dr. Rina Marlina</h4>
-                <p class="text-[11px] text-slate-400 font-medium">Dokter Umum</p>
-                <div class="text-[10px] text-slate-500 space-y-1 bg-slate-50 p-2 rounded-xl">
-                    <p class="flex items-center gap-1.5"><i class="fa-regular fa-calendar text-medical-teal"></i> Senin - Jumat</p>
-                    <p class="flex items-center gap-1.5"><i class="fa-regular fa-clock text-medical-teal"></i> 08.00 - 15.00</p>
-                </div>
-                <a href="#" class="block text-center border border-slate-200 hover:border-medical-teal hover:text-medical-teal text-[11px] font-bold py-2 rounded-xl transition-all">Lihat Profil</a>
-            </div>
-        </div>
+        @endforelse
     </div>
 </section>
 
